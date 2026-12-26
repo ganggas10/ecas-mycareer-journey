@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   CheckCircle2,
@@ -39,7 +40,21 @@ export default function AdminProjectsPage() {
   const { data, isLoading, error, refetch } = useAdminProjects();
   const { saveProject, deleteProject, reviewSubmission } = useAdminMutations(userId ?? undefined);
 
-  const [tab, setTab] = useState<"reviews" | "projects">("reviews");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get("tab") === "projects" ? "projects" : "reviews";
+  const [tab, setTab] = useState<"reviews" | "projects">(initialTab);
+
+  useEffect(() => {
+    const param = searchParams.get("tab");
+    if (param === "projects" || param === "reviews") {
+      setTab(param);
+    }
+  }, [searchParams]);
+
+  const handleTabChange = (next: "reviews" | "projects") => {
+    setTab(next);
+    setSearchParams({ tab: next }, { replace: true });
+  };
   const [statusFilter, setStatusFilter] = useState("all");
   const [banner, setBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [openingFile, setOpeningFile] = useState<string | null>(null);
@@ -219,7 +234,7 @@ export default function AdminProjectsPage() {
             type="button"
             size="sm"
             variant={tab === "reviews" ? "default" : "outline"}
-            onClick={() => setTab("reviews")}
+            onClick={() => handleTabChange("reviews")}
           >
             {t("admin.tabReviewSubmissions")} ({submissions.length})
           </Button>
@@ -227,7 +242,7 @@ export default function AdminProjectsPage() {
             type="button"
             size="sm"
             variant={tab === "projects" ? "default" : "outline"}
-            onClick={() => setTab("projects")}
+            onClick={() => handleTabChange("projects")}
           >
             {t("admin.tabManageProjects")} ({projects.length})
           </Button>

@@ -24,10 +24,17 @@
     "career": "Career Center",
     "community": "Community & Mentors",
     "admin": "Admin Panel",
-    "adminUsers": "Manage Users",
-    "adminCourses": "Manage Courses",
-    "adminAssessments": "Manage Assessments",
-    "adminProjects": "Manage Projects"
+    "adminOverview": "Overview",
+    "adminUsers": "Users",
+    "adminCourses": "Courses",
+    "adminAssessments": "Assessments",
+    "adminProjects": "Projects",
+    "adminSubmissions": "Submissions",
+    "adminContent": "Content Management",
+    "adminAnalytics": "Analytics",
+    "getStarted": "Get Started",
+    "notifications": "Notifications",
+    "accountMenu": "Account Menu"
   },
   "actions": {
     "startJourney": "Start Your Journey",
@@ -74,8 +81,10 @@
   },
   "hero": {
     "badge": "Integrated Personal Development & Career Platform",
-    "title": "Your Career Journey Starts From Zero.",
-    "subtitle": "Discover your potential, develop real-world skills, build a professional portfolio, and unlock structured career and income opportunities.",
+    "title": "Start From Zero. Grow Into Someone.",
+    "subtitle": "Build skills, gain experience, create your portfolio, and discover career opportunities through one integrated platform.",
+    "primaryCta": "Mulai Perjalananmu",
+    "secondaryCta": "Explore Features",
     "statLevels": "8 Levels",
     "statLevelsLabel": "Structured Zero-to-Ready Roadmap",
     "statAssessments": "7 Categories",
@@ -167,7 +176,22 @@
       }
     ],
     "ctaTitle": "Ready to Start Your Career Journey From Zero?",
-    "ctaSubtitle": "Create your free account and build practical skills, real projects, and a professional portfolio step by step."
+    "ctaSubtitle": "Create your free account and build practical skills, real projects, and a professional portfolio step by step.",
+    "journeyInteractiveHint": "Click any level below to inspect its focus and concrete outcome.",
+    "assessmentPreviewTitle": "Interactive Assessment Preview",
+    "assessmentPreviewDesc": "Our deterministic assessment system maps your learning habits, digital literacy, and career direction transparently.",
+    "assessmentPreviewBadge": "Non-Diagnostic Educational Guidance",
+    "portfolioExamplesEyebrow": "Portfolio Examples",
+    "portfolioExamplesTitle": "Turn Practice Projects Into a Recruiter-Ready Portfolio",
+    "portfolioExamplesSubtitle": "Every member receives a customizable /portfolio/username page with strict privacy controls.",
+    "portfolioExamplesDisclaimer": "Illustrative portfolio templates — only items and fields you explicitly mark public are displayed.",
+    "mentorEyebrow": "Mentorship & Learning Community",
+    "mentorTitle": "Never Learn Alone — Grow With Peers & Mentors",
+    "mentorDesc": "Stay consistent alongside fellow beginners, receive constructive reviewer feedback on projects, and prepare for our upcoming verified mentor directory.",
+    "mentorBadge": "Safe Community & Upcoming Mentor Directory",
+    "careerSectionEyebrow": "Career Center",
+    "careerSectionTitle": "Structured Bridge to Employment & Freelance Readiness",
+    "careerSectionDesc": "Craft a recruiter-ready CV, practice the STAR interview framework, and follow honest skill tracks without empty promises."
   },
   "about": {
     "eyebrow": "About MyCareer Journey",
@@ -463,7 +487,15 @@
     "noProjectsYet": "No project submissions yet. Try your first simulation brief in the Practice Lab.",
     "noCertificatesYet": "Certificates appear automatically after verified course completion.",
     "createRoadmapCta": "Create Career Roadmap",
-    "openCareerCenter": "Open Career Center"
+    "openCareerCenter": "Open Career Center",
+    "roadmapTimelineTitle": "Your 8-Level Roadmap Timeline",
+    "learningChartTitle": "Course Learning Progress Chart",
+    "learningChartEmpty": "Enroll in a course in the Learning Center to visualize your real learning progress here.",
+    "recommendedActionsTitle": "Recommended Next Actions",
+    "portfolioStatusTitle": "Public Portfolio Status",
+    "portfolioLivePublic": "Live Public",
+    "portfolioDraftPrivate": "Private Draft",
+    "allCaughtUp": "Great momentum! Keep advancing through your courses and Practice Lab submissions."
   },
   "roadmap": {
     "eyebrow": "Personal Career Roadmap",

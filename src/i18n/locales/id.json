@@ -24,10 +24,17 @@
     "career": "Pusat Karier",
     "community": "Komunitas & Mentor",
     "admin": "Panel Admin",
-    "adminUsers": "Kelola Pengguna",
-    "adminCourses": "Kelola Kursus",
-    "adminAssessments": "Kelola Asesmen",
-    "adminProjects": "Kelola Proyek"
+    "adminOverview": "Ringkasan",
+    "adminUsers": "Pengguna",
+    "adminCourses": "Kursus",
+    "adminAssessments": "Asesmen",
+    "adminProjects": "Proyek",
+    "adminSubmissions": "Pengumpulan",
+    "adminContent": "Kelola Konten",
+    "adminAnalytics": "Analitik",
+    "getStarted": "Mulai Perjalananmu",
+    "notifications": "Notifikasi",
+    "accountMenu": "Menu Akun"
   },
   "actions": {
     "startJourney": "Mulai Perjalanan Anda",
@@ -74,8 +81,10 @@
   },
   "hero": {
     "badge": "Platform Pengembangan Diri & Karier Terintegrasi",
-    "title": "Perjalanan Karier Anda Dimulai Dari Nol.",
-    "subtitle": "Temukan potensi diri, kembangkan keterampilan nyata, bangun portofolio profesional, dan buka peluang karier serta penghasilan secara terstruktur.",
+    "title": "Start From Zero. Grow Into Someone.",
+    "subtitle": "Bangun keterampilan, raih pengalaman, buat portofolio profesional, dan temukan peluang karier melalui satu platform terintegrasi.",
+    "primaryCta": "Mulai Perjalananmu",
+    "secondaryCta": "Explore Features",
     "statLevels": "8 Level",
     "statLevelsLabel": "Roadmap Dari Nol ke Siap Kerja",
     "statAssessments": "7 Kategori",
@@ -167,7 +176,22 @@
       }
     ],
     "ctaTitle": "Siap Memulai Perjalanan Anda Dari Nol?",
-    "ctaSubtitle": "Buat akun gratis Anda dan bangun fondasi keterampilan, proyek praktik, serta portofolio profesional selangkah demi selangkah."
+    "ctaSubtitle": "Buat akun gratis Anda dan bangun fondasi keterampilan, proyek praktik, serta portofolio profesional selangkah demi selangkah.",
+    "journeyInteractiveHint": "Klik salah satu level di bawah untuk melihat fokus dan target konkret tiap tahapan.",
+    "assessmentPreviewTitle": "Pratinjau Asesmen Potensi & Kesiapan",
+    "assessmentPreviewDesc": "Sistem asesmen interaktif kami memetakan kecenderungan belajar, literasi digital, dan arah karier Anda secara transparan.",
+    "assessmentPreviewBadge": "Panduan Edukatif Non-Diagnostik",
+    "portfolioExamplesEyebrow": "Contoh Tampilan Portofolio",
+    "portfolioExamplesTitle": "Ubah Proyek Praktik Menjadi Portofolio Profesional",
+    "portfolioExamplesSubtitle": "Setiap pengguna mendapatkan halaman publik /portfolio/username dengan kontrol privasi ketat.",
+    "portfolioExamplesDisclaimer": "Ilustrasi template portofolio — hanya proyek dan informasi yang Anda izinkan yang akan tampil publik.",
+    "mentorEyebrow": "Mentorship & Komunitas Belajar",
+    "mentorTitle": "Jangan Belajar Sendirian — Tumbuh Bersama Komunitas",
+    "mentorDesc": "Dapatkan dukungan sesama pembelajar pemula, umpan balik proyek dari reviewer, serta akses direktori mentor terverifikasi yang sedang disiapkan.",
+    "mentorBadge": "Komunitas Aktif & Direktori Mentor Segera Hadir",
+    "careerSectionEyebrow": "Pusat Karier",
+    "careerSectionTitle": "Jembatan Terstruktur Menuju Peluang Kerja & Freelance",
+    "careerSectionDesc": "Siapkan CV siap rekruter, kuasai kerangka wawancara STAR, dan pilih jalur keterampilan yang relevan tanpa janji palsu."
   },
   "about": {
     "eyebrow": "Tentang MyCareer Journey",
@@ -463,7 +487,15 @@
     "noProjectsYet": "Belum ada proyek yang dikumpulkan. Coba proyek simulasi pertama Anda di Lab Praktik.",
     "noCertificatesYet": "Sertifikat akan muncul otomatis setelah Anda menyelesaikan kursus yang terverifikasi.",
     "createRoadmapCta": "Buat Roadmap Karier",
-    "openCareerCenter": "Buka Pusat Karier"
+    "openCareerCenter": "Buka Pusat Karier",
+    "roadmapTimelineTitle": "Linimasa Roadmap 8 Level Anda",
+    "learningChartTitle": "Grafik Progres Belajar per Kursus",
+    "learningChartEmpty": "Daftar kursus di Pusat Belajar untuk melihat grafik progres nyata Anda di sini.",
+    "recommendedActionsTitle": "Rekomendasi Langkah Selanjutnya",
+    "portfolioStatusTitle": "Status Portofolio Publik",
+    "portfolioLivePublic": "Publik Aktif",
+    "portfolioDraftPrivate": "Masih Privat",
+    "allCaughtUp": "Semua langkah dasar MVP Anda sudah berjalan baik! Lanjutkan progres kursus dan proyek Lab Praktik."
   },
   "roadmap": {
     "eyebrow": "Roadmap Karier Pribadi",

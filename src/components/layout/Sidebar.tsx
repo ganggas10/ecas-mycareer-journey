@@ -1,8 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  BarChart3,
   Briefcase,
+  ClipboardCheck,
   Compass,
+  FileText,
   FolderKanban,
   GraduationCap,
   LayoutDashboard,
@@ -10,8 +13,10 @@ import {
   ShieldCheck,
   Sparkles,
   User,
+  UserCircle,
   Users,
 } from "lucide-react";
+import { Logo } from "@/components/common/Logo";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -21,11 +26,12 @@ interface SidebarProps {
 
 export function Sidebar({ onNavigate }: SidebarProps) {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { isAdmin } = useAuth();
 
   const items = [
     { to: "/dashboard", label: t("nav.dashboard"), icon: LayoutDashboard },
+    { to: "/dashboard/profile", label: t("nav.profile"), icon: UserCircle },
     { to: "/dashboard/assessment", label: t("nav.assessment"), icon: Sparkles },
     { to: "/dashboard/roadmap", label: t("nav.roadmap"), icon: Compass },
     { to: "/dashboard/learning", label: t("nav.learning"), icon: GraduationCap },
@@ -33,21 +39,48 @@ export function Sidebar({ onNavigate }: SidebarProps) {
     { to: "/dashboard/portfolio", label: t("nav.portfolio"), icon: User },
     { to: "/dashboard/career", label: t("nav.career"), icon: Briefcase },
     { to: "/dashboard/community", label: t("nav.community"), icon: Users },
-    { to: "/dashboard/profile", label: t("nav.profile"), icon: User },
     { to: "/dashboard/settings", label: t("nav.settings"), icon: Settings },
   ];
 
   const adminItems = [
-    { to: "/admin", label: t("nav.admin"), icon: ShieldCheck },
-    { to: "/admin/users", label: t("nav.adminUsers"), icon: Users },
-    { to: "/admin/courses", label: t("nav.adminCourses"), icon: GraduationCap },
-    { to: "/admin/assessments", label: t("nav.adminAssessments"), icon: Sparkles },
-    { to: "/admin/projects", label: t("nav.adminProjects"), icon: FolderKanban },
+    { to: "/admin", label: t("nav.adminOverview"), icon: ShieldCheck, match: pathname === "/admin" },
+    { to: "/admin/users", label: t("nav.adminUsers"), icon: Users, match: pathname === "/admin/users" },
+    { to: "/admin/courses", label: t("nav.adminCourses"), icon: GraduationCap, match: pathname === "/admin/courses" },
+    { to: "/admin/assessments", label: t("nav.adminAssessments"), icon: Sparkles, match: pathname === "/admin/assessments" },
+    {
+      to: "/admin/projects?tab=projects",
+      label: t("nav.adminProjects"),
+      icon: FolderKanban,
+      match: pathname === "/admin/projects" && search.includes("tab=projects"),
+    },
+    {
+      to: "/admin/projects?tab=reviews",
+      label: t("nav.adminSubmissions"),
+      icon: ClipboardCheck,
+      match: pathname === "/admin/projects" && !search.includes("tab=projects"),
+    },
+    {
+      to: "/admin/courses#content",
+      label: t("nav.adminContent"),
+      icon: FileText,
+      match: false,
+    },
+    {
+      to: "/admin#analytics",
+      label: t("nav.adminAnalytics"),
+      icon: BarChart3,
+      match: false,
+    },
   ];
 
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-border bg-white p-4">
-      <nav className="flex-1 space-y-1" aria-label="Dashboard navigation">
+    <aside className="flex h-full w-64 flex-col border-r border-border bg-white">
+      {/* Sidebar Brand Logo */}
+      <div className="flex h-16 items-center border-b border-border px-4">
+        <Logo to="/dashboard" />
+      </div>
+
+      <nav className="flex-1 space-y-1 overflow-y-auto p-3.5" aria-label="Dashboard navigation">
         {items.map((item) => {
           const Icon = item.icon;
           const active =
@@ -62,8 +95,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                 active
-                  ? "bg-brand-navy text-white"
-                  : "text-brand-muted hover:bg-muted hover:text-brand-ink"
+                  ? "bg-brand-navy text-white shadow-soft"
+                  : "text-brand-muted hover:bg-muted hover:text-brand-ink",
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -73,13 +106,12 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         })}
 
         {isAdmin && (
-          <div className="pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-purple">
               {t("nav.admin")}
             </p>
             {adminItems.map((item) => {
               const Icon = item.icon;
-              const active = pathname === item.to;
               return (
                 <Link
                   key={item.to}
@@ -87,9 +119,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                   onClick={onNavigate}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-brand-purple text-white"
-                      : "text-brand-muted hover:bg-brand-purple/10 hover:text-brand-purple"
+                    item.match
+                      ? "bg-brand-purple text-white shadow-soft"
+                      : "text-brand-muted hover:bg-brand-purple/10 hover:text-brand-purple",
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
