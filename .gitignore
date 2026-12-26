@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+.env
+.env.local
+_archive_nextjs_prisma/
+prisma/
+*.log
+.DS_Store
