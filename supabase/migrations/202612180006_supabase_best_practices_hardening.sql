@@ -83,6 +83,61 @@ CREATE POLICY "Authenticated read published projects"
   TO authenticated
   USING (is_published = TRUE OR public.is_admin((select auth.uid())));
 
+-- 1b. Scope subscription_plans & private storage policies so anon never evaluates is_admin()/has_role()
+DROP POLICY IF EXISTS "Anyone can view active subscription plans" ON public.subscription_plans;
+CREATE POLICY "Anyone can view active subscription plans"
+  ON public.subscription_plans FOR SELECT
+  TO anon, authenticated
+  USING (is_active = TRUE);
+
+DROP POLICY IF EXISTS "Admins manage subscription plans" ON public.subscription_plans;
+CREATE POLICY "Admins manage subscription plans"
+  ON public.subscription_plans FOR ALL
+  TO authenticated
+  USING (public.is_admin((select auth.uid())))
+  WITH CHECK (public.is_admin((select auth.uid())));
+
+DROP POLICY IF EXISTS "Owners and reviewers read private project submissions" ON storage.objects;
+CREATE POLICY "Owners and reviewers read private project submissions"
+  ON storage.objects FOR SELECT
+  TO authenticated
+  USING (
+    bucket_id = 'project-submissions' AND (
+      (select auth.uid())::text = (storage.foldername(name))[1]
+      OR public.is_admin((select auth.uid()))
+      OR public.has_role((select auth.uid()), 'mentor')
+    )
+  );
+
+DROP POLICY IF EXISTS "Admins and instructors manage course thumbnails" ON storage.objects;
+CREATE POLICY "Admins and instructors manage course thumbnails"
+  ON storage.objects FOR ALL
+  TO authenticated
+  USING (
+    bucket_id = 'course-thumbnails'
+    AND (public.is_admin((select auth.uid())) OR public.has_role((select auth.uid()), 'instructor'))
+  )
+  WITH CHECK (
+    bucket_id = 'course-thumbnails'
+    AND (public.is_admin((select auth.uid())) OR public.has_role((select auth.uid()), 'instructor'))
+  );
+
+DROP POLICY IF EXISTS "Owners and admins read certificates" ON storage.objects;
+CREATE POLICY "Owners and admins read certificates"
+  ON storage.objects FOR SELECT
+  TO authenticated
+  USING (
+    bucket_id = 'certificates'
+    AND ((select auth.uid())::text = (storage.foldername(name))[1] OR public.is_admin((select auth.uid())))
+  );
+
+DROP POLICY IF EXISTS "Admins manage certificates" ON storage.objects;
+CREATE POLICY "Admins manage certificates"
+  ON storage.objects FOR ALL
+  TO authenticated
+  USING (bucket_id = 'certificates' AND public.is_admin((select auth.uid())))
+  WITH CHECK (bucket_id = 'certificates' AND public.is_admin((select auth.uid())));
+
 -- 2. Restrict EXECUTE on SECURITY DEFINER functions in public schema (never callable by anon/PUBLIC)
 REVOKE ALL ON FUNCTION public.has_role(UUID, TEXT) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.has_role(UUID, TEXT) TO authenticated;

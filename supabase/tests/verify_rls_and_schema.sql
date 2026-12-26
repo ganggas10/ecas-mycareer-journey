@@ -371,6 +371,12 @@ BEGIN
 
   SET LOCAL ROLE anon;
 
+  -- Anon MUST still be able to read active public subscription plans cleanly
+  SELECT COUNT(*) INTO v_count FROM public.subscription_plans;
+  IF v_count < 3 THEN
+    RAISE EXCEPTION 'FAIL: Anon could not read active subscription_plans (saw %).', v_count;
+  END IF;
+
   v_blocked := FALSE;
   BEGIN
     PERFORM public.is_admin(v_admin);
