@@ -354,7 +354,54 @@ BEGIN
     RAISE EXCEPTION 'FAIL: Admin could not inspect User A private submission file!';
   END IF;
 
-  RAISE NOTICE 'PASS [12/12]: Private storage bucket RLS isolation verified across User A, User B, and Admin!';
+  RAISE NOTICE 'PASS [12/13]: Private storage bucket RLS isolation verified across User A, User B, and Admin!';
+
+  -- --------------------------------------------------------------------------
+  -- CHECK 13: Supabase Best Practices Hardening (no deprecated auth.role(), anon locked)
+  -- --------------------------------------------------------------------------
+  RESET ROLE;
+
+  SELECT COUNT(*) INTO v_count
+  FROM pg_policies
+  WHERE schemaname = 'public'
+    AND (COALESCE(qual, '') ILIKE '%auth.role()%' OR COALESCE(with_check, '') ILIKE '%auth.role()%');
+  IF v_count > 0 THEN
+    RAISE EXCEPTION 'FAIL: Found % public RLS policy(ies) still referencing deprecated auth.role()!', v_count;
+  END IF;
+
+  SET LOCAL ROLE anon;
+
+  v_blocked := FALSE;
+  BEGIN
+    PERFORM public.is_admin(v_admin);
+  EXCEPTION WHEN insufficient_privilege THEN
+    v_blocked := TRUE;
+  END;
+  IF NOT v_blocked THEN
+    RAISE EXCEPTION 'FAIL: Anon role was able to execute SECURITY DEFINER function public.is_admin()!';
+  END IF;
+
+  v_blocked := FALSE;
+  BEGIN
+    PERFORM * FROM public.user_roles LIMIT 1;
+  EXCEPTION WHEN insufficient_privilege THEN
+    v_blocked := TRUE;
+  END;
+  IF NOT v_blocked THEN
+    RAISE EXCEPTION 'FAIL: Anon role was able to query public.user_roles!';
+  END IF;
+
+  v_blocked := FALSE;
+  BEGIN
+    PERFORM * FROM public.payments LIMIT 1;
+  EXCEPTION WHEN insufficient_privilege THEN
+    v_blocked := TRUE;
+  END;
+  IF NOT v_blocked THEN
+    RAISE EXCEPTION 'FAIL: Anon role was able to query public.payments!';
+  END IF;
+
+  RAISE NOTICE 'PASS [13/13]: Supabase security hardening (TO authenticated, function EXECUTE locks, anon lockdown) verified!';
 END;
 $$;
 

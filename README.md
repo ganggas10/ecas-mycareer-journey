@@ -60,8 +60,9 @@ Jalankan berkas SQL berikut secara berurutan di **Supabase Dashboard → SQL Edi
 3. `supabase/migrations/202612180003_storage_buckets.sql` — 5 bucket Storage & 10 kebijakan akses folder berbasis `auth.uid()`.
 4. `supabase/migrations/202612180004_timestamps_indexes_constraints.sql` — indeks performa (76 indeks), trigger `updated_at`, keunikan case-insensitive `username` & `public_slug`.
 5. `supabase/migrations/202612180005_rls_hardening_and_protections.sql` — immutability `assessment_results`, proteksi kolom reviewer pada `project_submissions`, pembatasan akses `anon` ke tabel privat.
-6. `supabase/seed.sql` — data demo bilingual (3 paket langganan, 4 jalur karier, 6 kursus demo, 7 asesmen, 3 proyek simulasi).
-7. *(Opsional direkomendasikan)* `supabase/seed_assessment_questions.sql` — pertanyaan & opsi skor tambahan untuk seluruh 7 kategori asesmen.
+6. `supabase/migrations/202612180006_supabase_best_practices_hardening.sql` — mengganti `auth.role()` deprecated menjadi `TO authenticated` + `(select auth.uid())`, mencabut `EXECUTE` dari `PUBLIC`/`anon` pada fungsi `SECURITY DEFINER`, serta mengunci penuh tabel privat dari `anon`.
+7. `supabase/seed.sql` — data demo bilingual (3 paket langganan, 4 jalur karier, 6 kursus demo, 7 asesmen, 3 proyek simulasi).
+8. *(Opsional direkomendasikan)* `supabase/seed_assessment_questions.sql` — pertanyaan & opsi skor tambahan untuk seluruh 7 kategori asesmen.
 
 ### Menetapkan Akun Admin Pertama (Aman dari SQL Editor)
 Pengguna tidak pernah dapat mempromosikan dirinya sendiri menjadi admin dari aplikasi. Untuk menetapkan akun admin pertama setelah mendaftar dan memverifikasi email, jalankan SQL berikut di **Supabase SQL Editor**:

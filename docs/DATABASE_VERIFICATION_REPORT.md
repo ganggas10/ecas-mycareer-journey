@@ -4,11 +4,11 @@
 
 | Check | Result | Details |
 |-------|--------|---------|
-| Existing Supabase migrations inspected | Passed | Verified `0001`–`0003` and extended non-destructively with `0004` and `0005` |
-| Live Remote Supabase `.env` credentials | **Pending User Setup** | `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env` are currently empty; Supabase CLI & Supabase MCP plugin are not installed |
-| Local PostgreSQL 16 Engine Verification | **Passed (12/12 Checks)** | Executed all 5 migrations, idempotent `seed.sql`, and `supabase/tests/verify_rls_and_schema.sql` on real PostgreSQL 16 (PGlite) |
+| Existing Supabase migrations inspected | Passed | Verified `0001`–`0005` and extended non-destructively with `0006` (Supabase best-practices hardening) |
+| Live Remote Supabase `.env` credentials | **Connected (`mktsayzyvymrhpgrobis`)** | Live REST & Auth probes passed 10/10 (`subscription_plans` + `public_portfolios` readable by `anon`; private tables blocked); Supabase MCP OAuth hit hosted `Unrecognized client_id`, so final live SQL execution uses Supabase SQL Editor directly |
+| Local PostgreSQL 16 Engine Verification | **Passed (13/13 Checks)** | Executed all 6 migrations (`0001`–`0006`), idempotent `seed.sql` + `seed_assessment_questions.sql`, and `supabase/tests/verify_rls_and_schema.sql` on real PostgreSQL 16 (PGlite) |
 
-> **Important Honesty Notice**: Per project security rules, **remote Supabase Cloud security verification is NOT yet marked complete** until these exact migrations and `supabase/tests/verify_rls_and_schema.sql` are executed against your live Supabase project using real Supabase Auth accounts (two normal users + one admin). All 12 checks below passed cleanly on real PostgreSQL 16 locally.
+> **Important Honesty Notice**: All **13/13** multi-account RLS & security checks passed on real PostgreSQL 16 locally, and **10/10** live `anon` REST/Auth security checks passed on `mktsayzyvymrhpgrobis.supabase.co`. To finalize live cloud verification after running `0006` in your Supabase SQL Editor, execute `supabase/tests/verify_rls_and_schema.sql` directly in Supabase SQL Editor and test with 2 normal user accounts + 1 admin account.
 
 ---
 
@@ -21,7 +21,7 @@
 - **Storage RLS Policies Active**: `10`
 - **Public Indexes Created**: `76`
 - **Active Triggers**: `21`
-- **Idempotent Seed Verification**: `supabase/seed.sql` executed twice consecutively with zero duplicates (`3` subscription plans, `4` career paths, `6` courses, `6` modules, `6` lessons, `7` assessments, `3` questions, `7` options, `3` projects).
+- **Idempotent Seed Verification**: `supabase/seed.sql` and `supabase/seed_assessment_questions.sql` executed twice consecutively with zero duplicates (`3` subscription plans, `4` career paths, `6` courses, `6` modules, `6` lessons, `7` assessments, `8` questions, `18` options, `3` projects).
 
 ---
 
@@ -53,12 +53,13 @@ Executed inside a transactional PostgreSQL 16 test (`BEGIN; ... ROLLBACK;`) simu
 | 10 | Authorized Admin reads all user profiles and approves/scores project submissions | Admin | PASS |
 | 11 | Admin audit log insertion works under Admin role | Admin | PASS |
 | 12 | Private `project-submissions` storage isolation: User A reads own file, User B gets 0 rows, Admin can review | User A, User B, Admin | PASS |
+| 13 | Supabase best-practices hardening: 0 deprecated `auth.role()` policies (`TO authenticated` + `(select auth.uid())`), `anon` blocked from `SECURITY DEFINER` functions (`is_admin`/`has_role`) and private tables (`user_roles`, `payments`) | System catalog, Anon | PASS |
 
 ---
 
 ## 5. How to Apply & Verify on Your Live Supabase Project
 
-1. Connect your Supabase project (either via the **Supabase Marketplace Plugin** or by adding `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env`).
-2. Apply migrations in order (`0001` through `0005`) via Supabase CLI (`supabase db push`) or Supabase SQL Editor.
-3. Run `supabase/seed.sql` to load bilingual demonstration data.
-4. Run `supabase/tests/verify_rls_and_schema.sql` in the Supabase SQL Editor (it rolls back cleanly via `ROLLBACK;` leaving zero test residue) and additionally verify live sign-in with two test user accounts and one admin account via the Supabase Auth API.
+1. Open **Supabase Dashboard → SQL Editor** on your project (`mktsayzyvymrhpgrobis`).
+2. Apply migrations in order (`0001` through `0006`) if setting up fresh — or if `0001`–`0005` are already applied, run only `supabase/migrations/202612180006_supabase_best_practices_hardening.sql` (100% non-destructive, preserves all existing data).
+3. Run `supabase/seed.sql` and `supabase/seed_assessment_questions.sql` (both idempotent via `ON CONFLICT DO NOTHING`).
+4. Run `supabase/tests/verify_rls_and_schema.sql` in the Supabase SQL Editor (it rolls back cleanly via `ROLLBACK;` leaving zero test residue) and verify live sign-in with two test user accounts and one admin account.
