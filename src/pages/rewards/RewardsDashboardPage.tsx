@@ -22,6 +22,7 @@ import {
   YAxis,
 } from "recharts";
 import { useAuth } from "@/hooks/useAuth";
+import { useTheme } from "@/hooks/ThemeContext";
 import { useRewardsOverview } from "@/hooks/useRewards";
 import { getLevelTierInfo } from "@/services/reward.service";
 import { formatCurrency } from "@/lib/utils";
@@ -36,6 +37,8 @@ import { Button } from "@/components/ui/button";
 export default function RewardsDashboardPage() {
   const { t, i18n } = useTranslation();
   const { userId } = useAuth();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const { data, isLoading, error, refetch } = useRewardsOverview(userId ?? undefined);
   const [chartRange, setChartRange] = useState<"weekly" | "monthly">("weekly");
 
@@ -211,11 +214,30 @@ export default function RewardsDashboardPage() {
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#64748B" }} />
-                    <YAxis tick={{ fontSize: 11, fill: "#64748B" }} />
-                    <Tooltip formatter={(val) => [`${val} XP`, "XP"]} />
-                    <Bar dataKey="xp" fill="#2563EB" radius={[6, 6, 0, 0]} maxBarSize={44} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#26354D" : "#E2E8F0"} />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#64748B" }}
+                    />
+                    <YAxis tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#64748B" }} />
+                    <Tooltip
+                      formatter={(val) => [`${val} XP`, "XP"]}
+                      contentStyle={{
+                        borderRadius: "10px",
+                        backgroundColor: isDark ? "#121B2E" : "#FFFFFF",
+                        borderColor: isDark ? "#334563" : "#E2E8F0",
+                        color: isDark ? "#F8FAFC" : "#172033",
+                        fontSize: "12px",
+                      }}
+                      labelStyle={{ color: isDark ? "#F8FAFC" : "#172033", fontWeight: 600 }}
+                      itemStyle={{ color: isDark ? "#60A5FA" : "#2563EB" }}
+                    />
+                    <Bar
+                      dataKey="xp"
+                      fill={isDark ? "#60A5FA" : "#2563EB"}
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={44}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

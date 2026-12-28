@@ -36,23 +36,23 @@
   }
 
   .dark {
-    --background: 222 47% 8%;           /* #0B1120 */
-    --foreground: 210 40% 96%;          /* #F1F5F9 */
+    --background: 222 47% 7%;           /* #0A0F1D */
+    --foreground: 210 40% 98%;          /* #F8FAFC */
     --card: 222 39% 12%;                /* #121B2E */
-    --card-foreground: 210 40% 96%;
-    --primary: 217 91% 60%;             /* #3B82F6 */
+    --card-foreground: 210 40% 98%;
+    --primary: 213 94% 62%;             /* #4493F8 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 216 55% 24%;           /* #1B3660 */
+    --secondary: 215 62% 33%;           /* #1E4D8C */
     --secondary-foreground: 0 0% 100%;
-    --muted: 217 33% 17%;               /* #1D283A */
-    --muted-foreground: 215 20% 68%;    /* #94A3B8 */
-    --accent: 174 75% 38%;              /* #18A99D */
+    --muted: 217 33% 18%;               /* #1F2B3E */
+    --muted-foreground: 215 24% 74%;    /* #A8B7CC */
+    --accent: 174 75% 40%;              /* #19B3A6 */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 30% 21%;              /* #243247 */
-    --input: 217 30% 24%;
-    --ring: 217 91% 60%;
+    --border: 217 28% 24%;              /* #2B3A52 */
+    --input: 217 28% 26%;               /* #2F405B */
+    --ring: 213 94% 62%;
   }
 
   * {
@@ -64,7 +64,13 @@
   }
 }
 
-/* Comprehensive Dark Mode Surface & Contrast Harmonization */
+/* ============================================================================
+   HIGH-CONTRAST DARK MODE HARMONIZATION
+   Ensures zero text blends into backgrounds across all cards, badges, banners,
+   forms, and utility surfaces.
+   ============================================================================ */
+
+/* Elevated surfaces */
 .dark .bg-white {
   background-color: hsl(var(--card));
 }
@@ -78,39 +84,122 @@
 }
 
 .dark .bg-slate-50,
-.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/40,
+.dark .bg-slate-50\/50,
 .dark .bg-slate-50\/60,
-.dark .bg-slate-50\/50 {
-  background-color: hsl(217 33% 15%);
+.dark .bg-slate-50\/70 {
+  background-color: #172236;
 }
 
 .dark .bg-slate-100 {
-  background-color: hsl(217 33% 18%);
+  background-color: #1d2a40;
+}
+
+.dark .bg-slate-200,
+.dark .bg-slate-200\/80 {
+  background-color: #26354d;
+}
+
+.dark .hover\:bg-slate-50:hover {
+  background-color: #1f2e47;
+}
+
+/* White-origin gradients (e.g. CertificateCard) */
+.dark .from-white {
+  --tw-gradient-from: #121b2e var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(18 27 46 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.dark .to-white {
+  --tw-gradient-to: #121b2e var(--tw-gradient-to-position);
+}
+
+.dark .to-teal-50\/40 {
+  --tw-gradient-to: rgba(20, 184, 166, 0.16) var(--tw-gradient-to-position);
+}
+
+/* Form controls (inputs, textareas, native selects & options) */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+  background-color: #0d1526;
+  color: #f8fafc;
+  border-color: #334563;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark select option {
+  background-color: #121b2e;
+  color: #f8fafc;
+}
+
+/* Brand Navy: brighter royal navy for solid buttons/tabs, bright slate for text */
+.dark .bg-brand-navy {
+  background-color: #1e4d8c;
+}
+
+.dark .hover\:bg-brand-navy\/90:hover {
+  background-color: #255ca6;
+}
+
+.dark .bg-brand-navy\/5,
+.dark .bg-brand-navy\/10 {
+  background-color: rgba(96, 165, 250, 0.16);
+}
+
+.dark .border-brand-navy\/15,
+.dark .border-brand-navy\/20 {
+  border-color: rgba(96, 165, 250, 0.35);
 }
 
 .dark .text-brand-navy {
-  color: #e2e8f0;
+  color: #f1f5f9;
 }
 
+/* Brand Accent Text Colors — boosted luminance for >= 7:1 contrast on dark cards */
+.dark .text-brand-blue {
+  color: #60a5fa;
+}
+
+.dark .text-brand-teal {
+  color: #2dd4bf;
+}
+
+.dark .text-brand-purple {
+  color: #c4b5fd;
+}
+
+/* Dark-safe slate text overrides */
 .dark .text-slate-900,
 .dark .text-slate-800,
 .dark .text-slate-700 {
-  color: #e2e8f0;
+  color: #f1f5f9;
 }
 
 .dark .text-slate-600,
 .dark .text-slate-500 {
-  color: #94a3b8;
+  color: #cbd5e1;
 }
 
+/* Tinted status & info boxes (Teal, Blue, Purple, Amber, Red) */
 .dark .bg-teal-50,
+.dark .bg-teal-50\/40,
 .dark .bg-teal-50\/50,
-.dark .bg-teal-50\/40 {
-  background-color: rgba(15, 157, 146, 0.14);
+.dark .bg-teal-50\/60,
+.dark .bg-teal-50\/70,
+.dark .bg-brand-teal\/5,
+.dark .bg-brand-teal\/10 {
+  background-color: rgba(20, 184, 166, 0.15);
 }
 
-.dark .border-teal-200 {
-  border-color: rgba(15, 157, 146, 0.35);
+.dark .border-teal-200,
+.dark .border-teal-200\/80 {
+  border-color: rgba(45, 212, 191, 0.35);
 }
 
 .dark .text-teal-800,
@@ -119,13 +208,16 @@
 }
 
 .dark .bg-blue-50,
+.dark .bg-blue-50\/40,
 .dark .bg-blue-50\/50,
-.dark .bg-blue-50\/70 {
-  background-color: rgba(37, 99, 235, 0.15);
+.dark .bg-blue-50\/70,
+.dark .bg-brand-blue\/5,
+.dark .bg-brand-blue\/10 {
+  background-color: rgba(59, 130, 246, 0.16);
 }
 
 .dark .border-blue-200 {
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(96, 165, 250, 0.35);
 }
 
 .dark .text-blue-800,
@@ -133,37 +225,48 @@
   color: #93c5fd;
 }
 
+.dark .bg-purple-50\/70,
+.dark .bg-brand-purple\/5,
+.dark .bg-brand-purple\/10 {
+  background-color: rgba(167, 139, 250, 0.16);
+}
+
+.dark .border-purple-200 {
+  border-color: rgba(196, 181, 253, 0.35);
+}
+
 .dark .bg-amber-50,
 .dark .bg-amber-50\/80 {
-  background-color: rgba(245, 158, 11, 0.14);
+  background-color: rgba(245, 158, 11, 0.15);
 }
 
 .dark .border-amber-200 {
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: rgba(251, 191, 36, 0.35);
 }
 
+.dark .text-amber-600,
+.dark .text-amber-700,
 .dark .text-amber-800,
 .dark .text-amber-900 {
-  color: #fcd34d;
+  color: #fde68a;
 }
 
-.dark .bg-red-50 {
-  background-color: rgba(239, 68, 68, 0.14);
+.dark .bg-red-50,
+.dark .bg-red-50\/60 {
+  background-color: rgba(239, 68, 68, 0.15);
 }
 
 .dark .border-red-200 {
-  border-color: rgba(239, 68, 68, 0.35);
+  border-color: rgba(248, 113, 113, 0.38);
 }
 
+.dark .text-red-600,
 .dark .text-red-700,
-.dark .text-red-800 {
+.dark .text-red-800,
+.dark .text-red-900 {
   color: #fca5a5;
 }
 
 .dark .hover\:bg-red-50:hover {
-  background-color: rgba(239, 68, 68, 0.18);
-}
-
-.dark .hover\:bg-slate-50:hover {
-  background-color: hsl(217 33% 19%);
+  background-color: rgba(239, 68, 68, 0.22);
 }

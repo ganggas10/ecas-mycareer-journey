@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { GraduationCap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/hooks/ThemeContext";
 
 interface LearningChartItem {
   id: string;
@@ -25,6 +26,11 @@ interface LearningProgressChartProps {
 
 export function LearningProgressChart({ items }: LearningProgressChartProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+  const gridColor = isDark ? "#26354D" : "#E2E8F0";
+  const axisColor = isDark ? "#334563" : "#CBD5E1";
+  const tickColor = isDark ? "#CBD5E1" : "#64748B";
 
   const chartData = items.slice(0, 6).map((item) => ({
     name: item.title.replace(/^\[Demo\]\s*/i, "").slice(0, 18),
@@ -57,27 +63,36 @@ export function LearningProgressChart({ items }: LearningProgressChartProps) {
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: "#64748B" }}
-                  axisLine={{ stroke: "#CBD5E1" }}
+                  tick={{ fontSize: 11, fill: tickColor }}
+                  axisLine={{ stroke: axisColor }}
                 />
                 <YAxis
                   domain={[0, 100]}
-                  tick={{ fontSize: 11, fill: "#64748B" }}
+                  tick={{ fontSize: 11, fill: tickColor }}
                   unit="%"
-                  axisLine={{ stroke: "#CBD5E1" }}
+                  axisLine={{ stroke: axisColor }}
                 />
                 <Tooltip
                   formatter={(value) => [`${value}%`, t("nav.learning")]}
                   contentStyle={{
                     borderRadius: "10px",
-                    borderColor: "#E2E8F0",
+                    backgroundColor: isDark ? "#121B2E" : "#FFFFFF",
+                    borderColor: isDark ? "#334563" : "#E2E8F0",
+                    color: isDark ? "#F8FAFC" : "#172033",
                     fontSize: "12px",
                   }}
+                  labelStyle={{ color: isDark ? "#F8FAFC" : "#172033", fontWeight: 600 }}
+                  itemStyle={{ color: isDark ? "#2DD4BF" : "#0F9D92" }}
                 />
-                <Bar dataKey="progress" fill="#0F9D92" radius={[6, 6, 0, 0]} maxBarSize={42} />
+                <Bar
+                  dataKey="progress"
+                  fill={isDark ? "#2DD4BF" : "#0F9D92"}
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={42}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
