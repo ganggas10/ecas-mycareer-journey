@@ -52,15 +52,28 @@ export function VideoPlayerWrapper({ videoUrl, title }: VideoPlayerWrapperProps)
 
   if (embedUrl) {
     return (
-      <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-sm">
-        <div className="aspect-video w-full">
+      <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
+        <div className="aspect-video w-full bg-black">
           <iframe
             src={embedUrl}
             title={title}
             className="h-full w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-brand-surface px-4 py-2.5 text-xs">
+          <span className="font-medium text-brand-muted">{title}</span>
+          <a
+            href={videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            {t("learning.openExternalVideo")}
+          </a>
         </div>
       </div>
     );
