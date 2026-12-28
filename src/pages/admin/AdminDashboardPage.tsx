@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   ClipboardCheck,
+  Coins,
   FolderKanban,
   Globe,
   GraduationCap,
@@ -53,6 +54,12 @@ export default function AdminDashboardPage() {
       label: t("nav.adminProjects"),
       icon: FolderKanban,
       count: stats.pendingSubmissions,
+    },
+    {
+      to: "/admin/rewards",
+      label: t("nav.adminRewards"),
+      icon: Coins,
+      count: "XP & IDR",
     },
   ];
 
