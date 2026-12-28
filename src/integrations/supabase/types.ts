@@ -849,6 +849,7 @@ export interface Database {
           bank_code: string | null;
           is_verified: boolean;
           is_active: boolean;
+          is_primary: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -863,6 +864,7 @@ export interface Database {
           bank_code?: string | null;
           is_verified?: boolean;
           is_active?: boolean;
+          is_primary?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["payout_methods"]["Insert"]>;
         Relationships: [];
@@ -968,6 +970,136 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["payout_webhook_events"]["Insert"]>;
         Relationships: [];
       };
+      user_settings: {
+        Row: {
+          user_id: string;
+          theme_mode: "light" | "dark" | "system";
+          font_size: "small" | "normal" | "large";
+          accent_color: "blue" | "teal" | "purple" | "navy";
+          daily_learning_minutes: number;
+          weekly_learning_days: number;
+          reminder_time: string;
+          target_skills: Json;
+          learning_style: "video" | "reading" | "project" | "mixed";
+          course_recommendation_mode: "balanced" | "beginner_first" | "career_focused" | "project_heavy";
+          roadmap_pace: "relaxed" | "steady" | "intensive";
+          roadmap_auto_sync: boolean;
+          notification_preferences: Json;
+          notification_frequency: "instant" | "daily_digest" | "weekly_digest";
+          quiet_hours_enabled: boolean;
+          quiet_hours_start: string;
+          quiet_hours_end: string;
+          login_activity_alerts: boolean;
+          profile_visibility: "public" | "members_only" | "private";
+          xp_visibility: boolean;
+          community_profile_visibility: boolean;
+          mentor_data_access: "none" | "summary_only" | "full_progress";
+          high_contrast: boolean;
+          reduce_motion: boolean;
+          keyboard_focus_enhanced: boolean;
+          screen_reader_hints: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          theme_mode?: "light" | "dark" | "system";
+          font_size?: "small" | "normal" | "large";
+          accent_color?: "blue" | "teal" | "purple" | "navy";
+          daily_learning_minutes?: number;
+          weekly_learning_days?: number;
+          reminder_time?: string;
+          target_skills?: Json;
+          learning_style?: "video" | "reading" | "project" | "mixed";
+          course_recommendation_mode?: "balanced" | "beginner_first" | "career_focused" | "project_heavy";
+          roadmap_pace?: "relaxed" | "steady" | "intensive";
+          roadmap_auto_sync?: boolean;
+          notification_preferences?: Json;
+          notification_frequency?: "instant" | "daily_digest" | "weekly_digest";
+          quiet_hours_enabled?: boolean;
+          quiet_hours_start?: string;
+          quiet_hours_end?: string;
+          login_activity_alerts?: boolean;
+          profile_visibility?: "public" | "members_only" | "private";
+          xp_visibility?: boolean;
+          community_profile_visibility?: boolean;
+          mentor_data_access?: "none" | "summary_only" | "full_progress";
+          high_contrast?: boolean;
+          reduce_motion?: boolean;
+          keyboard_focus_enhanced?: boolean;
+          screen_reader_hints?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_settings"]["Insert"]>;
+        Relationships: [];
+      };
+      user_login_activities: {
+        Row: {
+          id: string;
+          user_id: string;
+          device_label: string;
+          browser: string;
+          os: string;
+          session_fingerprint: string;
+          is_active: boolean;
+          logged_in_at: string;
+          last_seen_at: string;
+          revoked_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          device_label?: string;
+          browser?: string;
+          os?: string;
+          session_fingerprint: string;
+          is_active?: boolean;
+          revoked_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_login_activities"]["Insert"]>;
+        Relationships: [];
+      };
+      support_tickets: {
+        Row: {
+          id: string;
+          user_id: string;
+          ticket_type: "support" | "bug_report" | "feedback";
+          subject: string;
+          message: string;
+          status: "open" | "in_progress" | "resolved" | "closed";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          ticket_type: "support" | "bug_report" | "feedback";
+          subject: string;
+          message: string;
+          status?: "open" | "in_progress" | "resolved" | "closed";
+        };
+        Update: Partial<Database["public"]["Tables"]["support_tickets"]["Insert"]>;
+        Relationships: [];
+      };
+      account_deletion_requests: {
+        Row: {
+          id: string;
+          user_id: string;
+          reason: string;
+          status: "pending" | "cancelled" | "processed";
+          requested_at: string;
+          cancelled_at: string | null;
+          processed_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          reason: string;
+          status?: "pending" | "cancelled" | "processed";
+          cancelled_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["account_deletion_requests"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: {
       public_portfolios: {
@@ -1069,6 +1201,28 @@ export interface Database {
           period_xp: number;
           is_current_user: boolean;
         }>;
+      };
+      set_primary_payout_method: {
+        Args: { _payout_method_id: string };
+        Returns: undefined;
+      };
+      update_payout_method: {
+        Args: {
+          _payout_method_id: string;
+          _account_name: string;
+          _account_number?: string | null;
+          _bank_code?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["payout_methods"]["Row"];
+      };
+      log_user_login_activity: {
+        Args: {
+          _device_label: string;
+          _browser: string;
+          _os: string;
+          _session_fingerprint: string;
+        };
+        Returns: string;
       };
     };
   };

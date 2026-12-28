@@ -353,3 +353,85 @@
 .dark .hover\:bg-red-50:hover {
   background-color: rgba(239, 68, 68, 0.26);
 }
+
+/* ============================================================================
+   ACCESSIBILITY & APPEARANCE PREFERENCES (Font Size, Accent, High Contrast,
+   Reduce Motion, Enhanced Keyboard Focus)
+   ============================================================================ */
+
+html[data-font-size="small"] {
+  font-size: 14.5px;
+}
+
+html[data-font-size="normal"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+html[data-accent="blue"] {
+  --primary: 221 83% 53%;
+  --ring: 221 83% 53%;
+}
+
+html[data-accent="teal"] {
+  --primary: 175 83% 34%;
+  --ring: 175 83% 34%;
+}
+
+html[data-accent="purple"] {
+  --primary: 255 62% 58%;
+  --ring: 255 62% 58%;
+}
+
+html[data-accent="navy"] {
+  --primary: 216 66% 32%;
+  --ring: 216 66% 32%;
+}
+
+html.dark[data-accent="blue"] {
+  --primary: 213 94% 62%;
+  --ring: 213 94% 62%;
+}
+
+html.dark[data-accent="teal"] {
+  --primary: 174 75% 42%;
+  --ring: 174 75% 42%;
+}
+
+html.dark[data-accent="purple"] {
+  --primary: 263 80% 70%;
+  --ring: 263 80% 70%;
+}
+
+html.dark[data-accent="navy"] {
+  --primary: 214 82% 58%;
+  --ring: 214 82% 58%;
+}
+
+html.high-contrast {
+  --border: 215 35% 45%;
+}
+
+html.dark.high-contrast {
+  --background: 222 50% 4%;
+  --card: 222 45% 8%;
+  --border: 214 45% 55%;
+  --muted-foreground: 210 40% 94%;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.enhanced-focus *:focus-visible {
+  outline: 3px solid hsl(var(--ring)) !important;
+  outline-offset: 2px !important;
+}

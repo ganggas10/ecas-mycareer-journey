@@ -77,6 +77,95 @@ export const authService = {
     if (error) throw error;
   },
 
+  async updateEmail(newEmail: string) {
+    const client = getSupabaseClient();
+    const redirectTo = `${import.meta.env.VITE_APP_URL || window.location.origin}/auth/callback`;
+    const { data, error } = await client.auth.updateUser(
+      { email: newEmail.trim() },
+      { emailRedirectTo: redirectTo },
+    );
+    if (error) throw error;
+    return data;
+  },
+
+  async signOutAllDevices() {
+    const client = getSupabaseClient();
+    const { error } = await client.auth.signOut({ scope: "global" });
+    if (error) throw error;
+  },
+
+  async getAuthSecurityInfo(): Promise<{
+    email: string | null;
+    emailConfirmedAt: string | null;
+    lastSignInAt: string | null;
+    createdAt: string | null;
+    mfaFactors: Array<{ id: string; friendlyName: string | null; status: string; factorType: string }>;
+    mfaSupported: boolean;
+  }> {
+    const client = getSupabaseClient();
+    const { data: userData, error: userErr } = await client.auth.getUser();
+    if (userErr) throw userErr;
+    const u = userData.user;
+
+    let mfaFactors: Array<{
+      id: string;
+      friendlyName: string | null;
+      status: string;
+      factorType: string;
+    }> = [];
+    let mfaSupported = true;
+    try {
+      const { data: factorsData, error: factorsErr } = await client.auth.mfa.listFactors();
+      if (factorsErr) {
+        mfaSupported = false;
+      } else {
+        mfaFactors = (factorsData?.totp ?? []).map((f) => ({
+          id: f.id,
+          friendlyName: f.friendly_name ?? null,
+          status: f.status,
+          factorType: f.factor_type,
+        }));
+      }
+    } catch {
+      mfaSupported = false;
+    }
+
+    return {
+      email: u?.email ?? null,
+      emailConfirmedAt: u?.email_confirmed_at ?? null,
+      lastSignInAt: u?.last_sign_in_at ?? null,
+      createdAt: u?.created_at ?? null,
+      mfaFactors,
+      mfaSupported,
+    };
+  },
+
+  async enrollTotpMfa(friendlyName = "MyCareer Journey Authenticator") {
+    const client = getSupabaseClient();
+    const { data, error } = await client.auth.mfa.enroll({
+      factorType: "totp",
+      friendlyName,
+    });
+    if (error) throw error;
+    return data;
+  },
+
+  async verifyTotpMfa(factorId: string, code: string) {
+    const client = getSupabaseClient();
+    const { data, error } = await client.auth.mfa.challengeAndVerify({
+      factorId,
+      code: code.trim(),
+    });
+    if (error) throw error;
+    return data;
+  },
+
+  async unenrollMfa(factorId: string) {
+    const client = getSupabaseClient();
+    const { error } = await client.auth.mfa.unenroll({ factorId });
+    if (error) throw error;
+  },
+
   async exchangeCodeForSession(code: string) {
     const client = getSupabaseClient();
     const { data, error } = await client.auth.exchangeCodeForSession(code);

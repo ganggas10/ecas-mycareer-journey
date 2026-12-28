@@ -3,6 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { authService } from "@/services/auth.service";
 import { profileService } from "@/services/profile.service";
+import { settingsService } from "@/services/settings.service";
+import { useTheme } from "@/hooks/ThemeContext";
 import type { AppRole, AuthState } from "@/types/auth";
 
 export interface AuthContextValue extends AuthState {
@@ -29,6 +31,7 @@ export const AuthContext = createContext<AuthContextValue>({
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AuthState>(initialState);
   const queryClient = useQueryClient();
+  const { applyAppearance } = useTheme();
 
   const loadUserContext = useCallback(async () => {
     if (!supabase) {
@@ -53,10 +56,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       const activeUser = userCheck.user;
-      const [profile, roles] = await Promise.all([
+      const [profile, roles, savedSettings] = await Promise.all([
         profileService.getProfile(activeUser.id).catch(() => null),
         authService.fetchUserRoles(activeUser.id).catch(() => [] as AppRole[]),
+        settingsService.getOrCreateSettings(activeUser.id).catch(() => null),
       ]);
+
+      // Sync persisted appearance & accessibility settings upon login/restore
+      if (savedSettings) {
+        applyAppearance({
+          themeMode: savedSettings.theme_mode,
+          fontSize: savedSettings.font_size,
+          accentColor: savedSettings.accent_color,
+          highContrast: savedSettings.high_contrast,
+          reduceMotion: savedSettings.reduce_motion,
+          keyboardFocusEnhanced: savedSettings.keyboard_focus_enhanced,
+          screenReaderHints: savedSettings.screen_reader_hints,
+        });
+      }
+
+      // Record real device login activity non-blockingly
+      void settingsService.recordCurrentLoginActivity();
 
       setState({
         userId: activeUser.id,
@@ -70,7 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       setState({ ...initialState, isLoading: false, isSupabaseReady: true });
     }
-  }, [queryClient]);
+  }, [applyAppearance, queryClient]);
 
   useEffect(() => {
     void loadUserContext();

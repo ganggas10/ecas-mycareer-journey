@@ -1,73 +1,80 @@
-import { useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, CheckCircle2, Globe, Loader2, Lock, LogOut, ShieldCheck } from "lucide-react";
+import {
+  Accessibility,
+  Bell,
+  BookOpen,
+  CreditCard,
+  Eye,
+  HelpCircle,
+  Palette,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
-import { ProfilePhotoUploader } from "@/components/profile/ProfilePhotoUploader";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import { ErrorState } from "@/components/common/ErrorState";
+import { ProfileSettingsSection } from "@/components/settings/ProfileSettingsSection";
+import { AppearanceSettingsSection } from "@/components/settings/AppearanceSettingsSection";
+import { LearningSettingsSection } from "@/components/settings/LearningSettingsSection";
+import { NotificationsSettingsSection } from "@/components/settings/NotificationsSettingsSection";
+import { SecuritySettingsSection } from "@/components/settings/SecuritySettingsSection";
+import { PrivacySettingsSection } from "@/components/settings/PrivacySettingsSection";
+import { PaymentSettingsSection } from "@/components/settings/PaymentSettingsSection";
+import { AccessibilitySettingsSection } from "@/components/settings/AccessibilitySettingsSection";
+import { HelpSupportSection } from "@/components/settings/HelpSupportSection";
 import { useAuth } from "@/hooks/useAuth";
-import { useLanguage } from "@/hooks/useLanguage";
-import { profileService } from "@/services/profile.service";
-import { authService, mapAuthErrorKey } from "@/services/auth.service";
-import type { SupportedLanguage } from "@/types/auth";
+import { useUserSettings } from "@/hooks/useSettings";
+import { cn } from "@/lib/utils";
+
+type SettingsTabKey =
+  | "profile"
+  | "preferences"
+  | "learning"
+  | "notifications"
+  | "security"
+  | "privacy"
+  | "payments"
+  | "accessibility"
+  | "help";
+
+const SETTINGS_TABS: Array<{ key: SettingsTabKey; icon: typeof User }> = [
+  { key: "profile", icon: User },
+  { key: "preferences", icon: Palette },
+  { key: "learning", icon: BookOpen },
+  { key: "notifications", icon: Bell },
+  { key: "security", icon: ShieldCheck },
+  { key: "privacy", icon: Eye },
+  { key: "payments", icon: CreditCard },
+  { key: "accessibility", icon: Accessibility },
+  { key: "help", icon: HelpCircle },
+];
 
 export default function SettingsPage() {
   const { t } = useTranslation();
-  const { language, setLanguage } = useLanguage();
-  const { userId, email, roles, refreshAuth, signOut } = useAuth();
+  const { userId } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { data: settings, isLoading, error, refetch } = useUserSettings(userId ?? undefined);
 
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [savingLang, setSavingLang] = useState(false);
-  const [savingPw, setSavingPw] = useState(false);
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  const activeTab: SettingsTabKey = useMemo(() => {
+    const raw = searchParams.get("tab") as SettingsTabKey | null;
+    if (raw && SETTINGS_TABS.some((tab) => tab.key === raw)) {
+      return raw;
+    }
+    return "profile";
+  }, [searchParams]);
 
-  async function handleLanguageChange(lang: SupportedLanguage) {
-    setSavingLang(true);
-    setSuccess("");
-    setError("");
-    try {
-      await setLanguage(lang);
-      if (userId) {
-        await profileService.updateProfileFields(userId, { preferred_language: lang });
-        await refreshAuth();
-      }
-      setSuccess(t("settingsPage.languageSaved"));
-    } catch {
-      setError(t("status.errorGeneric"));
-    } finally {
-      setSavingLang(false);
-    }
-  }
+  const setActiveTab = (tab: SettingsTabKey) => {
+    setSearchParams({ tab }, { replace: true });
+  };
 
-  async function handlePasswordUpdate(e: React.FormEvent) {
-    e.preventDefault();
-    setSuccess("");
-    setError("");
-    if (newPassword.length < 8) {
-      setError(t("validation.passwordMin"));
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError(t("validation.passwordMismatch"));
-      return;
-    }
-    setSavingPw(true);
-    try {
-      await authService.updatePassword(newPassword);
-      setNewPassword("");
-      setConfirmPassword("");
-      setSuccess(t("settingsPage.passwordUpdated"));
-    } catch (err) {
-      setError(t(mapAuthErrorKey(err)));
-    } finally {
-      setSavingPw(false);
-    }
-  }
+  const needsSettingsRow =
+    activeTab === "learning" ||
+    activeTab === "notifications" ||
+    activeTab === "security" ||
+    activeTab === "privacy" ||
+    activeTab === "accessibility";
 
   return (
     <div>
@@ -77,113 +84,71 @@ export default function SettingsPage() {
         description={t("settingsPage.subtitle")}
       />
 
-      <div className="container max-w-3xl space-y-6 py-8">
-        {error && (
-          <div role="alert" className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs text-red-700">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{error}</span>
+      <div className="container py-8">
+        <div className="grid gap-6 lg:grid-cols-12">
+          {/* Category Navigation: Horizontal scrollable pills on mobile, Sticky vertical sidebar on desktop */}
+          <aside className="lg:col-span-3" aria-label="Settings categories">
+            <nav className="flex gap-1.5 overflow-x-auto pb-2 lg:sticky lg:top-20 lg:flex-col lg:overflow-visible lg:rounded-xl lg:border lg:border-border lg:bg-card lg:p-2 lg:shadow-soft">
+              {SETTINGS_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const active = activeTab === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActiveTab(tab.key)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-left text-xs font-semibold transition sm:text-sm",
+                      active
+                        ? "bg-brand-navy text-white shadow-soft"
+                        : "border border-border bg-card text-brand-muted hover:bg-muted hover:text-brand-ink lg:border-0 lg:bg-transparent",
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="whitespace-nowrap">
+                      {t(`settingsCenter.categories.${tab.key}`)}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+
+          {/* Active Category Content */}
+          <div className="min-w-0 lg:col-span-9">
+            {needsSettingsRow && isLoading ? (
+              <LoadingSpinner />
+            ) : needsSettingsRow && (error || !settings) ? (
+              <ErrorState
+                message={error instanceof Error ? error.message : t("status.errorGeneric")}
+                onRetry={() => void refetch()}
+              />
+            ) : (
+              <>
+                {activeTab === "profile" && <ProfileSettingsSection />}
+                {activeTab === "preferences" && <AppearanceSettingsSection />}
+                {activeTab === "learning" && settings && (
+                  <LearningSettingsSection settings={settings} />
+                )}
+                {activeTab === "notifications" && settings && (
+                  <NotificationsSettingsSection settings={settings} />
+                )}
+                {activeTab === "security" && settings && (
+                  <SecuritySettingsSection settings={settings} />
+                )}
+                {activeTab === "privacy" && settings && (
+                  <PrivacySettingsSection settings={settings} />
+                )}
+                {activeTab === "payments" && <PaymentSettingsSection />}
+                {activeTab === "accessibility" && settings && (
+                  <AccessibilitySettingsSection settings={settings} />
+                )}
+                {activeTab === "help" && <HelpSupportSection />}
+              </>
+            )}
           </div>
-        )}
-        {success && (
-          <div className="flex items-center gap-2 rounded-lg border border-brand-teal/30 bg-brand-teal/10 p-3.5 text-xs text-brand-navy">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-teal" />
-            <span>{success}</span>
-          </div>
-        )}
-
-        {/* Profile Photo Management */}
-        <ProfilePhotoUploader compact />
-
-        {/* Language Preference */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Globe className="h-4 w-4 text-brand-teal" />
-              {t("settingsPage.languageTitle")}
-            </CardTitle>
-            <CardDescription>{t("settingsPage.languageDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            {(["id", "en"] as const).map((lang) => (
-              <Button
-                key={lang}
-                type="button"
-                variant={language === lang ? "navy" : "outline"}
-                disabled={savingLang}
-                onClick={() => void handleLanguageChange(lang)}
-              >
-                {lang === "id" ? "Bahasa Indonesia (ID)" : "English (EN)"}
-              </Button>
-            ))}
-          </CardContent>
-        </Card>
-
-        {/* Change Password */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Lock className="h-4 w-4 text-brand-navy" />
-              {t("settingsPage.passwordTitle")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={(e) => void handlePasswordUpdate(e)} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <Label htmlFor="set-pw">{t("auth.newPasswordLabel")}</Label>
-                  <Input
-                    id="set-pw"
-                    type="password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder={t("auth.passwordPlaceholder")}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="set-pw2">{t("auth.confirmPasswordLabel")}</Label>
-                  <Input
-                    id="set-pw2"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder={t("auth.confirmPasswordPlaceholder")}
-                  />
-                </div>
-              </div>
-              <Button type="submit" variant="teal" disabled={savingPw}>
-                {savingPw && <Loader2 className="h-4 w-4 animate-spin" />}
-                {t("auth.updatePasswordButton")}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-
-        {/* Account & Roles Info */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <ShieldCheck className="h-4 w-4 text-brand-purple" />
-              {t("settingsPage.accountTitle")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1 text-sm">
-              <p className="font-semibold text-brand-ink">{email}</p>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs text-brand-muted">{t("settingsPage.rolesLabel")}:</span>
-                {roles.map((r) => (
-                  <Badge key={r} variant={r === "admin" ? "purple" : "teal"}>
-                    {r}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-            <Button variant="outline" onClick={() => void signOut()}>
-              <LogOut className="h-4 w-4" />
-              {t("nav.logout")}
-            </Button>
-          </CardContent>
-        </Card>
+        </div>
       </div>
     </div>
   );
