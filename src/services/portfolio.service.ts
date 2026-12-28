@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/integrations/supabase/client";
+import { rewardService } from "@/services/reward.service";
 import type { Database } from "@/integrations/supabase/types";
 import type { Json } from "@/types/database";
 
@@ -264,6 +265,9 @@ export const portfolioService = {
       .single();
 
     if (error) throw error;
+    if (payload.is_public) {
+      await rewardService.tryClaimVerifiedXp("portfolio_approved", data.id);
+    }
     return data as PortfolioItemRow;
   },
 

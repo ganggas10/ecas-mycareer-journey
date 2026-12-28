@@ -1,4 +1,5 @@
 import { getSupabaseClient, supabase } from "@/integrations/supabase/client";
+import { rewardService } from "@/services/reward.service";
 import type { ExperienceLevel, SupportedLanguage, UserProfile } from "@/types/auth";
 
 export interface OnboardingPayload {
@@ -56,6 +57,7 @@ export const profileService = {
       .single();
 
     if (error) throw error;
+    await rewardService.tryClaimVerifiedXp("profile_complete", null);
     return data as UserProfile;
   },
 
@@ -101,6 +103,7 @@ export const profileService = {
       .single();
 
     if (updateErr) throw updateErr;
+    await rewardService.tryClaimVerifiedXp("profile_complete", null);
     return data as UserProfile;
   },
 
@@ -127,6 +130,7 @@ export const profileService = {
       .select("*")
       .single();
     if (error) throw error;
+    await rewardService.tryClaimVerifiedXp("profile_complete", null);
     return data as UserProfile;
   },
 

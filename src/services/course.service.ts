@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/integrations/supabase/client";
+import { rewardService } from "@/services/reward.service";
 import type { Database } from "@/integrations/supabase/types";
 
 export type CourseRow = Database["public"]["Tables"]["courses"]["Row"];
@@ -369,6 +370,13 @@ export const courseService = {
       .eq("course_id", courseId);
 
     if (enrollUpdateErr) throw enrollUpdateErr;
+
+    if (completed) {
+      await rewardService.tryClaimVerifiedXp("lesson_complete", lessonId);
+      if (isCourseDone) {
+        await rewardService.tryClaimVerifiedXp("course_complete", courseId);
+      }
+    }
 
     return { completed, progressPercentage, status };
   },

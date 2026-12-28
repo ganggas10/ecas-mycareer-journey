@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/integrations/supabase/client";
+import { rewardService } from "@/services/reward.service";
 import type { CareerPathRecord, MilestoneStatus, RoadmapMilestoneRecord } from "@/types/career";
 
 export interface UserRoadmapWithMilestones {
@@ -198,6 +199,9 @@ export const roadmapService = {
       .select("*")
       .single();
     if (error) throw error;
+    if (status === "completed") {
+      await rewardService.tryClaimVerifiedXp("roadmap_milestone", milestoneId);
+    }
     return data as RoadmapMilestoneRecord;
   },
 };

@@ -4,6 +4,7 @@ import {
   BarChart3,
   Briefcase,
   ClipboardCheck,
+  Coins,
   Compass,
   FileText,
   FolderKanban,
@@ -12,9 +13,11 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
+  Trophy,
   User,
   UserCircle,
   Users,
+  Wallet,
 } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { cn } from "@/lib/utils";
@@ -37,6 +40,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
     { to: "/dashboard/learning", label: t("nav.learning"), icon: GraduationCap },
     { to: "/dashboard/projects", label: t("nav.projects"), icon: FolderKanban },
     { to: "/dashboard/portfolio", label: t("nav.portfolio"), icon: User },
+    { to: "/dashboard/xp-center", label: t("nav.xpCenter"), icon: Trophy },
+    { to: "/dashboard/rewards", label: t("nav.myRewards"), icon: Coins },
     { to: "/dashboard/career", label: t("nav.career"), icon: Briefcase },
     { to: "/dashboard/community", label: t("nav.community"), icon: Users },
     { to: "/dashboard/settings", label: t("nav.settings"), icon: Settings },
@@ -58,6 +63,30 @@ export function Sidebar({ onNavigate }: SidebarProps) {
       label: t("nav.adminSubmissions"),
       icon: ClipboardCheck,
       match: pathname === "/admin/projects" && !search.includes("tab=projects"),
+    },
+    {
+      to: "/admin/rewards",
+      label: t("nav.adminRewards"),
+      icon: Coins,
+      match: pathname === "/admin/rewards",
+    },
+    {
+      to: "/admin/rewards/withdrawals",
+      label: t("nav.adminWithdrawals"),
+      icon: Wallet,
+      match: pathname === "/admin/rewards/withdrawals",
+    },
+    {
+      to: "/admin/rewards/settings",
+      label: t("nav.adminRewardSettings"),
+      icon: Settings,
+      match: pathname === "/admin/rewards/settings",
+    },
+    {
+      to: "/admin/rewards/reports",
+      label: t("nav.adminRewardReports"),
+      icon: BarChart3,
+      match: pathname === "/admin/rewards/reports",
     },
     {
       to: "/admin/courses#content",

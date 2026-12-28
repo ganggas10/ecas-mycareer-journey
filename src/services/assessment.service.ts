@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/integrations/supabase/client";
+import { rewardService } from "@/services/reward.service";
 import type {
   AssessmentAttemptRecord,
   AssessmentOptionRecord,
@@ -306,6 +307,8 @@ export const assessmentService = {
       .select("*")
       .single();
     if (resErr) throw resErr;
+
+    await rewardService.tryClaimVerifiedXp("assessment_complete", attemptId);
 
     return {
       ...(resultRow as AssessmentResultRecord),

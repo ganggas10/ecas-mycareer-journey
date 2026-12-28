@@ -41,6 +41,11 @@ const AdminUsersPage = lazy(() => import("@/pages/admin/AdminUsersPage"));
 const AdminCoursesPage = lazy(() => import("@/pages/admin/AdminCoursesPage"));
 const AdminAssessmentsPage = lazy(() => import("@/pages/admin/AdminAssessmentsPage"));
 const AdminProjectsPage = lazy(() => import("@/pages/admin/AdminProjectsPage"));
+const XpCenterPage = lazy(() => import("@/pages/rewards/XpCenterPage"));
+const RewardsDashboardPage = lazy(() => import("@/pages/rewards/RewardsDashboardPage"));
+const ExchangeXpPage = lazy(() => import("@/pages/rewards/ExchangeXpPage"));
+const WithdrawRewardPage = lazy(() => import("@/pages/rewards/WithdrawRewardPage"));
+const RewardTransactionsPage = lazy(() => import("@/pages/rewards/RewardTransactionsPage"));
 
 export function AppRoutes() {
   return (
@@ -91,6 +96,11 @@ export function AppRoutes() {
             <Route path="/dashboard/projects/:projectId" element={<ProjectDetailPage />} />
             <Route path="/dashboard/projects/:projectId/submit" element={<ProjectSubmissionPage />} />
             <Route path="/dashboard/portfolio" element={<PortfolioEditorPage />} />
+            <Route path="/dashboard/xp-center" element={<XpCenterPage />} />
+            <Route path="/dashboard/rewards" element={<RewardsDashboardPage />} />
+            <Route path="/dashboard/rewards/exchange" element={<ExchangeXpPage />} />
+            <Route path="/dashboard/rewards/withdraw" element={<WithdrawRewardPage />} />
+            <Route path="/dashboard/rewards/transactions" element={<RewardTransactionsPage />} />
             <Route path="/dashboard/career" element={<CareerCenterPage />} />
             <Route path="/dashboard/community" element={<CommunityPage />} />
           </Route>
