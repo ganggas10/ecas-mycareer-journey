@@ -30,7 +30,7 @@ export function useSavePortfolioProfile(userId?: string) {
     }) => portfolioService.upsertPortfolioProfile(userId!, payload),
     onSuccess: (saved) => {
       queryClient.invalidateQueries({ queryKey: ["portfolio", userId] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
       if (saved.public_slug) {
         queryClient.invalidateQueries({
           queryKey: ["public-portfolio", saved.public_slug.toLowerCase()],
@@ -60,7 +60,7 @@ export function useSavePortfolioItem(userId?: string) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["portfolio", userId] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
     },
   });
 }
@@ -71,7 +71,7 @@ export function useDeletePortfolioItem(userId?: string) {
     mutationFn: (itemId: string) => portfolioService.deletePortfolioItem(itemId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["portfolio", userId] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
     },
   });
 }

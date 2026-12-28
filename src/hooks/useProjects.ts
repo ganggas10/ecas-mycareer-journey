@@ -51,7 +51,7 @@ export function useSubmitProject(userId?: string, projectId?: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["project-detail", projectId, userId] });
       queryClient.invalidateQueries({ queryKey: ["projects-catalog", userId] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
     },
   });
 }
@@ -71,7 +71,7 @@ export function useAddApprovedSubmissionToPortfolio(userId?: string) {
         lang: vars.lang,
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
       queryClient.invalidateQueries({ queryKey: ["portfolio", userId] });
     },
   });

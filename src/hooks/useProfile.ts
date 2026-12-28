@@ -32,6 +32,7 @@ export function useCompleteOnboarding() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["profile", userId] });
       await queryClient.invalidateQueries({ queryKey: ["user_interests", userId] });
+      await queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
       await refreshAuth();
     },
   });

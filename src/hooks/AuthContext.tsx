@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { authService } from "@/services/auth.service";
 import { profileService } from "@/services/profile.service";
@@ -27,6 +28,7 @@ export const AuthContext = createContext<AuthContextValue>({
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AuthState>(initialState);
+  const queryClient = useQueryClient();
 
   const loadUserContext = useCallback(async () => {
     if (!supabase) {
@@ -41,14 +43,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
+      // Verify token against Supabase Auth server to catch expired/revoked sessions cleanly
+      const { data: userCheck, error: userErr } = await supabase.auth.getUser();
+      if (userErr || !userCheck?.user) {
+        await supabase.auth.signOut().catch(() => {});
+        queryClient.clear();
+        setState({ ...initialState, isLoading: false, isSupabaseReady: true });
+        return;
+      }
+
+      const activeUser = userCheck.user;
       const [profile, roles] = await Promise.all([
-        profileService.getProfile(session.user.id).catch(() => null),
-        authService.fetchUserRoles(session.user.id).catch(() => [] as AppRole[]),
+        profileService.getProfile(activeUser.id).catch(() => null),
+        authService.fetchUserRoles(activeUser.id).catch(() => [] as AppRole[]),
       ]);
 
       setState({
-        userId: session.user.id,
-        email: session.user.email ?? null,
+        userId: activeUser.id,
+        email: activeUser.email ?? null,
         profile,
         roles,
         isAdmin: roles.includes("admin"),
@@ -58,25 +70,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       setState({ ...initialState, isLoading: false, isSupabaseReady: true });
     }
-  }, []);
+  }, [queryClient]);
 
   useEffect(() => {
     void loadUserContext();
     if (!supabase) return;
 
-    const { data: listener } = supabase.auth.onAuthStateChange(() => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        queryClient.clear();
+        setState({ ...initialState, isLoading: false, isSupabaseReady: true });
+        return;
+      }
       void loadUserContext();
     });
 
     return () => {
       listener.subscription.unsubscribe();
     };
-  }, [loadUserContext]);
+  }, [loadUserContext, queryClient]);
 
   const signOut = useCallback(async () => {
     await authService.signOut();
+    queryClient.clear();
     setState({ ...initialState, isLoading: false, isSupabaseReady: isSupabaseConfigured });
-  }, []);
+  }, [queryClient]);
 
   return (
     <AuthContext.Provider value={{ ...state, refreshAuth: loadUserContext, signOut }}>

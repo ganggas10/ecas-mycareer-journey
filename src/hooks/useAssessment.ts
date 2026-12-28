@@ -42,6 +42,7 @@ export function useSubmitAssessment() {
     mutationFn: assessmentService.submitAttempt,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["assessment_attempts", userId] });
+      await queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
     },
   });
 }

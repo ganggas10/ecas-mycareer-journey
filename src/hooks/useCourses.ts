@@ -32,7 +32,7 @@ export function useEnrollCourse(userId?: string) {
     onSuccess: (_data, courseId) => {
       queryClient.invalidateQueries({ queryKey: ["courses-catalog", userId] });
       queryClient.invalidateQueries({ queryKey: ["course-detail", courseId, userId] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
     },
   });
 }
@@ -51,7 +51,7 @@ export function useToggleLessonCompletion(userId?: string) {
       queryClient.invalidateQueries({ queryKey: ["lesson-context", vars.lessonId, userId] });
       queryClient.invalidateQueries({ queryKey: ["course-detail", vars.courseId, userId] });
       queryClient.invalidateQueries({ queryKey: ["courses-catalog", userId] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-summary", userId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard", userId] });
     },
   });
 }

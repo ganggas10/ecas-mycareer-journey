@@ -34,7 +34,7 @@ export function Header({ variant = "public", onOpenMobileSidebar }: HeaderProps)
   const notifRef = useRef<HTMLDivElement | null>(null);
   const profileRef = useRef<HTMLDivElement | null>(null);
 
-  const { data: notifications = [] } = useNotifications();
+  const { data: notifications = [] } = useNotifications(variant === "dashboard");
   const markAllRead = useMarkAllNotificationsRead();
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
