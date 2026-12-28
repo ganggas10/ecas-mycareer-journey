@@ -121,7 +121,13 @@ export default function SettingsPage() {
               <LoadingSpinner />
             ) : needsSettingsRow && (error || !settings) ? (
               <ErrorState
-                message={error instanceof Error ? error.message : t("status.errorGeneric")}
+                message={(() => {
+                  const errObj = error as { message?: string; code?: string } | null;
+                  if (errObj?.code === "PGRST205" || errObj?.message?.includes("user_settings")) {
+                    return t("settingsCenter.migrationRequired");
+                  }
+                  return errObj?.message || t("status.errorGeneric");
+                })()}
                 onRetry={() => void refetch()}
               />
             ) : (

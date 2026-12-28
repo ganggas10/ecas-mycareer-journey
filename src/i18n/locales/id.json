@@ -1217,6 +1217,7 @@
   },
   "settingsCenter": {
     "savedBanner": "Pengaturan berhasil disimpan dan disinkronkan ke akun Anda.",
+    "migrationRequired": "Tabel pengaturan (user_settings) belum dijalankan di Supabase Cloud. Jalankan file supabase/migrations/202612280003_advanced_account_settings.sql di Supabase SQL Editor lalu klik Coba Lagi.",
     "categories": {
       "profile": "Profil Akun",
       "preferences": "Bahasa & Tampilan",

@@ -1217,6 +1217,7 @@
   },
   "settingsCenter": {
     "savedBanner": "Settings saved and synchronized to your account.",
+    "migrationRequired": "The user_settings table has not been applied on Supabase Cloud yet. Run supabase/migrations/202612280003_advanced_account_settings.sql in the Supabase SQL Editor, then click Try Again.",
     "categories": {
       "profile": "Account Profile",
       "preferences": "Language & Appearance",
