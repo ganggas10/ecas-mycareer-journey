@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
-import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useNotifications, useMarkAllNotificationsRead } from "@/hooks/useNotifications";
@@ -118,7 +118,7 @@ export function Header({ variant = "public", onOpenMobileSidebar }: HeaderProps)
         )}
 
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <LanguageSwitcher />
+          <ThemeToggle />
 
           {/* Notification Indicator (Authenticated Dashboard / Logged-in) */}
           {userId && variant === "dashboard" && (

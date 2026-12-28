@@ -1178,5 +1178,10 @@
     "accountHeading": "Account",
     "copyright": "All rights reserved.",
     "disclaimer": "Assessments provide non-diagnostic educational guidance. Completing a roadmap does not guarantee employment or income."
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggleAria": "Switch between light and dark mode"
   }
 }

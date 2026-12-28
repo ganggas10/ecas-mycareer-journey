@@ -1178,5 +1178,10 @@
     "accountHeading": "Akun",
     "copyright": "Hak cipta dilindungi.",
     "disclaimer": "Asesmen bersifat panduan edukatif non-diagnostik. Penyelesaian roadmap tidak menjamin pekerjaan atau besaran penghasilan."
+  },
+  "theme": {
+    "light": "Terang",
+    "dark": "Gelap",
+    "toggleAria": "Ubah tema mode terang atau gelap"
   }
 }

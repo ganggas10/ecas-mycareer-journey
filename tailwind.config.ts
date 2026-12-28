@@ -23,9 +23,9 @@ const config: Config = {
           blue: "#2563EB",
           teal: "#0F9D92",
           purple: "#7556D8",
-          surface: "#F7F9FC",
-          ink: "#172033",
-          muted: "#64748B",
+          surface: "hsl(var(--background))",
+          ink: "hsl(var(--foreground))",
+          muted: "hsl(var(--muted-foreground))",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
