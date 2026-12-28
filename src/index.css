@@ -37,22 +37,22 @@
 
   .dark {
     --background: 222 47% 7%;           /* #0A0F1D */
-    --foreground: 210 40% 98%;          /* #F8FAFC */
+    --foreground: 0 0% 100%;            /* #FFFFFF */
     --card: 222 39% 12%;                /* #121B2E */
-    --card-foreground: 210 40% 98%;
+    --card-foreground: 0 0% 100%;       /* #FFFFFF */
     --primary: 213 94% 62%;             /* #4493F8 */
     --primary-foreground: 0 0% 100%;
     --secondary: 215 62% 33%;           /* #1E4D8C */
     --secondary-foreground: 0 0% 100%;
-    --muted: 217 33% 18%;               /* #1F2B3E */
-    --muted-foreground: 215 24% 74%;    /* #A8B7CC */
+    --muted: 217 34% 21%;               /* #23324A */
+    --muted-foreground: 213 27% 84%;    /* #CBD5E1 */
     --accent: 174 75% 40%;              /* #19B3A6 */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 54%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 28% 24%;              /* #2B3A52 */
-    --input: 217 28% 26%;               /* #2F405B */
-    --ring: 213 94% 62%;
+    --border: 217 31% 30%;              /* #354764 */
+    --input: 217 30% 36%;               /* #415678 */
+    --ring: 213 94% 65%;
   }
 
   * {
@@ -65,22 +65,52 @@
 }
 
 /* ============================================================================
-   HIGH-CONTRAST DARK MODE HARMONIZATION
-   Ensures zero text blends into backgrounds across all cards, badges, banners,
-   forms, and utility surfaces.
+   ULTRA-HIGH-CONTRAST DARK MODE HARMONIZATION
+   Applies immediately via CSS HMR (even without restarting Tailwind dev server)
+   and guarantees WCAG AAA/AA readability for all text, labels, icons & controls.
    ============================================================================ */
+
+/* Core Brand Text & Surface Tokens (guarantees crisp contrast in dark mode) */
+.dark .text-brand-ink {
+  color: #ffffff !important;
+}
+
+.dark .text-brand-navy {
+  color: #ffffff !important;
+}
+
+.dark .text-brand-muted {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-brand-muted\/50,
+.dark .text-brand-muted\/60 {
+  color: #94a3b8 !important;
+}
+
+.dark .hover\:text-brand-ink:hover {
+  color: #ffffff !important;
+}
+
+.dark .bg-brand-surface {
+  background-color: #0d1526;
+}
+
+.dark .bg-brand-surface\/70 {
+  background-color: #18253a;
+}
 
 /* Elevated surfaces */
 .dark .bg-white {
-  background-color: hsl(var(--card));
+  background-color: #121b2e;
 }
 
 .dark .bg-white\/95 {
-  background-color: hsl(222 39% 12% / 0.95);
+  background-color: rgba(18, 27, 46, 0.96);
 }
 
 .dark .bg-white\/90 {
-  background-color: hsl(222 39% 12% / 0.9);
+  background-color: rgba(18, 27, 46, 0.92);
 }
 
 .dark .bg-slate-50,
@@ -88,20 +118,33 @@
 .dark .bg-slate-50\/50,
 .dark .bg-slate-50\/60,
 .dark .bg-slate-50\/70 {
-  background-color: #172236;
+  background-color: #18253b;
 }
 
 .dark .bg-slate-100 {
-  background-color: #1d2a40;
+  background-color: #1f2e47;
 }
 
 .dark .bg-slate-200,
 .dark .bg-slate-200\/80 {
-  background-color: #26354d;
+  background-color: #2b3e5c;
 }
 
 .dark .hover\:bg-slate-50:hover {
-  background-color: #1f2e47;
+  background-color: #243552;
+}
+
+.dark .hover\:bg-muted:hover {
+  background-color: #263854;
+}
+
+/* Borders */
+.dark .border-border {
+  border-color: #354764;
+}
+
+.dark .border-input {
+  border-color: #465d82;
 }
 
 /* White-origin gradients (e.g. CertificateCard) */
@@ -116,16 +159,16 @@
 }
 
 .dark .to-teal-50\/40 {
-  --tw-gradient-to: rgba(20, 184, 166, 0.16) var(--tw-gradient-to-position);
+  --tw-gradient-to: rgba(20, 184, 166, 0.18) var(--tw-gradient-to-position);
 }
 
 /* Form controls (inputs, textareas, native selects & options) */
 .dark input:not([type="checkbox"]):not([type="radio"]),
 .dark textarea,
 .dark select {
-  background-color: #0d1526;
-  color: #f8fafc;
-  border-color: #334563;
+  background-color: #0b1324;
+  color: #ffffff;
+  border-color: #465d82;
 }
 
 .dark input::placeholder,
@@ -135,35 +178,40 @@
 
 .dark select option {
   background-color: #121b2e;
-  color: #f8fafc;
+  color: #ffffff;
 }
 
-/* Brand Navy: brighter royal navy for solid buttons/tabs, bright slate for text */
+.dark input[type="checkbox"],
+.dark input[type="radio"] {
+  accent-color: #2dd4bf;
+}
+
+/* Brand Navy: luminous royal blue-navy for solid buttons/tabs */
 .dark .bg-brand-navy {
-  background-color: #1e4d8c;
+  background-color: #2258a5;
 }
 
 .dark .hover\:bg-brand-navy\/90:hover {
-  background-color: #255ca6;
+  background-color: #2a68bf;
 }
 
 .dark .bg-brand-navy\/5,
 .dark .bg-brand-navy\/10 {
-  background-color: rgba(96, 165, 250, 0.16);
+  background-color: rgba(96, 165, 250, 0.2);
 }
 
 .dark .border-brand-navy\/15,
 .dark .border-brand-navy\/20 {
-  border-color: rgba(96, 165, 250, 0.35);
+  border-color: rgba(147, 197, 253, 0.42);
 }
 
-.dark .text-brand-navy {
-  color: #f1f5f9;
-}
-
-/* Brand Accent Text Colors — boosted luminance for >= 7:1 contrast on dark cards */
-.dark .text-brand-blue {
+/* Brand Accent Text Colors — boosted luminance for maximum legibility on dark */
+.dark .text-primary {
   color: #60a5fa;
+}
+
+.dark .text-brand-blue {
+  color: #7cb8ff;
 }
 
 .dark .text-brand-teal {
@@ -171,14 +219,14 @@
 }
 
 .dark .text-brand-purple {
-  color: #c4b5fd;
+  color: #d8b4fe;
 }
 
 /* Dark-safe slate text overrides */
 .dark .text-slate-900,
 .dark .text-slate-800,
 .dark .text-slate-700 {
-  color: #f1f5f9;
+  color: #ffffff;
 }
 
 .dark .text-slate-600,
@@ -194,12 +242,12 @@
 .dark .bg-teal-50\/70,
 .dark .bg-brand-teal\/5,
 .dark .bg-brand-teal\/10 {
-  background-color: rgba(20, 184, 166, 0.15);
+  background-color: rgba(20, 184, 166, 0.18);
 }
 
 .dark .border-teal-200,
 .dark .border-teal-200\/80 {
-  border-color: rgba(45, 212, 191, 0.35);
+  border-color: rgba(45, 212, 191, 0.45);
 }
 
 .dark .text-teal-800,
@@ -213,60 +261,60 @@
 .dark .bg-blue-50\/70,
 .dark .bg-brand-blue\/5,
 .dark .bg-brand-blue\/10 {
-  background-color: rgba(59, 130, 246, 0.16);
+  background-color: rgba(59, 130, 246, 0.2);
 }
 
 .dark .border-blue-200 {
-  border-color: rgba(96, 165, 250, 0.35);
+  border-color: rgba(147, 197, 253, 0.45);
 }
 
 .dark .text-blue-800,
 .dark .text-blue-900 {
-  color: #93c5fd;
+  color: #bfdbfe;
 }
 
 .dark .bg-purple-50\/70,
 .dark .bg-brand-purple\/5,
 .dark .bg-brand-purple\/10 {
-  background-color: rgba(167, 139, 250, 0.16);
+  background-color: rgba(167, 139, 250, 0.2);
 }
 
 .dark .border-purple-200 {
-  border-color: rgba(196, 181, 253, 0.35);
+  border-color: rgba(216, 180, 254, 0.45);
 }
 
 .dark .bg-amber-50,
 .dark .bg-amber-50\/80 {
-  background-color: rgba(245, 158, 11, 0.15);
+  background-color: rgba(245, 158, 11, 0.18);
 }
 
 .dark .border-amber-200 {
-  border-color: rgba(251, 191, 36, 0.35);
+  border-color: rgba(251, 191, 36, 0.45);
 }
 
 .dark .text-amber-600,
 .dark .text-amber-700,
 .dark .text-amber-800,
 .dark .text-amber-900 {
-  color: #fde68a;
+  color: #fef08a;
 }
 
 .dark .bg-red-50,
 .dark .bg-red-50\/60 {
-  background-color: rgba(239, 68, 68, 0.15);
+  background-color: rgba(239, 68, 68, 0.18);
 }
 
 .dark .border-red-200 {
-  border-color: rgba(248, 113, 113, 0.38);
+  border-color: rgba(248, 113, 113, 0.48);
 }
 
 .dark .text-red-600,
 .dark .text-red-700,
 .dark .text-red-800,
 .dark .text-red-900 {
-  color: #fca5a5;
+  color: #fecaca;
 }
 
 .dark .hover\:bg-red-50:hover {
-  background-color: rgba(239, 68, 68, 0.22);
+  background-color: rgba(239, 68, 68, 0.26);
 }
