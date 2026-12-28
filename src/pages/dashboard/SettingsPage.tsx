@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertCircle, CheckCircle2, Globe, Loader2, Lock, LogOut, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
+import { ProfilePhotoUploader } from "@/components/profile/ProfilePhotoUploader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -89,6 +90,9 @@ export default function SettingsPage() {
             <span>{success}</span>
           </div>
         )}
+
+        {/* Profile Photo Management */}
+        <ProfilePhotoUploader compact />
 
         {/* Language Preference */}
         <Card>

@@ -120,6 +120,7 @@ export const profileService = {
       experience_level: ExperienceLevel;
       preferred_language: SupportedLanguage;
       avatar_url: string | null;
+      avatar_path: string | null;
     }>
   ): Promise<UserProfile> {
     const client = getSupabaseClient();

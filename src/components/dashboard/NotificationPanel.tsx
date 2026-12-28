@@ -2,6 +2,8 @@ import { Bell, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
+import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { NotificationRecord } from "@/services/notification.service";
 
@@ -13,7 +15,9 @@ interface NotificationPanelProps {
 export function NotificationPanel({ notifications, onMarkAllRead }: NotificationPanelProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { profile, email } = useAuth();
   const hasUnread = notifications.some((n) => !n.is_read);
+  const memberName = profile?.full_name || email?.split("@")[0] || "Member";
 
   return (
     <Card>
@@ -46,7 +50,10 @@ export function NotificationPanel({ notifications, onMarkAllRead }: Notification
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant={n.is_read ? "outline" : "teal"}>{n.notification_type}</Badge>
+                  <div className="flex items-center gap-2">
+                    <ProfileAvatar src={profile?.avatar_url} name={memberName} size="xs" />
+                    <Badge variant={n.is_read ? "outline" : "teal"}>{n.notification_type}</Badge>
+                  </div>
                   <span className="text-[11px] text-brand-muted">
                     {new Date(n.created_at).toLocaleDateString(language === "id" ? "id-ID" : "en-US")}
                   </span>

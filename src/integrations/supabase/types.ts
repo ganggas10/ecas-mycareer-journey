@@ -10,6 +10,7 @@ export interface Database {
           full_name: string;
           username: string | null;
           avatar_url: string | null;
+          avatar_path: string | null;
           date_of_birth: string | null;
           education_level: string;
           occupation: string;
@@ -27,6 +28,7 @@ export interface Database {
           full_name?: string;
           username?: string | null;
           avatar_url?: string | null;
+          avatar_path?: string | null;
           date_of_birth?: string | null;
           education_level?: string;
           occupation?: string;

@@ -21,6 +21,7 @@ import {
 } from "@/hooks/useRewards";
 import { getLevelTierInfo, type XpCenterActivityItem } from "@/services/reward.service";
 import { PageHeader } from "@/components/common/PageHeader";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
 import { DashboardSkeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/common/ErrorState";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -385,6 +386,11 @@ export default function XpCenterPage() {
                         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-navy text-[11px] font-bold text-white">
                           #{entry.rank_position}
                         </span>
+                        <ProfileAvatar
+                          src={entry.avatar_url}
+                          name={entry.display_name}
+                          size="sm"
+                        />
                         <div>
                           <p className="font-bold text-brand-ink">{entry.display_name}</p>
                           <p className="text-[11px] text-brand-muted">

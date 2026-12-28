@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, CheckCircle2, Loader2, Save, Upload, User } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Save } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import { ProfilePhotoUploader } from "@/components/profile/ProfilePhotoUploader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -26,10 +27,8 @@ export default function ProfilePage() {
   const [careerGoal, setCareerGoal] = useState("");
   const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>("no_experience");
   const [bio, setBio] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -43,7 +42,6 @@ export default function ProfilePage() {
       setCareerGoal(profile.career_goal || "");
       setExperienceLevel(profile.experience_level || "no_experience");
       setBio(profile.bio || "");
-      setAvatarUrl(profile.avatar_url || null);
     }
   }, [profile]);
 
@@ -79,24 +77,6 @@ export default function ProfilePage() {
     }
   }
 
-  async function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file || !userId) return;
-    setUploading(true);
-    setErrorMsg("");
-    setSuccessMsg("");
-    try {
-      const url = await profileService.uploadAvatar(userId, file);
-      setAvatarUrl(url);
-      await Promise.all([refetch(), refreshAuth()]);
-      setSuccessMsg(t("profilePage.saveSuccess"));
-    } catch {
-      setErrorMsg(t("profilePage.avatarError"));
-    } finally {
-      setUploading(false);
-    }
-  }
-
   if (isLoading) return <LoadingSpinner />;
 
   return (
@@ -121,39 +101,8 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {/* Avatar Card */}
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={fullName || "Avatar"}
-                className="h-16 w-16 rounded-2xl border border-border object-cover"
-              />
-            ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-navy/10 text-brand-navy">
-                <User className="h-8 w-8" />
-              </div>
-            )}
-            <div className="flex-1">
-              <p className="text-sm font-bold text-brand-navy">{t("profilePage.avatarLabel")}</p>
-              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink hover:bg-muted">
-                {uploading ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <Upload className="h-3.5 w-3.5" />
-                )}
-                {uploading ? t("profilePage.uploadingAvatar") : t("profilePage.uploadAvatar")}
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) => void handleAvatarChange(e)}
-                  className="hidden"
-                />
-              </label>
-            </div>
-          </CardContent>
-        </Card>
+        {/* Profile Photo Manager (Upload, Crop, Preview, Replace, Remove) */}
+        <ProfilePhotoUploader onUpdated={() => void refetch()} />
 
         {/* Profile Form */}
         <Card>

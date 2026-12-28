@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Globe, Mail, MapPin, Share2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
 import {
   ProjectGallery,
   type GalleryProjectItem,
@@ -38,13 +39,6 @@ export function PortfolioPreview({
 }: PortfolioPreviewProps) {
   const { t } = useTranslation();
 
-  const initials = fullName
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((s) => s[0]?.toUpperCase())
-    .join("") || "MC";
-
   const links = [
     { label: t("portfolio.websiteLabel"), href: social.website },
     { label: t("portfolio.githubLabel"), href: social.github },
@@ -62,17 +56,12 @@ export function PortfolioPreview({
         )}
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          {avatarUrl ? (
-            <img
-              src={avatarUrl}
-              alt={fullName}
-              className="h-20 w-20 shrink-0 rounded-2xl border-2 border-white/30 object-cover shadow-md"
-            />
-          ) : (
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-white/25 bg-white/15 text-2xl font-extrabold text-white">
-              {initials}
-            </div>
-          )}
+          <ProfileAvatar
+            src={avatarUrl}
+            name={fullName}
+            size="xl"
+            className="border-2 border-white/30 shadow-md"
+          />
 
           <div className="min-w-0 space-y-1.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-200">

@@ -15,6 +15,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
 import { DashboardSkeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/common/ErrorState";
 import { StatCard } from "@/components/dashboard/StatCard";
@@ -113,6 +114,35 @@ export default function DashboardPage() {
       />
 
       <div className="container space-y-6 py-8">
+        {/* User Profile Quick Card with Synchronized Avatar */}
+        <Card>
+          <CardContent className="flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-4">
+              <ProfileAvatar
+                src={profile?.avatar_url}
+                name={displayName}
+                size="lg"
+                ring
+              />
+              <div>
+                <p className="text-base font-bold text-brand-ink">{displayName}</p>
+                <p className="text-xs text-brand-muted">
+                  {[profile?.occupation, profile?.location].filter(Boolean).join(" · ") ||
+                    email ||
+                    t("nav.profile")}
+                </p>
+              </div>
+            </div>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/dashboard/profile">
+                {profile?.avatar_url
+                  ? t("profilePhoto.changePhoto")
+                  : t("profilePhoto.uploadPhoto")}
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+
         {/* Top 4 Personalized Progress KPI Cards */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ProgressCard

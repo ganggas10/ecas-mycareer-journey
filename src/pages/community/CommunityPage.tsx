@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { CheckCircle2, Clock, ShieldCheck, Users } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
 
 interface GroupPreview {
   name: string;
@@ -11,6 +13,8 @@ interface GroupPreview {
 
 export default function CommunityPage() {
   const { t } = useTranslation();
+  const { profile, email } = useAuth();
+  const memberName = profile?.full_name || email?.split("@")[0] || "Member";
   const rules = t("community.rules", { returnObjects: true }) as string[];
   const groups = t("community.groups", { returnObjects: true }) as GroupPreview[];
 
@@ -23,6 +27,19 @@ export default function CommunityPage() {
       />
 
       <div className="container space-y-6 py-8">
+        {/* Member Identity Strip */}
+        <Card>
+          <CardContent className="flex items-center gap-3.5 p-4">
+            <ProfileAvatar src={profile?.avatar_url} name={memberName} size="md" ring />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-brand-ink">{memberName}</p>
+              <p className="truncate text-xs text-brand-muted">
+                {profile?.occupation || t("community.eyebrow")}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
         <div className="grid gap-6 md:grid-cols-2">
           <Card>
             <CardHeader>
