@@ -27,17 +27,17 @@ export function SkillScoreChart({ scores }: SkillScoreChartProps) {
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ left: 16, right: 20, top: 8, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#26354D" : "#e2e8f0"} />
+          <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#26354D" : "#CBD5E1"} />
           <XAxis
             type="number"
             domain={[0, 100]}
-            tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#64748B" }}
+            tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#334155" }}
           />
           <YAxis
             type="category"
             dataKey="name"
             width={110}
-            tick={{ fontSize: 12, fill: isDark ? "#F1F5F9" : "#172033" }}
+            tick={{ fontSize: 12, fill: isDark ? "#F1F5F9" : "#0F172A" }}
           />
           <Tooltip
             formatter={(val: number) => [`${val}%`, "Score"]}

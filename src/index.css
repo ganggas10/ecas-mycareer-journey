@@ -4,34 +4,34 @@
 
 @layer base {
   :root {
-    /* Brand Design Tokens (Section C) */
+    /* Brand Design Tokens (Section C — High-Contrast Light Mode) */
     --brand-navy: #173B70;
-    --brand-blue: #2563EB;
-    --brand-teal: #0F9D92;
-    --brand-purple: #7556D8;
+    --brand-blue: #1D4ED8;
+    --brand-teal: #0B857B;
+    --brand-purple: #6D48D1;
     --brand-white: #FFFFFF;
-    --brand-bg: #F7F9FC;
-    --brand-text-main: #172033;
-    --brand-text-secondary: #64748B;
+    --brand-bg: #EEF2F7;
+    --brand-text-main: #0F172A;
+    --brand-text-secondary: #3B4C66;
 
     /* shadcn/ui Semantic CSS Variables */
-    --background: 216 45% 98%;          /* #F7F9FC */
-    --foreground: 221 38% 15%;          /* #172033 */
+    --background: 214 33% 95%;          /* #EEF2F7 — clear contrast behind white cards */
+    --foreground: 222 47% 11%;          /* #0F172A — crisp ink */
     --card: 0 0% 100%;                  /* #FFFFFF */
-    --card-foreground: 221 38% 15%;
-    --primary: 221 83% 53%;             /* #2563EB */
+    --card-foreground: 222 47% 11%;
+    --primary: 221 83% 50%;             /* #1659E6 */
     --primary-foreground: 0 0% 100%;
     --secondary: 216 66% 26%;           /* #173B70 */
     --secondary-foreground: 0 0% 100%;
-    --muted: 214 32% 94%;
-    --muted-foreground: 215 16% 47%;    /* #64748B */
-    --accent: 175 83% 34%;              /* #0F9D92 */
+    --muted: 214 30% 90%;               /* #DCE4EF */
+    --muted-foreground: 215 28% 32%;    /* #3B4C66 — high-contrast readable slate */
+    --accent: 175 85% 28%;              /* #0B857B */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 80% 52%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 26% 89%;
-    --input: 214 26% 87%;
-    --ring: 221 83% 53%;
+    --border: 214 28% 80%;              /* #BDC9D8 — crisp card & button borders */
+    --input: 214 28% 75%;               /* #AEBFD4 */
+    --ring: 221 83% 50%;
     --radius: 0.75rem;
   }
 
@@ -62,6 +62,41 @@
   body {
     @apply bg-background text-foreground font-sans antialiased transition-colors duration-200;
   }
+}
+
+/* ============================================================================
+   HIGH-CONTRAST LIGHT MODE REFINEMENTS
+   Ensures crisp separation between cards, borders, sidebar items, and secondary
+   text immediately via CSS HMR.
+   ============================================================================ */
+:root:not(.dark) .text-brand-ink {
+  color: #0f172a;
+}
+
+:root:not(.dark) .text-brand-muted {
+  color: #3b4c66;
+}
+
+:root:not(.dark) .text-brand-muted\/50,
+:root:not(.dark) .text-brand-muted\/60 {
+  color: #4b5e7a;
+}
+
+:root:not(.dark) .bg-brand-surface {
+  background-color: #eef2f7;
+}
+
+:root:not(.dark) .bg-brand-surface\/70 {
+  background-color: #eef2f7;
+}
+
+:root:not(.dark) .border-border {
+  border-color: #cbd5e1;
+}
+
+:root:not(.dark) .bg-slate-200,
+:root:not(.dark) .bg-slate-200\/80 {
+  background-color: #cbd5e1;
 }
 
 /* ============================================================================

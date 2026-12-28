@@ -28,9 +28,9 @@ export function LearningProgressChart({ items }: LearningProgressChartProps) {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const gridColor = isDark ? "#26354D" : "#E2E8F0";
-  const axisColor = isDark ? "#334563" : "#CBD5E1";
-  const tickColor = isDark ? "#CBD5E1" : "#64748B";
+  const gridColor = isDark ? "#26354D" : "#CBD5E1";
+  const axisColor = isDark ? "#334563" : "#94A3B8";
+  const tickColor = isDark ? "#CBD5E1" : "#334155";
 
   const chartData = items.slice(0, 6).map((item) => ({
     name: item.title.replace(/^\[Demo\]\s*/i, "").slice(0, 18),

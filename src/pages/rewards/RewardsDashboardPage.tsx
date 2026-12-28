@@ -214,12 +214,12 @@ export default function RewardsDashboardPage() {
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#26354D" : "#E2E8F0"} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#26354D" : "#CBD5E1"} />
                     <XAxis
                       dataKey="label"
-                      tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#64748B" }}
+                      tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#334155" }}
                     />
-                    <YAxis tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#64748B" }} />
+                    <YAxis tick={{ fontSize: 11, fill: isDark ? "#CBD5E1" : "#334155" }} />
                     <Tooltip
                       formatter={(val) => [`${val} XP`, "XP"]}
                       contentStyle={{
