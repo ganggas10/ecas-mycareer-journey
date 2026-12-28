@@ -635,6 +635,337 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["admin_audit_logs"]["Insert"]>;
         Relationships: [];
       };
+      xp_rules: {
+        Row: {
+          id: string;
+          activity_code: string;
+          category: string;
+          activity_name: string;
+          activity_name_en: string;
+          description: string;
+          description_en: string;
+          xp_amount: number;
+          max_awards: number | null;
+          frequency: string;
+          requires_approval: boolean;
+          action_route: string;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          activity_code: string;
+          category: string;
+          activity_name: string;
+          activity_name_en?: string;
+          description?: string;
+          description_en?: string;
+          xp_amount: number;
+          max_awards?: number | null;
+          frequency?: string;
+          requires_approval?: boolean;
+          action_route?: string;
+          is_active?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["xp_rules"]["Insert"]>;
+        Relationships: [];
+      };
+      user_xp_balances: {
+        Row: {
+          id: string;
+          user_id: string;
+          total_earned: number;
+          available_xp: number;
+          redeemed_xp: number;
+          current_level: number;
+          is_frozen: boolean;
+          freeze_reason: string | null;
+          show_on_leaderboard: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          total_earned?: number;
+          available_xp?: number;
+          redeemed_xp?: number;
+          current_level?: number;
+          is_frozen?: boolean;
+          freeze_reason?: string | null;
+          show_on_leaderboard?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_xp_balances"]["Insert"]>;
+        Relationships: [];
+      };
+      xp_transactions: {
+        Row: {
+          id: string;
+          user_id: string;
+          activity_code: string;
+          reference_id: string | null;
+          transaction_type: string;
+          xp_amount: number;
+          status: string;
+          description: string;
+          idempotency_key: string;
+          created_at: string;
+          approved_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          activity_code: string;
+          reference_id?: string | null;
+          transaction_type: string;
+          xp_amount: number;
+          status?: string;
+          description?: string;
+          idempotency_key: string;
+          approved_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["xp_transactions"]["Insert"]>;
+        Relationships: [];
+      };
+      reward_exchange_rates: {
+        Row: {
+          id: string;
+          xp_amount: number;
+          rupiah_amount: number;
+          effective_from: string;
+          effective_until: string | null;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          xp_amount: number;
+          rupiah_amount: number;
+          effective_from?: string;
+          effective_until?: string | null;
+          is_active?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["reward_exchange_rates"]["Insert"]>;
+        Relationships: [];
+      };
+      reward_settings: {
+        Row: {
+          id: string;
+          setting_key: string;
+          min_exchange_xp: number;
+          min_withdrawal_amount: number;
+          max_daily_withdrawal: number;
+          max_monthly_withdrawal: number;
+          admin_fee: number;
+          estimated_payout_days: string;
+          payout_mode: "manual" | "provider_sandbox" | "provider_live";
+          require_exchange_approval: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          setting_key?: string;
+          min_exchange_xp?: number;
+          min_withdrawal_amount?: number;
+          max_daily_withdrawal?: number;
+          max_monthly_withdrawal?: number;
+          admin_fee?: number;
+          estimated_payout_days?: string;
+          payout_mode?: "manual" | "provider_sandbox" | "provider_live";
+          require_exchange_approval?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["reward_settings"]["Insert"]>;
+        Relationships: [];
+      };
+      reward_wallets: {
+        Row: {
+          id: string;
+          user_id: string;
+          available_balance: number;
+          reserved_balance: number;
+          lifetime_earned: number;
+          lifetime_withdrawn: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          available_balance?: number;
+          reserved_balance?: number;
+          lifetime_earned?: number;
+          lifetime_withdrawn?: number;
+        };
+        Update: Partial<Database["public"]["Tables"]["reward_wallets"]["Insert"]>;
+        Relationships: [];
+      };
+      reward_transactions: {
+        Row: {
+          id: string;
+          user_id: string;
+          transaction_type: string;
+          amount: number;
+          xp_spent: number | null;
+          exchange_rate_id: string | null;
+          rate_xp_snapshot: number | null;
+          rate_rupiah_snapshot: number | null;
+          reference_id: string | null;
+          description: string;
+          status: string;
+          idempotency_key: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          transaction_type: string;
+          amount: number;
+          xp_spent?: number | null;
+          exchange_rate_id?: string | null;
+          rate_xp_snapshot?: number | null;
+          rate_rupiah_snapshot?: number | null;
+          reference_id?: string | null;
+          description?: string;
+          status?: string;
+          idempotency_key: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["reward_transactions"]["Insert"]>;
+        Relationships: [];
+      };
+      payout_methods: {
+        Row: {
+          id: string;
+          user_id: string;
+          method_type: "ewallet" | "bank";
+          provider: "gopay" | "dana" | "ovo" | "shopeepay" | "bank_transfer";
+          account_name: string;
+          account_number_encrypted: string;
+          account_number_masked: string;
+          bank_code: string | null;
+          is_verified: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          method_type: "ewallet" | "bank";
+          provider: "gopay" | "dana" | "ovo" | "shopeepay" | "bank_transfer";
+          account_name: string;
+          account_number_encrypted: string;
+          account_number_masked: string;
+          bank_code?: string | null;
+          is_verified?: boolean;
+          is_active?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["payout_methods"]["Insert"]>;
+        Relationships: [];
+      };
+      withdrawal_requests: {
+        Row: {
+          id: string;
+          user_id: string;
+          payout_method_id: string;
+          amount: number;
+          admin_fee: number;
+          net_amount: number;
+          status: string;
+          reference_number: string | null;
+          rejection_reason: string | null;
+          idempotency_key: string;
+          requested_at: string;
+          processed_at: string | null;
+          paid_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          payout_method_id: string;
+          amount: number;
+          admin_fee?: number;
+          net_amount: number;
+          status?: string;
+          reference_number?: string | null;
+          rejection_reason?: string | null;
+          idempotency_key: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["withdrawal_requests"]["Insert"]>;
+        Relationships: [];
+      };
+      reward_admin_logs: {
+        Row: {
+          id: string;
+          admin_id: string;
+          action: string;
+          entity_type: string;
+          entity_id: string | null;
+          old_value: Json;
+          new_value: Json;
+          reason: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          admin_id: string;
+          action: string;
+          entity_type: string;
+          entity_id?: string | null;
+          old_value?: Json;
+          new_value?: Json;
+          reason: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["reward_admin_logs"]["Insert"]>;
+        Relationships: [];
+      };
+      user_badges: {
+        Row: {
+          id: string;
+          user_id: string;
+          badge_code: string;
+          title_id: string;
+          title_en: string;
+          description_id: string;
+          description_en: string;
+          earned_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          badge_code: string;
+          title_id: string;
+          title_en: string;
+          description_id?: string;
+          description_en?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_badges"]["Insert"]>;
+        Relationships: [];
+      };
+      payout_webhook_events: {
+        Row: {
+          id: string;
+          provider: string;
+          external_event_id: string;
+          withdrawal_request_id: string;
+          event_status: string;
+          payload: Json;
+          processed_at: string;
+        };
+        Insert: {
+          id?: string;
+          provider: string;
+          external_event_id: string;
+          withdrawal_request_id: string;
+          event_status: string;
+          payload?: Json;
+        };
+        Update: Partial<Database["public"]["Tables"]["payout_webhook_events"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: {
       public_portfolios: {
@@ -675,6 +1006,67 @@ export interface Database {
       is_admin: {
         Args: { _user_id: string };
         Returns: boolean;
+      };
+      claim_verified_activity_xp: {
+        Args: { _activity_code: string; _reference_id?: string | null };
+        Returns: Json;
+      };
+      exchange_xp_to_rupiah: {
+        Args: { _xp_to_exchange: number; _idempotency_key: string };
+        Returns: Json;
+      };
+      save_payout_method: {
+        Args: {
+          _method_type: string;
+          _provider: string;
+          _account_name: string;
+          _account_number: string;
+          _bank_code?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["payout_methods"]["Row"];
+      };
+      request_reward_withdrawal: {
+        Args: { _payout_method_id: string; _amount: number; _idempotency_key: string };
+        Returns: Json;
+      };
+      admin_process_withdrawal: {
+        Args: {
+          _withdrawal_id: string;
+          _new_status: string;
+          _reference_number?: string | null;
+          _reason?: string | null;
+        };
+        Returns: Json;
+      };
+      process_payout_webhook: {
+        Args: {
+          _provider: string;
+          _external_event_id: string;
+          _withdrawal_id: string;
+          _event_status: string;
+          _reference_number?: string | null;
+          _payload?: Json;
+        };
+        Returns: Json;
+      };
+      admin_adjust_xp: {
+        Args: { _target_user_id: string; _xp_delta: number; _reason: string };
+        Returns: Json;
+      };
+      admin_set_reward_freeze: {
+        Args: { _target_user_id: string; _is_frozen: boolean; _reason: string };
+        Returns: undefined;
+      };
+      get_xp_leaderboard: {
+        Args: { _period?: string; _limit?: number };
+        Returns: Array<{
+          rank_position: number;
+          display_name: string;
+          avatar_url: string | null;
+          current_level: number;
+          period_xp: number;
+          is_current_user: boolean;
+        }>;
       };
     };
   };
