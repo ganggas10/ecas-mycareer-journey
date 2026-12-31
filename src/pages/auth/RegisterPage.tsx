@@ -4,13 +4,18 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, CheckCircle2, Loader2, MailCheck, UserPlus } from "lucide-react";
+import { AlertCircle, Building2, CheckCircle2, Loader2, MailCheck, User, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authService, mapAuthErrorKey } from "@/services/auth.service";
+import { botGuardService } from "@/services/bot-guard.service";
 import { profileService } from "@/services/profile.service";
+import {
+  HumanVerification,
+  type HumanVerificationState,
+} from "@/components/auth/HumanVerification";
 import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -27,16 +32,25 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const { userId, isLoading, refreshAuth } = useAuth();
 
+  const [accountType, setAccountType] = useState<"user" | "company">("user");
   const [serverError, setServerError] = useState("");
+  const [verifyResetSignal, setVerifyResetSignal] = useState(0);
+  const [humanState, setHumanState] = useState<HumanVerificationState>({
+    verified: false,
+    blocked: false,
+    blockReason: null,
+    honeypotValue: "",
+    mountedAt: Date.now(),
+  });
   const [verificationEmail, setVerificationEmail] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
   const [resendSuccess, setResendSuccess] = useState(false);
 
   useEffect(() => {
     if (!isLoading && userId && !verificationEmail) {
-      navigate("/onboarding", { replace: true });
+      navigate(accountType === "company" ? "/company/register" : "/onboarding", { replace: true });
     }
-  }, [userId, isLoading, verificationEmail, navigate]);
+  }, [userId, isLoading, verificationEmail, navigate, accountType]);
 
   const schema = useMemo(
     () =>
@@ -62,12 +76,37 @@ export default function RegisterPage() {
 
   async function onSubmit(values: RegisterValues) {
     setServerError("");
+
+    if (humanState.blocked || humanState.honeypotValue.trim().length > 0) {
+      await botGuardService.reportBotBlock("register", "honeypot_or_blocked_submit", values.email);
+      setServerError(humanState.blockReason || t("auth.botProtection.blockedBotDetected"));
+      return;
+    }
+
+    if (Date.now() - humanState.mountedAt < 1200) {
+      await botGuardService.reportBotBlock("register", "inhuman_fast_submit", values.email);
+      setServerError(t("auth.botProtection.blockedFastSubmit"));
+      return;
+    }
+
+    if (!humanState.verified) {
+      setServerError(t("auth.botProtection.verificationRequired"));
+      return;
+    }
+
+    const guard = await botGuardService.checkAllowed("register", values.email);
+    if (!guard.allowed) {
+      setServerError(t("auth.botProtection.blockedRateLimit"));
+      return;
+    }
+
     try {
       const result = await authService.signUp(
         values.email,
         values.password,
         values.fullName,
-        language
+        language,
+        humanState.captchaToken,
       );
 
       // Handle email verification required (session is null until verified)
@@ -76,13 +115,14 @@ export default function RegisterPage() {
         return;
       }
 
-      // Auto-confirmed session: safely ensure profile exists before redirecting to onboarding
+      // Auto-confirmed session: safely ensure profile exists before redirecting
       if (result.user) {
         await profileService.ensureProfile(result.user.id, values.fullName, language);
       }
       await refreshAuth();
-      navigate("/onboarding", { replace: true });
+      navigate(accountType === "company" ? "/company/register" : "/onboarding", { replace: true });
     } catch (err) {
+      setVerifyResetSignal((n) => n + 1);
       setServerError(t(mapAuthErrorKey(err)));
     }
   }
@@ -161,6 +201,33 @@ export default function RegisterPage() {
           </div>
         )}
 
+        <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl border border-border bg-brand-surface p-1">
+          <button
+            type="button"
+            onClick={() => setAccountType("user")}
+            className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+              accountType === "user"
+                ? "bg-brand-navy text-white shadow-sm"
+                : "text-brand-muted hover:text-brand-ink"
+            }`}
+          >
+            <User className="h-3.5 w-3.5" />
+            {t("auth.accountTypeUser")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setAccountType("company")}
+            className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+              accountType === "company"
+                ? "bg-brand-teal text-white shadow-sm"
+                : "text-brand-muted hover:text-brand-ink"
+            }`}
+          >
+            <Building2 className="h-3.5 w-3.5" />
+            {t("auth.accountTypeCompany")}
+          </button>
+        </div>
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
             <Label htmlFor="reg-name">{t("auth.fullNameLabel")}</Label>
@@ -211,7 +278,18 @@ export default function RegisterPage() {
             )}
           </div>
 
-          <Button type="submit" variant="teal" className="w-full" disabled={isSubmitting}>
+          <HumanVerification
+            action="register"
+            resetSignal={verifyResetSignal}
+            onChange={setHumanState}
+          />
+
+          <Button
+            type="submit"
+            variant="teal"
+            className="w-full"
+            disabled={isSubmitting || humanState.blocked}
+          >
             {isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (

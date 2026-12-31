@@ -13,6 +13,13 @@ export interface ModuleWithLessons extends CourseModuleRow {
   lessons: LessonRow[];
 }
 
+export interface LinkedCourseAssessment {
+  id: string;
+  title_id: string;
+  title_en: string;
+  passing_score: number;
+}
+
 export interface CourseCatalogItem extends CourseRow {
   totalLessons: number;
   completedLessons: number;
@@ -20,6 +27,10 @@ export interface CourseCatalogItem extends CourseRow {
   enrollment: EnrollmentRow | null;
   progressPercentage: number;
   nextLessonId: string | null;
+  linkedAssessment: LinkedCourseAssessment | null;
+  courseAssessmentPassed: boolean;
+  bestAssessmentScore: number | null;
+  hasCertificate: boolean;
 }
 
 export interface CourseDetailData {
@@ -31,6 +42,9 @@ export interface CourseDetailData {
   progressPercentage: number;
   nextLessonId: string | null;
   certificate: CertificateRow | null;
+  linkedAssessment: LinkedCourseAssessment | null;
+  courseAssessmentPassed: boolean;
+  bestAssessmentScore: number | null;
 }
 
 export interface LessonContextData {
@@ -57,19 +71,63 @@ export const courseService = {
 
     const courseIds = courses.map((c) => c.id);
 
-    const [modulesRes, enrollmentsRes, progressRes] = await Promise.all([
-      supabase
-        .from("course_modules")
-        .select("*")
-        .in("course_id", courseIds)
-        .order("display_order", { ascending: true }),
-      supabase.from("enrollments").select("*").eq("user_id", userId),
-      supabase.from("lesson_progress").select("*").eq("user_id", userId).eq("completed", true),
-    ]);
+    const [modulesRes, enrollmentsRes, progressRes, linkedAssessmentsRes, attemptsRes, certsRes] =
+      await Promise.all([
+        supabase
+          .from("course_modules")
+          .select("*")
+          .in("course_id", courseIds)
+          .order("display_order", { ascending: true }),
+        supabase.from("enrollments").select("*").eq("user_id", userId),
+        supabase.from("lesson_progress").select("*").eq("user_id", userId).eq("completed", true),
+        supabase
+          .from("assessments")
+          .select("id, course_id, title_id, title_en, passing_score")
+          .eq("assessment_type", "course")
+          .eq("is_published", true)
+          .in("course_id", courseIds),
+        supabase
+          .from("assessment_attempts")
+          .select("assessment_id, total_score, is_passed, status")
+          .eq("user_id", userId)
+          .eq("status", "completed"),
+        supabase
+          .from("certificates")
+          .select("course_id, status")
+          .eq("user_id", userId)
+          .in("course_id", courseIds),
+      ]);
 
     if (modulesRes.error) throw modulesRes.error;
     if (enrollmentsRes.error) throw enrollmentsRes.error;
     if (progressRes.error) throw progressRes.error;
+
+    const linkedAssessmentByCourse = new Map<string, LinkedCourseAssessment>();
+    for (const a of linkedAssessmentsRes.data ?? []) {
+      if (a.course_id) {
+        linkedAssessmentByCourse.set(a.course_id, {
+          id: a.id,
+          title_id: a.title_id,
+          title_en: a.title_en,
+          passing_score: Number(a.passing_score ?? 75),
+        });
+      }
+    }
+
+    const bestScoreByAssessment = new Map<string, number>();
+    const passedAssessmentIds = new Set<string>();
+    for (const att of attemptsRes.data ?? []) {
+      const score = Number(att.total_score ?? 0);
+      const prev = bestScoreByAssessment.get(att.assessment_id) ?? -1;
+      if (score > prev) bestScoreByAssessment.set(att.assessment_id, score);
+      if (att.is_passed) passedAssessmentIds.add(att.assessment_id);
+    }
+
+    const certifiedCourseIds = new Set(
+      (certsRes.data ?? [])
+        .filter((c) => c.course_id && c.status !== "revoked")
+        .map((c) => c.course_id as string),
+    );
 
     const modules = (modulesRes.data ?? []) as CourseModuleRow[];
     const moduleIds = modules.map((m) => m.id);
@@ -121,6 +179,17 @@ export const courseService = {
 
       const firstIncomplete = orderedLessons.find((l) => !completedSet.has(l.id));
       const nextLessonId = firstIncomplete?.id ?? orderedLessons[0]?.id ?? null;
+      const linkedAssessment = linkedAssessmentByCourse.get(course.id) ?? null;
+      const bestAssessmentScore = linkedAssessment
+        ? (bestScoreByAssessment.get(linkedAssessment.id) ?? null)
+        : null;
+      const courseAssessmentPassed = Boolean(
+        linkedAssessment &&
+          (passedAssessmentIds.has(linkedAssessment.id) ||
+            (bestAssessmentScore !== null &&
+              bestAssessmentScore >= linkedAssessment.passing_score)),
+      );
+      const hasCertificate = certifiedCourseIds.has(course.id);
 
       return {
         ...course,
@@ -130,6 +199,10 @@ export const courseService = {
         enrollment,
         progressPercentage: enrollment ? computedProgress : 0,
         nextLessonId,
+        linkedAssessment,
+        courseAssessmentPassed,
+        bestAssessmentScore,
+        hasCertificate,
       };
     });
   },
@@ -146,7 +219,7 @@ export const courseService = {
     if (!courseData) return null;
     const course = courseData as CourseRow;
 
-    const [modulesRes, enrollmentRes, certRes] = await Promise.all([
+    const [modulesRes, enrollmentRes, certRes, linkedAsmRes] = await Promise.all([
       supabase
         .from("course_modules")
         .select("*")
@@ -164,11 +237,47 @@ export const courseService = {
         .eq("user_id", userId)
         .eq("course_id", courseId)
         .maybeSingle(),
+      supabase
+        .from("assessments")
+        .select("id, title_id, title_en, passing_score")
+        .eq("assessment_type", "course")
+        .eq("course_id", courseId)
+        .eq("is_published", true)
+        .maybeSingle(),
     ]);
 
     if (modulesRes.error) throw modulesRes.error;
     if (enrollmentRes.error) throw enrollmentRes.error;
     if (certRes.error) throw certRes.error;
+
+    const linkedAssessment: LinkedCourseAssessment | null = linkedAsmRes.data
+      ? {
+          id: linkedAsmRes.data.id,
+          title_id: linkedAsmRes.data.title_id,
+          title_en: linkedAsmRes.data.title_en,
+          passing_score: Number(linkedAsmRes.data.passing_score ?? 75),
+        }
+      : null;
+
+    let bestAssessmentScore: number | null = null;
+    let courseAssessmentPassed = false;
+    if (linkedAssessment) {
+      const { data: attRows } = await supabase
+        .from("assessment_attempts")
+        .select("total_score, is_passed")
+        .eq("user_id", userId)
+        .eq("assessment_id", linkedAssessment.id)
+        .eq("status", "completed");
+      for (const att of attRows ?? []) {
+        const sc = Number(att.total_score ?? 0);
+        if (bestAssessmentScore === null || sc > bestAssessmentScore) {
+          bestAssessmentScore = sc;
+        }
+        if (att.is_passed || sc >= linkedAssessment.passing_score) {
+          courseAssessmentPassed = true;
+        }
+      }
+    }
 
     const rawModules = (modulesRes.data ?? []) as CourseModuleRow[];
     const moduleIds = rawModules.map((m) => m.id);
@@ -229,6 +338,9 @@ export const courseService = {
       progressPercentage,
       nextLessonId,
       certificate: (certRes.data as CertificateRow | null) ?? null,
+      linkedAssessment,
+      courseAssessmentPassed,
+      bestAssessmentScore,
     };
   },
 
@@ -359,12 +471,15 @@ export const courseService = {
     const isCourseDone = lessonIds.length > 0 && completedCount === lessonIds.length;
     const status = isCourseDone ? "completed" : "active";
 
+    const nowIso = new Date().toISOString();
     const { error: enrollUpdateErr } = await supabase
       .from("enrollments")
       .update({
         progress_percentage: progressPercentage,
         status,
-        completed_at: isCourseDone ? new Date().toISOString() : null,
+        is_completed: isCourseDone,
+        video_completed_at: isCourseDone ? nowIso : null,
+        completed_at: isCourseDone ? nowIso : null,
       })
       .eq("user_id", userId)
       .eq("course_id", courseId);

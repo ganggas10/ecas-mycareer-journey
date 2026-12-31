@@ -15,9 +15,14 @@ export interface Database {
           education_level: string;
           occupation: string;
           location: string;
+          phone: string;
           bio: string;
           career_goal: string;
           experience_level: ExperienceLevel;
+          account_status: "active" | "suspended";
+          educations: Json;
+          experiences: Json;
+          skills: Json;
           onboarding_completed: boolean;
           preferred_language: SupportedLanguage;
           created_at: string;
@@ -33,9 +38,14 @@ export interface Database {
           education_level?: string;
           occupation?: string;
           location?: string;
+          phone?: string;
           bio?: string;
           career_goal?: string;
           experience_level?: ExperienceLevel;
+          account_status?: "active" | "suspended";
+          educations?: Json;
+          experiences?: Json;
+          skills?: Json;
           onboarding_completed?: boolean;
           preferred_language?: SupportedLanguage;
         };
@@ -62,6 +72,9 @@ export interface Database {
           description_id: string;
           description_en: string;
           category: string;
+          assessment_type: "basic" | "course";
+          course_id: string | null;
+          passing_score: number;
           is_published: boolean;
           created_at: string;
           updated_at: string;
@@ -73,6 +86,9 @@ export interface Database {
           description_id?: string;
           description_en?: string;
           category: string;
+          assessment_type?: "basic" | "course";
+          course_id?: string | null;
+          passing_score?: number;
           is_published?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["assessments"]["Insert"]>;
@@ -131,6 +147,7 @@ export interface Database {
           started_at: string;
           completed_at: string | null;
           total_score: number;
+          is_passed: boolean;
         };
         Insert: {
           id?: string;
@@ -139,6 +156,7 @@ export interface Database {
           status?: string;
           completed_at?: string | null;
           total_score?: number;
+          is_passed?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["assessment_attempts"]["Insert"]>;
         Relationships: [];
@@ -354,6 +372,8 @@ export interface Database {
           course_id: string;
           status: string;
           progress_percentage: number;
+          is_completed?: boolean;
+          video_completed_at?: string | null;
           enrolled_at: string;
           completed_at: string | null;
           updated_at: string;
@@ -364,6 +384,8 @@ export interface Database {
           course_id: string;
           status?: string;
           progress_percentage?: number;
+          is_completed?: boolean;
+          video_completed_at?: string | null;
           completed_at?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["enrollments"]["Insert"]>;
@@ -401,6 +423,9 @@ export interface Database {
           project_type: "simulation" | "real_world";
           instructions: Json;
           is_published: boolean;
+          company_id: string | null;
+          approval_status: "pending" | "approved" | "rejected";
+          review_notes: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -415,6 +440,9 @@ export interface Database {
           project_type?: "simulation" | "real_world";
           instructions?: Json;
           is_published?: boolean;
+          company_id?: string | null;
+          approval_status?: "pending" | "approved" | "rejected";
+          review_notes?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["projects"]["Insert"]>;
         Relationships: [];
@@ -457,6 +485,7 @@ export interface Database {
           professional_summary: string;
           public_slug: string | null;
           is_public: boolean;
+          open_to_work: boolean;
           contact_email: string | null;
           social_links: Json;
           created_at: string;
@@ -469,6 +498,7 @@ export interface Database {
           professional_summary?: string;
           public_slug?: string | null;
           is_public?: boolean;
+          open_to_work?: boolean;
           contact_email?: string | null;
           social_links?: Json;
         };
@@ -509,17 +539,35 @@ export interface Database {
         Row: {
           id: string;
           user_id: string;
-          course_id: string;
+          course_id: string | null;
+          assessment_id?: string | null;
+          attempt_id?: string | null;
+          source_type?: "assessment" | "course";
+          score_percentage?: number | null;
           certificate_number: string;
           issued_at: string;
           verification_code: string;
+          status?: "active" | "revoked";
+          revoked_reason?: string | null;
+          revoked_at?: string | null;
+          issued_by?: string;
+          distinction_label?: string | null;
         };
         Insert: {
           id?: string;
           user_id: string;
-          course_id: string;
+          course_id?: string | null;
+          assessment_id?: string | null;
+          attempt_id?: string | null;
+          source_type?: "assessment" | "course";
+          score_percentage?: number | null;
           certificate_number: string;
           verification_code: string;
+          status?: "active" | "revoked";
+          revoked_reason?: string | null;
+          revoked_at?: string | null;
+          issued_by?: string;
+          distinction_label?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["certificates"]["Insert"]>;
         Relationships: [];
@@ -1100,6 +1148,729 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["account_deletion_requests"]["Insert"]>;
         Relationships: [];
       };
+      companies: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          name: string;
+          slug: string;
+          tagline: string;
+          description: string;
+          industry: string;
+          company_size: "1-10" | "11-50" | "51-200" | "201-500" | "500+";
+          location: string;
+          phone: string;
+          address: string;
+          website_url: string | null;
+          contact_email: string;
+          logo_url: string | null;
+          verification_document_url: string | null;
+          verification_status: "pending" | "verified" | "rejected" | "needs_revision" | "suspended";
+          verification_notes: string | null;
+          is_active: boolean;
+          verified_by: string | null;
+          verified_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          name: string;
+          slug: string;
+          tagline?: string;
+          description?: string;
+          industry?: string;
+          company_size?: "1-10" | "11-50" | "51-200" | "201-500" | "500+";
+          location?: string;
+          phone?: string;
+          address?: string;
+          website_url?: string | null;
+          contact_email?: string;
+          logo_url?: string | null;
+          verification_document_url?: string | null;
+          verification_status?: "pending" | "verified" | "rejected" | "needs_revision" | "suspended";
+          verification_notes?: string | null;
+          is_active?: boolean;
+          verified_by?: string | null;
+          verified_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["companies"]["Insert"]>;
+        Relationships: [];
+      };
+      job_postings: {
+        Row: {
+          id: string;
+          company_id: string;
+          career_path_id: string | null;
+          category: string;
+          title: string;
+          description: string;
+          requirements: Json;
+          responsibilities: Json;
+          skills: Json;
+          min_education: string;
+          experience_required: string;
+          employment_type: "full_time" | "part_time" | "internship" | "freelance" | "contract";
+          work_mode: "onsite" | "hybrid" | "remote";
+          location: string;
+          salary_min: number | null;
+          salary_max: number | null;
+          currency: string;
+          recommended_min_level: number;
+          beginner_friendly: boolean;
+          status: "draft" | "open" | "closed";
+          moderation_status: "pending" | "approved" | "rejected";
+          moderation_notes: string | null;
+          application_deadline: string | null;
+          expires_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          career_path_id?: string | null;
+          category?: string;
+          title: string;
+          description?: string;
+          requirements?: Json;
+          responsibilities?: Json;
+          skills?: Json;
+          min_education?: string;
+          experience_required?: string;
+          employment_type?: "full_time" | "part_time" | "internship" | "freelance" | "contract";
+          work_mode?: "onsite" | "hybrid" | "remote";
+          location?: string;
+          salary_min?: number | null;
+          salary_max?: number | null;
+          currency?: string;
+          recommended_min_level?: number;
+          beginner_friendly?: boolean;
+          status?: "draft" | "open" | "closed";
+          moderation_status?: "pending" | "approved" | "rejected";
+          moderation_notes?: string | null;
+          application_deadline?: string | null;
+          expires_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["job_postings"]["Insert"]>;
+        Relationships: [];
+      };
+      job_applications: {
+        Row: {
+          id: string;
+          job_id: string;
+          company_id: string;
+          user_id: string;
+          cover_note: string;
+          portfolio_slug_snapshot: string | null;
+          resume_url: string | null;
+          status:
+            | "submitted"
+            | "reviewed"
+            | "shortlisted"
+            | "interview"
+            | "offered"
+            | "rejected"
+            | "withdrawn";
+          company_notes: string | null;
+          interview_scheduled_at: string | null;
+          interview_link: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          job_id: string;
+          company_id: string;
+          user_id: string;
+          cover_note?: string;
+          portfolio_slug_snapshot?: string | null;
+          resume_url?: string | null;
+          status?:
+            | "submitted"
+            | "reviewed"
+            | "shortlisted"
+            | "interview"
+            | "offered"
+            | "rejected"
+            | "withdrawn";
+          company_notes?: string | null;
+          interview_scheduled_at?: string | null;
+          interview_link?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["job_applications"]["Insert"]>;
+        Relationships: [];
+      };
+      talent_invitations: {
+        Row: {
+          id: string;
+          company_id: string;
+          candidate_user_id: string;
+          job_id: string | null;
+          message: string;
+          status: "pending" | "accepted" | "declined";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          candidate_user_id: string;
+          job_id?: string | null;
+          message: string;
+          status?: "pending" | "accepted" | "declined";
+        };
+        Update: Partial<Database["public"]["Tables"]["talent_invitations"]["Insert"]>;
+        Relationships: [];
+      };
+      company_reports: {
+        Row: {
+          id: string;
+          reporter_user_id: string;
+          company_id: string | null;
+          job_id: string | null;
+          reason: string;
+          details: string;
+          status: "open" | "reviewing" | "resolved" | "dismissed";
+          admin_notes: string | null;
+          resolved_by: string | null;
+          resolved_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          reporter_user_id: string;
+          company_id?: string | null;
+          job_id?: string | null;
+          reason: string;
+          details?: string;
+          status?: "open" | "reviewing" | "resolved" | "dismissed";
+          admin_notes?: string | null;
+          resolved_by?: string | null;
+          resolved_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["company_reports"]["Insert"]>;
+        Relationships: [];
+      };
+      job_application_history: {
+        Row: {
+          id: string;
+          application_id: string;
+          previous_status: string | null;
+          new_status: string;
+          changed_by: string | null;
+          notes: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          application_id: string;
+          previous_status?: string | null;
+          new_status: string;
+          changed_by?: string | null;
+          notes?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["job_application_history"]["Insert"]>;
+        Relationships: [];
+      };
+      company_interviews: {
+        Row: {
+          id: string;
+          application_id: string;
+          company_id: string;
+          candidate_user_id: string;
+          job_id: string;
+          scheduled_at: string;
+          interview_mode: "online" | "offline";
+          meeting_link_or_location: string;
+          notes: string | null;
+          status: "scheduled" | "rescheduled" | "completed" | "cancelled";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          application_id: string;
+          company_id: string;
+          candidate_user_id: string;
+          job_id: string;
+          scheduled_at: string;
+          interview_mode?: "online" | "offline";
+          meeting_link_or_location?: string;
+          notes?: string | null;
+          status?: "scheduled" | "rescheduled" | "completed" | "cancelled";
+        };
+        Update: Partial<Database["public"]["Tables"]["company_interviews"]["Insert"]>;
+        Relationships: [];
+      };
+      company_favorite_talents: {
+        Row: {
+          id: string;
+          company_id: string;
+          candidate_user_id: string;
+          notes: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          candidate_user_id: string;
+          notes?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["company_favorite_talents"]["Insert"]>;
+        Relationships: [];
+      };
+      saved_jobs: {
+        Row: {
+          id: string;
+          user_id: string;
+          job_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          job_id: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["saved_jobs"]["Insert"]>;
+        Relationships: [];
+      };
+      career_recommendation_rules: {
+        Row: {
+          id: string;
+          assessment_category:
+            | "personality"
+            | "interest"
+            | "talent"
+            | "basic_skills"
+            | "digital_literacy"
+            | "career_aptitude"
+            | "entrepreneurship";
+          dimension_key: string;
+          min_score: number;
+          career_path_id: string;
+          recommended_course_ids: Json;
+          recommendation_note_id: string;
+          recommendation_note_en: string;
+          priority: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          assessment_category:
+            | "personality"
+            | "interest"
+            | "talent"
+            | "basic_skills"
+            | "digital_literacy"
+            | "career_aptitude"
+            | "entrepreneurship";
+          dimension_key?: string;
+          min_score?: number;
+          career_path_id: string;
+          recommended_course_ids?: Json;
+          recommendation_note_id?: string;
+          recommendation_note_en?: string;
+          priority?: number;
+          is_active?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["career_recommendation_rules"]["Insert"]>;
+        Relationships: [];
+      };
+      roadmap_template_stages: {
+        Row: {
+          id: string;
+          career_path_id: string;
+          level: number;
+          display_order: number;
+          title_id: string;
+          title_en: string;
+          description_id: string;
+          description_en: string;
+          required_skills: Json;
+          recommended_course_id: string | null;
+          recommended_project_id: string | null;
+          completion_requirement: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          career_path_id: string;
+          level: number;
+          display_order?: number;
+          title_id: string;
+          title_en: string;
+          description_id?: string;
+          description_en?: string;
+          required_skills?: Json;
+          recommended_course_id?: string | null;
+          recommended_project_id?: string | null;
+          completion_requirement?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["roadmap_template_stages"]["Insert"]>;
+        Relationships: [];
+      };
+      course_quizzes: {
+        Row: {
+          id: string;
+          course_id: string;
+          title_id: string;
+          title_en: string;
+          description_id: string;
+          description_en: string;
+          passing_score: number;
+          xp_reward: number;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          course_id: string;
+          title_id: string;
+          title_en: string;
+          description_id?: string;
+          description_en?: string;
+          passing_score?: number;
+          xp_reward?: number;
+          is_published?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["course_quizzes"]["Insert"]>;
+        Relationships: [];
+      };
+      quiz_questions: {
+        Row: {
+          id: string;
+          quiz_id: string;
+          question_id: string;
+          question_en: string;
+          options: Json;
+          correct_option_key: string;
+          display_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          quiz_id: string;
+          question_id: string;
+          question_en: string;
+          options?: Json;
+          correct_option_key: string;
+          display_order?: number;
+        };
+        Update: Partial<Database["public"]["Tables"]["quiz_questions"]["Insert"]>;
+        Relationships: [];
+      };
+      quiz_attempts: {
+        Row: {
+          id: string;
+          quiz_id: string;
+          user_id: string;
+          answers: Json;
+          score: number;
+          passed: boolean;
+          completed_at: string;
+        };
+        Insert: {
+          id?: string;
+          quiz_id: string;
+          user_id: string;
+          answers?: Json;
+          score?: number;
+          passed?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["quiz_attempts"]["Insert"]>;
+        Relationships: [];
+      };
+      communities: {
+        Row: {
+          id: string;
+          name: string;
+          slug: string;
+          category: string;
+          description: string;
+          is_active: boolean;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          slug: string;
+          category?: string;
+          description?: string;
+          is_active?: boolean;
+          created_by?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["communities"]["Insert"]>;
+        Relationships: [];
+      };
+      community_members: {
+        Row: {
+          id: string;
+          community_id: string;
+          user_id: string;
+          joined_at: string;
+        };
+        Insert: {
+          id?: string;
+          community_id: string;
+          user_id: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["community_members"]["Insert"]>;
+        Relationships: [];
+      };
+      community_posts: {
+        Row: {
+          id: string;
+          community_id: string;
+          author_user_id: string;
+          title: string;
+          content: string;
+          is_hidden: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          community_id: string;
+          author_user_id: string;
+          title: string;
+          content: string;
+          is_hidden?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["community_posts"]["Insert"]>;
+        Relationships: [];
+      };
+      community_comments: {
+        Row: {
+          id: string;
+          post_id: string;
+          author_user_id: string;
+          content: string;
+          is_hidden: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          post_id: string;
+          author_user_id: string;
+          content: string;
+          is_hidden?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["community_comments"]["Insert"]>;
+        Relationships: [];
+      };
+      mentors: {
+        Row: {
+          id: string;
+          user_id: string | null;
+          full_name: string;
+          title: string;
+          company: string;
+          expertise: Json;
+          bio: string;
+          session_info: string;
+          contact_url: string | null;
+          is_verified: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          full_name: string;
+          title?: string;
+          company?: string;
+          expertise?: Json;
+          bio?: string;
+          session_info?: string;
+          contact_url?: string | null;
+          is_verified?: boolean;
+          is_active?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["mentors"]["Insert"]>;
+        Relationships: [];
+      };
+      career_articles: {
+        Row: {
+          id: string;
+          title: string;
+          slug: string;
+          category: string;
+          excerpt: string;
+          content: string;
+          cover_image_url: string | null;
+          is_published: boolean;
+          author_id: string | null;
+          published_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          slug: string;
+          category?: string;
+          excerpt?: string;
+          content?: string;
+          cover_image_url?: string | null;
+          is_published?: boolean;
+          author_id?: string | null;
+          published_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["career_articles"]["Insert"]>;
+        Relationships: [];
+      };
+      seasonal_settings: {
+        Row: {
+          id: string;
+          setting_key: string;
+          is_enabled: boolean;
+          activation_mode: "manual" | "auto";
+          theme_type: "christmas" | "new_year" | "christmas_new_year";
+          animation_intensity: "low" | "medium" | "high";
+          enable_snowfall: boolean;
+          enable_christmas_tree: boolean;
+          enable_santa_claus: boolean;
+          enable_christmas_decorations: boolean;
+          enable_christmas_lights: boolean;
+          enable_new_year_fireworks: boolean;
+          enable_new_year_confetti: boolean;
+          enable_sparkle_effect: boolean;
+          enable_new_year_banner: boolean;
+          start_date: string | null;
+          end_date: string | null;
+          timezone: string;
+          snow_intensity: number;
+          snowflake_size: number;
+          animation_speed: number;
+          rotation_speed: number;
+          glow_intensity: number;
+          particle_count: number;
+          firework_intensity: number;
+          confetti_intensity: number;
+          santa_frequency: number;
+          new_year_text: string;
+          new_year_year: number;
+          updated_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          setting_key?: string;
+          is_enabled?: boolean;
+          activation_mode?: "manual" | "auto";
+          theme_type?: "christmas" | "new_year" | "christmas_new_year";
+          animation_intensity?: "low" | "medium" | "high";
+          enable_snowfall?: boolean;
+          enable_christmas_tree?: boolean;
+          enable_santa_claus?: boolean;
+          enable_christmas_decorations?: boolean;
+          enable_christmas_lights?: boolean;
+          enable_new_year_fireworks?: boolean;
+          enable_new_year_confetti?: boolean;
+          enable_sparkle_effect?: boolean;
+          enable_new_year_banner?: boolean;
+          start_date?: string | null;
+          end_date?: string | null;
+          timezone?: string;
+          snow_intensity?: number;
+          snowflake_size?: number;
+          animation_speed?: number;
+          rotation_speed?: number;
+          glow_intensity?: number;
+          particle_count?: number;
+          firework_intensity?: number;
+          confetti_intensity?: number;
+          santa_frequency?: number;
+          new_year_text?: string;
+          new_year_year?: number;
+          updated_by?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["seasonal_settings"]["Insert"]>;
+        Relationships: [];
+      };
+      auth_security_events: {
+        Row: {
+          id: string;
+          fingerprint: string;
+          email_hash: string | null;
+          action: "login" | "register" | "forgot_password";
+          reason: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          fingerprint: string;
+          email_hash?: string | null;
+          action: "login" | "register" | "forgot_password";
+          reason: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["auth_security_events"]["Insert"]>;
+        Relationships: [];
+      };
+      chat_threads: {
+        Row: {
+          id: string;
+          thread_type: "recruitment" | "mentoring";
+          application_id: string | null;
+          company_id: string | null;
+          mentor_id: string | null;
+          user_id: string;
+          counterpart_user_id: string;
+          subject: string;
+          last_message_preview: string;
+          last_message_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          thread_type: "recruitment" | "mentoring";
+          application_id?: string | null;
+          company_id?: string | null;
+          mentor_id?: string | null;
+          user_id: string;
+          counterpart_user_id: string;
+          subject?: string;
+          last_message_preview?: string;
+          last_message_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["chat_threads"]["Insert"]>;
+        Relationships: [];
+      };
+      chat_messages: {
+        Row: {
+          id: string;
+          thread_id: string;
+          sender_id: string;
+          sender_role: "user" | "company" | "admin" | "mentor";
+          body: string;
+          is_read: boolean;
+          read_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          thread_id: string;
+          sender_id: string;
+          sender_role: "user" | "company" | "admin" | "mentor";
+          body: string;
+          is_read?: boolean;
+          read_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["chat_messages"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: {
       public_portfolios: {
@@ -1223,6 +1994,265 @@ export interface Database {
           _session_fingerprint: string;
         };
         Returns: string;
+      };
+      register_company_account: {
+        Args: {
+          _name: string;
+          _industry?: string;
+          _company_size?: string;
+          _location?: string;
+          _website_url?: string | null;
+          _contact_email?: string;
+          _description?: string;
+          _tagline?: string;
+          _verification_document_url?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["companies"]["Row"];
+      };
+      admin_verify_company: {
+        Args: {
+          _company_id: string;
+          _status: string;
+          _notes?: string | null;
+          _is_active?: boolean | null;
+        };
+        Returns: Database["public"]["Tables"]["companies"]["Row"];
+      };
+      admin_moderate_job: {
+        Args: {
+          _job_id: string;
+          _moderation_status: string;
+          _notes?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["job_postings"]["Row"];
+      };
+      admin_moderate_company_project: {
+        Args: {
+          _project_id: string;
+          _approval_status: string;
+          _review_notes?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["projects"]["Row"];
+      };
+      submit_job_application: {
+        Args: {
+          _job_id: string;
+          _cover_note?: string;
+          _resume_url?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["job_applications"]["Row"];
+      };
+      company_update_application_status: {
+        Args: {
+          _application_id: string;
+          _status: string;
+          _company_notes?: string | null;
+          _interview_scheduled_at?: string | null;
+          _interview_link?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["job_applications"]["Row"];
+      };
+      company_get_applicant_verified_summary: {
+        Args: {
+          _application_id: string;
+        };
+        Returns: Json;
+      };
+      company_search_open_talents: {
+        Args: {
+          _search?: string;
+          _skill?: string;
+          _location?: string;
+          _limit?: number;
+        };
+        Returns: Array<{
+          candidate_user_id: string;
+          full_name: string;
+          avatar_url: string | null;
+          location: string;
+          education_level: string;
+          experience_level: string;
+          public_slug: string;
+          headline: string;
+          professional_summary: string;
+          skills: Json;
+          approved_projects_count: number;
+          verified_certificates_count: number;
+        }>;
+      };
+      company_send_talent_invitation: {
+        Args: {
+          _candidate_user_id: string;
+          _message: string;
+          _job_id?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["talent_invitations"]["Row"];
+      };
+      user_respond_talent_invitation: {
+        Args: {
+          _invitation_id: string;
+          _status: string;
+        };
+        Returns: Database["public"]["Tables"]["talent_invitations"]["Row"];
+      };
+      verify_certificate_code: {
+        Args: {
+          _verification_code: string;
+        };
+        Returns: Json;
+      };
+      admin_set_user_role: {
+        Args: {
+          _target_user_id: string;
+          _new_role: string;
+        };
+        Returns: Database["public"]["Tables"]["user_roles"]["Row"];
+      };
+      admin_get_dashboard_analytics: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      admin_get_user_full_detail: {
+        Args: {
+          _target_user_id: string;
+        };
+        Returns: Json;
+      };
+      admin_set_account_status: {
+        Args: {
+          _target_user_id: string;
+          _status: string;
+        };
+        Returns: Database["public"]["Tables"]["profiles"]["Row"];
+      };
+      company_schedule_interview: {
+        Args: {
+          _application_id: string;
+          _scheduled_at: string;
+          _interview_mode?: string;
+          _meeting_link_or_location?: string;
+          _notes?: string | null;
+          _interview_id?: string | null;
+          _status?: string;
+        };
+        Returns: Database["public"]["Tables"]["company_interviews"]["Row"];
+      };
+      check_auth_bot_guard: {
+        Args: {
+          _fingerprint: string;
+          _email_hash?: string | null;
+          _action?: string;
+        };
+        Returns: Json;
+      };
+      report_auth_bot_block: {
+        Args: {
+          _fingerprint: string;
+          _email_hash?: string | null;
+          _action?: string;
+          _reason?: string;
+        };
+        Returns: Json;
+      };
+      claim_course_certificate: {
+        Args: {
+          _course_id: string;
+        };
+        Returns: Json;
+      };
+      claim_assessment_certificate: {
+        Args: {
+          _attempt_id: string;
+        };
+        Returns: Json;
+      };
+      issue_course_assessment_certificate: {
+        Args: {
+          _attempt_id: string;
+        };
+        Returns: Json;
+      };
+      public_verify_certificate: {
+        Args: {
+          _code: string;
+        };
+        Returns: Json;
+      };
+      admin_list_certificates: {
+        Args: Record<string, never>;
+        Returns: Array<{
+          id: string;
+          user_id: string;
+          holder_name: string;
+          source_type: string;
+          course_id: string | null;
+          assessment_id: string | null;
+          score_percentage: number | null;
+          course_title_id: string;
+          course_title_en: string;
+          certificate_number: string;
+          verification_code: string;
+          issued_at: string;
+          status: string;
+          revoked_reason: string | null;
+          issued_by: string;
+        }>;
+      };
+      admin_manage_certificate: {
+        Args: {
+          _action: string;
+          _user_id?: string | null;
+          _course_id?: string | null;
+          _certificate_id?: string | null;
+          _reason?: string | null;
+        };
+        Returns: Json;
+      };
+      open_recruitment_chat: {
+        Args: {
+          _application_id: string;
+        };
+        Returns: string;
+      };
+      open_mentoring_chat: {
+        Args: {
+          _mentor_id: string;
+        };
+        Returns: string;
+      };
+      send_chat_message: {
+        Args: {
+          _thread_id: string;
+          _body: string;
+        };
+        Returns: Json;
+      };
+      mark_chat_thread_read: {
+        Args: {
+          _thread_id: string;
+        };
+        Returns: number;
+      };
+      list_my_chat_threads: {
+        Args: Record<string, never>;
+        Returns: Array<{
+          id: string;
+          thread_type: string;
+          application_id: string | null;
+          company_id: string | null;
+          mentor_id: string | null;
+          user_id: string;
+          counterpart_user_id: string;
+          subject: string;
+          last_message_preview: string;
+          last_message_at: string;
+          created_at: string;
+          counterpart_name: string;
+          counterpart_subtitle: string;
+          counterpart_avatar_url: string | null;
+          application_status: string | null;
+          unread_count: number;
+        }>;
       };
     };
   };

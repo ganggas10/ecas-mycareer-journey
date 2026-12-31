@@ -84,11 +84,11 @@ export default function SettingsPage() {
         description={t("settingsPage.subtitle")}
       />
 
-      <div className="container py-8">
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Category Navigation: Horizontal scrollable pills on mobile, Sticky vertical sidebar on desktop */}
-          <aside className="lg:col-span-3" aria-label="Settings categories">
-            <nav className="flex gap-1.5 overflow-x-auto pb-2 lg:sticky lg:top-20 lg:flex-col lg:overflow-visible lg:rounded-xl lg:border lg:border-border lg:bg-card lg:p-2 lg:shadow-soft">
+      <div className="container py-6 sm:py-8">
+        <div className="grid min-w-0 gap-6 lg:grid-cols-12">
+          {/* Category Navigation: Horizontal scrollable pills on mobile (strictly contained via min-w-0), Sticky vertical sidebar on desktop */}
+          <aside className="min-w-0 lg:col-span-3" aria-label="Settings categories">
+            <nav className="flex w-full max-w-full gap-1.5 overflow-x-auto pb-2 lg:sticky lg:top-20 lg:flex-col lg:overflow-visible lg:rounded-xl lg:border lg:border-border lg:bg-card lg:p-2 lg:shadow-soft">
               {SETTINGS_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.key;

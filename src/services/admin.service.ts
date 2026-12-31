@@ -15,6 +15,99 @@ export type AssessmentOptionRow = Database["public"]["Tables"]["assessment_optio
 export type ProjectRow = Database["public"]["Tables"]["projects"]["Row"];
 export type ProjectSubmissionRow = Database["public"]["Tables"]["project_submissions"]["Row"];
 export type AuditLogRow = Database["public"]["Tables"]["admin_audit_logs"]["Row"];
+export type AdminCompanyRow = Database["public"]["Tables"]["companies"]["Row"];
+export type AdminJobPostingRow = Database["public"]["Tables"]["job_postings"]["Row"];
+export type AdminCompanyReportRow = Database["public"]["Tables"]["company_reports"]["Row"];
+
+export interface AdminCompanyItem extends AdminCompanyRow {
+  owner_name: string;
+  jobs_count: number;
+}
+
+export interface AdminJobModerationItem extends AdminJobPostingRow {
+  company_name: string;
+  company_status: AdminCompanyRow["verification_status"];
+}
+
+export interface AdminCompanyProjectItem extends ProjectRow {
+  company_name: string;
+}
+
+export interface AdminCompanyReportItem extends AdminCompanyReportRow {
+  reporter_name: string;
+  company_name: string | null;
+  job_title: string | null;
+}
+
+export interface AdminAnalyticsExtended {
+  verifiedCompanies: number;
+  activeJobs: number;
+  totalApplications: number;
+  totalProjects: number;
+  totalXpEarned: number;
+  totalXpRedeemed: number;
+  totalWalletBalance: number;
+  totalPaidWithdrawals: number;
+  pendingWithdrawals: number;
+  growthSeries: Array<{ month: string; users: number; enrollments: number; applications: number }>;
+}
+
+export interface AdminUserFullDetail {
+  profile: ProfileRow | null;
+  assessments: Array<{
+    id: string;
+    title_id: string;
+    title_en: string;
+    category: string;
+    total_score: number;
+    completed_at: string | null;
+  }>;
+  roadmap: {
+    title: string;
+    status: string;
+    completed_milestones: number;
+    total_milestones: number;
+  } | null;
+  enrollments: Array<{
+    course_title_id: string;
+    course_title_en: string;
+    progress_percentage: number;
+    status: string;
+  }>;
+  certificates: Array<{
+    certificate_number: string;
+    course_title_id: string;
+    issued_at: string;
+  }>;
+  xpBalance: {
+    total_earned: number;
+    available_xp: number;
+    redeemed_xp: number;
+    current_level: number;
+  } | null;
+  wallet: {
+    available_balance: number;
+    reserved_balance: number;
+    lifetime_earned: number;
+    lifetime_withdrawn: number;
+  } | null;
+  recentXpTransactions: Array<{
+    id: string;
+    activity_code: string;
+    transaction_type: string;
+    xp_amount: number;
+    description: string;
+    created_at: string;
+  }>;
+  recentRewardTransactions: Array<{
+    id: string;
+    transaction_type: string;
+    amount: number;
+    status: string;
+    description: string;
+    created_at: string;
+  }>;
+}
 
 export interface AdminOverviewData {
   stats: {
@@ -27,7 +120,12 @@ export interface AdminOverviewData {
     completedAttempts: number;
     pendingSubmissions: number;
     publicPortfolios: number;
+    totalCompanies: number;
+    pendingCompanies: number;
+    pendingJobs: number;
+    openReports: number;
   };
+  analytics: AdminAnalyticsExtended;
   auditLogs: AuditLogRow[];
 }
 
@@ -95,6 +193,10 @@ export const adminService = {
       completedAttemptsCount,
       pendingSubmissionsCount,
       publicPortfoliosCount,
+      companiesAllCount,
+      companiesPendingCount,
+      jobsPendingCount,
+      openReportsCount,
       auditLogsRes,
     ] = await Promise.all([
       supabase.from("profiles").select("id", { count: "exact", head: true }),
@@ -124,6 +226,19 @@ export const adminService = {
         .from("portfolio_profiles")
         .select("id", { count: "exact", head: true })
         .eq("is_public", true),
+      supabase.from("companies").select("id", { count: "exact", head: true }),
+      supabase
+        .from("companies")
+        .select("id", { count: "exact", head: true })
+        .eq("verification_status", "pending"),
+      supabase
+        .from("job_postings")
+        .select("id", { count: "exact", head: true })
+        .eq("moderation_status", "pending"),
+      supabase
+        .from("company_reports")
+        .select("id", { count: "exact", head: true })
+        .in("status", ["open", "reviewing"]),
       supabase
         .from("admin_audit_logs")
         .select("*")
@@ -133,6 +248,41 @@ export const adminService = {
 
     if (usersCount.error) throw usersCount.error;
     if (auditLogsRes.error) throw auditLogsRes.error;
+
+    let analytics: AdminAnalyticsExtended = {
+      verifiedCompanies: 0,
+      activeJobs: 0,
+      totalApplications: 0,
+      totalProjects: 0,
+      totalXpEarned: 0,
+      totalXpRedeemed: 0,
+      totalWalletBalance: 0,
+      totalPaidWithdrawals: 0,
+      pendingWithdrawals: 0,
+      growthSeries: [],
+    };
+    try {
+      const { data: rpcData } = await supabase.rpc("admin_get_dashboard_analytics");
+      if (rpcData && typeof rpcData === "object" && !Array.isArray(rpcData)) {
+        const raw = rpcData as Record<string, unknown>;
+        analytics = {
+          verifiedCompanies: Number(raw.verifiedCompanies ?? 0),
+          activeJobs: Number(raw.activeJobs ?? 0),
+          totalApplications: Number(raw.totalApplications ?? 0),
+          totalProjects: Number(raw.totalProjects ?? 0),
+          totalXpEarned: Number(raw.totalXpEarned ?? 0),
+          totalXpRedeemed: Number(raw.totalXpRedeemed ?? 0),
+          totalWalletBalance: Number(raw.totalWalletBalance ?? 0),
+          totalPaidWithdrawals: Number(raw.totalPaidWithdrawals ?? 0),
+          pendingWithdrawals: Number(raw.pendingWithdrawals ?? 0),
+          growthSeries: Array.isArray(raw.growthSeries)
+            ? (raw.growthSeries as AdminAnalyticsExtended["growthSeries"])
+            : [],
+        };
+      }
+    } catch {
+      // Graceful fallback if latest migration not yet run
+    }
 
     return {
       stats: {
@@ -145,7 +295,12 @@ export const adminService = {
         completedAttempts: completedAttemptsCount.count ?? 0,
         pendingSubmissions: pendingSubmissionsCount.count ?? 0,
         publicPortfolios: publicPortfoliosCount.count ?? 0,
+        totalCompanies: companiesAllCount.count ?? 0,
+        pendingCompanies: companiesPendingCount.count ?? 0,
+        pendingJobs: jobsPendingCount.count ?? 0,
+        openReports: openReportsCount.count ?? 0,
       },
+      analytics,
       auditLogs: (auditLogsRes.data ?? []) as AuditLogRow[],
     };
   },
@@ -191,27 +346,75 @@ export const adminService = {
     }));
   },
 
-  async grantUserRole(actorId: string, targetUserId: string, role: AppRole): Promise<void> {
-    const supabase = getSupabaseClient();
-    const { error } = await supabase
-      .from("user_roles")
-      .upsert({ user_id: targetUserId, role }, { onConflict: "user_id,role" });
-    if (error) throw error;
-    await logAudit(actorId, "grant_role", "user_roles", targetUserId, { role });
-  },
-
-  async revokeUserRole(actorId: string, targetUserId: string, role: AppRole): Promise<void> {
-    if (actorId === targetUserId && role === "admin") {
+  async setSingleUserRole(actorId: string, targetUserId: string, role: AppRole): Promise<void> {
+    if (actorId === targetUserId && role !== "admin") {
       throw new Error("CANNOT_REMOVE_OWN_ADMIN");
     }
     const supabase = getSupabaseClient();
-    const { error } = await supabase
-      .from("user_roles")
-      .delete()
-      .eq("user_id", targetUserId)
-      .eq("role", role);
+    const { error } = await supabase.rpc("admin_set_user_role", {
+      _target_user_id: targetUserId,
+      _new_role: role,
+    });
+    if (error) {
+      if (error.message.includes("CANNOT_REMOVE_OWN_ADMIN")) {
+        throw new Error("CANNOT_REMOVE_OWN_ADMIN");
+      }
+      throw error;
+    }
+  },
+
+  async getUserFullDetail(targetUserId: string): Promise<AdminUserFullDetail> {
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase.rpc("admin_get_user_full_detail", {
+      _target_user_id: targetUserId,
+    });
     if (error) throw error;
-    await logAudit(actorId, "revoke_role", "user_roles", targetUserId, { role });
+    const raw = (data ?? {}) as Record<string, unknown>;
+    return {
+      profile: (raw.profile as ProfileRow | null) ?? null,
+      assessments: Array.isArray(raw.assessments) ? (raw.assessments as AdminUserFullDetail["assessments"]) : [],
+      roadmap: (raw.roadmap as AdminUserFullDetail["roadmap"]) ?? null,
+      enrollments: Array.isArray(raw.enrollments) ? (raw.enrollments as AdminUserFullDetail["enrollments"]) : [],
+      certificates: Array.isArray(raw.certificates) ? (raw.certificates as AdminUserFullDetail["certificates"]) : [],
+      xpBalance: (raw.xpBalance as AdminUserFullDetail["xpBalance"]) ?? null,
+      wallet: (raw.wallet as AdminUserFullDetail["wallet"]) ?? null,
+      recentXpTransactions: Array.isArray(raw.recentXpTransactions)
+        ? (raw.recentXpTransactions as AdminUserFullDetail["recentXpTransactions"])
+        : [],
+      recentRewardTransactions: Array.isArray(raw.recentRewardTransactions)
+        ? (raw.recentRewardTransactions as AdminUserFullDetail["recentRewardTransactions"])
+        : [],
+    };
+  },
+
+  async setUserAccountStatus(targetUserId: string, status: "active" | "suspended"): Promise<void> {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase.rpc("admin_set_account_status", {
+      _target_user_id: targetUserId,
+      _status: status,
+    });
+    if (error) throw error;
+  },
+
+  async updateUserProfile(
+    actorId: string,
+    targetUserId: string,
+    fields: { full_name: string; location: string; occupation: string; education_level: string },
+  ): Promise<void> {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        full_name: fields.full_name.trim(),
+        location: fields.location.trim(),
+        occupation: fields.occupation.trim(),
+        education_level: fields.education_level.trim(),
+      })
+      .eq("id", targetUserId);
+    if (error) throw error;
+    await logAudit(actorId, "admin_update_user_profile", "profiles", targetUserId, {
+      full_name: fields.full_name.trim(),
+    });
   },
 
   async setPortfolioVisibility(
@@ -512,16 +715,24 @@ export const adminService = {
       description_id: string;
       description_en: string;
       category: string;
+      assessment_type?: "basic" | "course";
+      course_id?: string | null;
+      passing_score?: number;
       is_published: boolean;
     },
   ): Promise<AssessmentRow> {
     const supabase = getSupabaseClient();
+    const assessmentType: "basic" | "course" =
+      payload.assessment_type === "course" ? "course" : "basic";
     const record = {
       title_id: payload.title_id.trim(),
       title_en: payload.title_en.trim(),
       description_id: payload.description_id.trim(),
       description_en: payload.description_en.trim(),
       category: payload.category,
+      assessment_type: assessmentType,
+      course_id: assessmentType === "course" ? (payload.course_id || null) : null,
+      passing_score: Math.min(100, Math.max(1, Number(payload.passing_score ?? 75))),
       is_published: payload.is_published,
     };
 
@@ -774,5 +985,165 @@ export const adminService = {
         notification_type: "project",
       }),
     ]);
+  },
+
+  // ---------------------------------------------------------------------------
+  // COMPANY VERIFICATION, JOB MODERATION & SAFETY REPORTS
+  // ---------------------------------------------------------------------------
+  async listCompanies(): Promise<AdminCompanyItem[]> {
+    const supabase = getSupabaseClient();
+    const [companiesRes, profilesRes, jobsRes] = await Promise.all([
+      supabase.from("companies").select("*").order("created_at", { ascending: false }),
+      supabase.from("profiles").select("id, full_name"),
+      supabase.from("job_postings").select("id, company_id"),
+    ]);
+
+    if (companiesRes.error) throw companiesRes.error;
+    const ownerMap = new Map((profilesRes.data ?? []).map((p) => [p.id, p.full_name]));
+    const jobCountMap = new Map<string, number>();
+    for (const j of jobsRes.data ?? []) {
+      jobCountMap.set(j.company_id, (jobCountMap.get(j.company_id) ?? 0) + 1);
+    }
+
+    return ((companiesRes.data ?? []) as AdminCompanyRow[]).map((c) => ({
+      ...c,
+      owner_name: ownerMap.get(c.owner_user_id) || "Pemilik Akun",
+      jobs_count: jobCountMap.get(c.id) ?? 0,
+    }));
+  },
+
+  async verifyCompany(payload: {
+    companyId: string;
+    status: "pending" | "verified" | "rejected" | "needs_revision" | "suspended";
+    notes?: string | null;
+    isActive?: boolean | null;
+  }): Promise<AdminCompanyRow> {
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase.rpc("admin_verify_company", {
+      _company_id: payload.companyId,
+      _status: payload.status,
+      _notes: payload.notes?.trim() || null,
+      _is_active: payload.isActive ?? null,
+    });
+    if (error) throw error;
+    return data as AdminCompanyRow;
+  },
+
+  async listJobsAndCompanyProjects(): Promise<{
+    jobs: AdminJobModerationItem[];
+    companyProjects: AdminCompanyProjectItem[];
+  }> {
+    const supabase = getSupabaseClient();
+    const [jobsRes, companiesRes, projectsRes] = await Promise.all([
+      supabase.from("job_postings").select("*").order("created_at", { ascending: false }),
+      supabase.from("companies").select("id, name, verification_status"),
+      supabase
+        .from("projects")
+        .select("*")
+        .not("company_id", "is", null)
+        .order("created_at", { ascending: false }),
+    ]);
+
+    if (jobsRes.error) throw jobsRes.error;
+    if (companiesRes.error) throw companiesRes.error;
+    if (projectsRes.error) throw projectsRes.error;
+
+    const compMap = new Map((companiesRes.data ?? []).map((c) => [c.id, c]));
+
+    const jobs: AdminJobModerationItem[] = ((jobsRes.data ?? []) as AdminJobPostingRow[]).map((j) => {
+      const comp = compMap.get(j.company_id);
+      return {
+        ...j,
+        company_name: comp?.name ?? "Perusahaan",
+        company_status: (comp?.verification_status ?? "pending") as AdminCompanyRow["verification_status"],
+      };
+    });
+
+    const companyProjects: AdminCompanyProjectItem[] = ((projectsRes.data ?? []) as ProjectRow[]).map((p) => ({
+      ...p,
+      company_name: (p.company_id ? compMap.get(p.company_id)?.name : null) ?? "Perusahaan",
+    }));
+
+    return { jobs, companyProjects };
+  },
+
+  async moderateJob(payload: {
+    jobId: string;
+    moderationStatus: "pending" | "approved" | "rejected";
+    notes?: string | null;
+  }): Promise<AdminJobPostingRow> {
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase.rpc("admin_moderate_job", {
+      _job_id: payload.jobId,
+      _moderation_status: payload.moderationStatus,
+      _notes: payload.notes?.trim() || null,
+    });
+    if (error) throw error;
+    return data as AdminJobPostingRow;
+  },
+
+  async moderateCompanyProject(payload: {
+    projectId: string;
+    approvalStatus: "pending" | "approved" | "rejected";
+    notes?: string | null;
+  }): Promise<ProjectRow> {
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase.rpc("admin_moderate_company_project", {
+      _project_id: payload.projectId,
+      _approval_status: payload.approvalStatus,
+      _review_notes: payload.notes?.trim() || null,
+    });
+    if (error) throw error;
+    return data as ProjectRow;
+  },
+
+  async listCompanyReports(): Promise<AdminCompanyReportItem[]> {
+    const supabase = getSupabaseClient();
+    const [reportsRes, profilesRes, companiesRes, jobsRes] = await Promise.all([
+      supabase.from("company_reports").select("*").order("created_at", { ascending: false }),
+      supabase.from("profiles").select("id, full_name"),
+      supabase.from("companies").select("id, name"),
+      supabase.from("job_postings").select("id, title"),
+    ]);
+
+    if (reportsRes.error) throw reportsRes.error;
+    const profileMap = new Map((profilesRes.data ?? []).map((p) => [p.id, p.full_name]));
+    const companyMap = new Map((companiesRes.data ?? []).map((c) => [c.id, c.name]));
+    const jobMap = new Map((jobsRes.data ?? []).map((j) => [j.id, j.title]));
+
+    return ((reportsRes.data ?? []) as AdminCompanyReportRow[]).map((r) => ({
+      ...r,
+      reporter_name: profileMap.get(r.reporter_user_id) || "Pengguna",
+      company_name: r.company_id ? (companyMap.get(r.company_id) ?? null) : null,
+      job_title: r.job_id ? (jobMap.get(r.job_id) ?? null) : null,
+    }));
+  },
+
+  async resolveCompanyReport(
+    actorId: string,
+    payload: {
+      reportId: string;
+      status: "open" | "reviewing" | "resolved" | "dismissed";
+      adminNotes?: string | null;
+    },
+  ): Promise<void> {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase
+      .from("company_reports")
+      .update({
+        status: payload.status,
+        admin_notes: payload.adminNotes?.trim() || null,
+        resolved_by: payload.status === "resolved" || payload.status === "dismissed" ? actorId : null,
+        resolved_at:
+          payload.status === "resolved" || payload.status === "dismissed"
+            ? new Date().toISOString()
+            : null,
+      })
+      .eq("id", payload.reportId);
+    if (error) throw error;
+
+    await logAudit(actorId, `report_${payload.status}`, "company_reports", payload.reportId, {
+      notes: payload.adminNotes ?? "",
+    });
   },
 };

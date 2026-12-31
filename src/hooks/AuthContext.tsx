@@ -12,12 +12,22 @@ export interface AuthContextValue extends AuthState {
   signOut: () => Promise<void>;
 }
 
+function resolvePrimaryRole(roles: AppRole[]): AppRole {
+  if (roles.includes("admin")) return "admin";
+  if (roles.includes("company")) return "company";
+  if (roles.includes("instructor")) return "instructor";
+  if (roles.includes("mentor")) return "mentor";
+  return "user";
+}
+
 const initialState: AuthState = {
   userId: null,
   email: null,
   profile: null,
+  primaryRole: "user",
   roles: [],
   isAdmin: false,
+  isCompany: false,
   isLoading: isSupabaseConfigured,
   isSupabaseReady: isSupabaseConfigured,
 };
@@ -78,12 +88,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Record real device login activity non-blockingly
       void settingsService.recordCurrentLoginActivity();
 
+      const primaryRole = resolvePrimaryRole(roles);
+
       setState({
         userId: activeUser.id,
         email: activeUser.email ?? null,
         profile,
-        roles,
-        isAdmin: roles.includes("admin"),
+        primaryRole,
+        roles: [primaryRole],
+        isAdmin: primaryRole === "admin",
+        isCompany: primaryRole === "company",
         isLoading: false,
         isSupabaseReady: true,
       });

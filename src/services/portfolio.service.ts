@@ -130,19 +130,35 @@ export const portfolioService = {
     const rawCerts = (certsRes.data ?? []) as CertificateRow[];
     let certificates: CertificateWithCourse[] = [];
     if (rawCerts.length > 0) {
-      const courseIds = Array.from(new Set(rawCerts.map((c) => c.course_id)));
-      const { data: coursesData } = await supabase
-        .from("courses")
-        .select("id, title_id, title_en")
-        .in("id", courseIds);
-      const courseMap = new Map(
-        (coursesData ?? []).map((c) => [c.id, { title_id: c.title_id, title_en: c.title_en }]),
+      const assessmentIds = Array.from(
+        new Set(rawCerts.map((c) => c.assessment_id).filter((id): id is string => Boolean(id))),
       );
-      certificates = rawCerts.map((cert) => ({
-        ...cert,
-        course_title_id: courseMap.get(cert.course_id)?.title_id ?? "Kursus MyCareer Journey",
-        course_title_en: courseMap.get(cert.course_id)?.title_en ?? "MyCareer Journey Course",
-      }));
+      const courseIds = Array.from(
+        new Set(rawCerts.map((c) => c.course_id).filter((id): id is string => Boolean(id))),
+      );
+      const [asmRes, crsRes] = await Promise.all([
+        assessmentIds.length > 0
+          ? supabase.from("assessments").select("id, title_id, title_en").in("id", assessmentIds)
+          : Promise.resolve({ data: [] as Array<{ id: string; title_id: string; title_en: string }> }),
+        courseIds.length > 0
+          ? supabase.from("courses").select("id, title_id, title_en").in("id", courseIds)
+          : Promise.resolve({ data: [] as Array<{ id: string; title_id: string; title_en: string }> }),
+      ]);
+      const asmMap = new Map(
+        (asmRes.data ?? []).map((a) => [a.id, { title_id: a.title_id, title_en: a.title_en }]),
+      );
+      const courseMap = new Map(
+        (crsRes.data ?? []).map((c) => [c.id, { title_id: c.title_id, title_en: c.title_en }]),
+      );
+      certificates = rawCerts.map((cert) => {
+        const fromAsm = cert.assessment_id ? asmMap.get(cert.assessment_id) : undefined;
+        const fromCrs = cert.course_id ? courseMap.get(cert.course_id) : undefined;
+        return {
+          ...cert,
+          course_title_id: fromAsm?.title_id ?? fromCrs?.title_id ?? "Asesmen MyCareer Journey",
+          course_title_en: fromAsm?.title_en ?? fromCrs?.title_en ?? "MyCareer Journey Assessment",
+        };
+      });
     }
 
     return {
@@ -166,6 +182,7 @@ export const portfolioService = {
       professional_summary: string;
       public_slug: string | null;
       is_public: boolean;
+      open_to_work?: boolean;
       contact_email: string | null;
       social_links: PortfolioSocialLinks;
     },
@@ -182,6 +199,7 @@ export const portfolioService = {
           professional_summary: payload.professional_summary.trim(),
           public_slug: normalizedSlug,
           is_public: payload.is_public,
+          open_to_work: payload.is_public ? Boolean(payload.open_to_work) : false,
           contact_email: payload.contact_email?.trim() || null,
           social_links: payload.social_links as unknown as Json,
         },

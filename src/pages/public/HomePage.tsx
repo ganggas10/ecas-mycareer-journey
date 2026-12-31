@@ -122,7 +122,7 @@ export default function HomePage() {
               <span>{t("hero.badge")}</span>
             </Badge>
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            <h1 className="mt-5 text-[clamp(1.85rem,5vw,3.15rem)] font-extrabold leading-tight tracking-tight">
               {t("hero.title")}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -146,24 +146,30 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
-              <div>
-                <p className="text-xl font-extrabold text-teal-300 sm:text-2xl">
+            <div className="mt-8 grid grid-cols-3 gap-2.5 border-t border-white/15 pt-5 sm:mt-10 sm:gap-4 sm:pt-6">
+              <div className="min-w-0">
+                <p className="text-base font-extrabold text-teal-300 sm:text-2xl">
                   {t("hero.statLevels")}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-300">{t("hero.statLevelsLabel")}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-300 sm:text-xs">
+                  {t("hero.statLevelsLabel")}
+                </p>
               </div>
-              <div>
-                <p className="text-xl font-extrabold text-white sm:text-2xl">
+              <div className="min-w-0">
+                <p className="text-base font-extrabold text-white sm:text-2xl">
                   {t("hero.statAssessments")}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-300">{t("hero.statAssessmentsLabel")}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-300 sm:text-xs">
+                  {t("hero.statAssessmentsLabel")}
+                </p>
               </div>
-              <div>
-                <p className="text-xl font-extrabold text-purple-300 sm:text-2xl">
+              <div className="min-w-0">
+                <p className="text-base font-extrabold text-purple-300 sm:text-2xl">
                   {t("hero.statCourses")}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-300">{t("hero.statCoursesLabel")}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-300 sm:text-xs">
+                  {t("hero.statCoursesLabel")}
+                </p>
               </div>
             </div>
           </div>

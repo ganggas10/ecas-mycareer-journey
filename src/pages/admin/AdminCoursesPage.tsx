@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { CourseQuizManager } from "@/components/admin/CourseQuizManager";
 
 const CATEGORIES = ["technology", "design", "marketing", "communication", "business", "finance", "data"];
 
@@ -443,6 +444,8 @@ export default function AdminCoursesPage() {
                       {t("admin.addModule")}
                     </Button>
                   </div>
+
+                  <CourseQuizManager courseId={course.id} />
                 </CardContent>
               )}
             </Card>

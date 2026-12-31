@@ -271,7 +271,9 @@ export function PortfolioItemDialog({
               <img
                 src={imageUrl}
                 alt="Preview"
-                className="h-32 w-full rounded-lg border border-border object-cover"
+                loading="lazy"
+                decoding="async"
+                className="aspect-video w-full rounded-lg border border-border object-cover"
               />
             )}
           </div>

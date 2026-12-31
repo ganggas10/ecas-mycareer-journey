@@ -10,6 +10,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authService, mapAuthErrorKey } from "@/services/auth.service";
+import { botGuardService } from "@/services/bot-guard.service";
+import {
+  HumanVerification,
+  type HumanVerificationState,
+} from "@/components/auth/HumanVerification";
 
 interface ForgotValues {
   email: string;
@@ -19,6 +24,14 @@ export default function ForgotPasswordPage() {
   const { t } = useTranslation();
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [serverError, setServerError] = useState("");
+  const [verifyResetSignal, setVerifyResetSignal] = useState(0);
+  const [humanState, setHumanState] = useState<HumanVerificationState>({
+    verified: false,
+    blocked: false,
+    blockReason: null,
+    honeypotValue: "",
+    mountedAt: Date.now(),
+  });
 
   const schema = useMemo(
     () =>
@@ -36,10 +49,35 @@ export default function ForgotPasswordPage() {
 
   async function onSubmit(values: ForgotValues) {
     setServerError("");
+
+    if (humanState.blocked || humanState.honeypotValue.trim().length > 0) {
+      await botGuardService.reportBotBlock("forgot_password", "honeypot_or_blocked_submit", values.email);
+      setServerError(humanState.blockReason || t("auth.botProtection.blockedBotDetected"));
+      return;
+    }
+
+    if (Date.now() - humanState.mountedAt < 1200) {
+      await botGuardService.reportBotBlock("forgot_password", "inhuman_fast_submit", values.email);
+      setServerError(t("auth.botProtection.blockedFastSubmit"));
+      return;
+    }
+
+    if (!humanState.verified) {
+      setServerError(t("auth.botProtection.verificationRequired"));
+      return;
+    }
+
+    const guard = await botGuardService.checkAllowed("forgot_password", values.email);
+    if (!guard.allowed) {
+      setServerError(t("auth.botProtection.blockedRateLimit"));
+      return;
+    }
+
     try {
-      await authService.resetPasswordForEmail(values.email);
+      await authService.resetPasswordForEmail(values.email, humanState.captchaToken);
       setSentTo(values.email);
     } catch (err) {
+      setVerifyResetSignal((n) => n + 1);
       setServerError(t(mapAuthErrorKey(err)));
     }
   }
@@ -93,7 +131,18 @@ export default function ForgotPasswordPage() {
               {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
             </div>
 
-            <Button type="submit" variant="navy" className="w-full" disabled={isSubmitting}>
+            <HumanVerification
+              action="forgot_password"
+              resetSignal={verifyResetSignal}
+              onChange={setHumanState}
+            />
+
+            <Button
+              type="submit"
+              variant="navy"
+              className="w-full"
+              disabled={isSubmitting || humanState.blocked}
+            >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {isSubmitting ? t("auth.sendingReset") : t("auth.sendResetButton")}
             </Button>

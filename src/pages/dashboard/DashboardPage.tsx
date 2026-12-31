@@ -144,7 +144,7 @@ export default function DashboardPage() {
         </Card>
 
         {/* Top 4 Personalized Progress KPI Cards */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           <ProgressCard
             label={t("dashboard.profileCompletion")}
             percentage={data.profileCompletion}

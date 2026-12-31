@@ -40,7 +40,23 @@
     "adminAnalytics": "Analytics",
     "getStarted": "Get Started",
     "notifications": "Notifications",
-    "accountMenu": "Account Menu"
+    "accountMenu": "Account Menu",
+    "companyPortal": "Company Portal",
+    "companyOverview": "Company Dashboard",
+    "companyProfile": "Company Profile",
+    "companyJobs": "Job Postings",
+    "companyApplicants": "Applicants & ATS",
+    "companyTalents": "Talent Discovery",
+    "companyProjects": "Real-World Projects",
+    "adminCompanies": "Company Verification",
+    "adminJobs": "Job Moderation",
+    "companyInterviews": "Interviews",
+    "adminCareerRoadmap": "Career & Roadmap",
+    "adminCommunityContent": "Community & Articles",
+    "adminSeasonalEffects": "Seasonal Effects",
+    "messages": "Messages",
+    "companyMessages": "Candidate Chat",
+    "adminMessages": "Mentoring Inbox"
   },
   "actions": {
     "startJourney": "Start Your Journey",
@@ -127,25 +143,81 @@
     "journeyTitle": "The 8-Stage Journey From Zero to Professional",
     "journeySubtitle": "Move at your own sustainable pace across eight structured growth stages.",
     "levels": [
-      { "code": "LEVEL 0", "title": "Discover Yourself", "desc": "Complete your profile, baseline goals, and self-reflection." },
-      { "code": "LEVEL 1", "title": "Understand Your Potential", "desc": "Take non-diagnostic interest, talent, and digital literacy assessments." },
-      { "code": "LEVEL 2", "title": "Build Basic Skills", "desc": "Master foundational digital, design, web, or communication skills." },
-      { "code": "LEVEL 3", "title": "Develop Professional Skills", "desc": "Deepen your specialization and track lesson completion." },
-      { "code": "LEVEL 4", "title": "Complete Practical Projects", "desc": "Submit simulated real-world Practice Lab deliverables for feedback." },
-      { "code": "LEVEL 5", "title": "Build Your Portfolio", "desc": "Publish curated projects and certificates with granular privacy controls." },
-      { "code": "LEVEL 6", "title": "Prepare for Career Opportunities", "desc": "Sharpen your CV, interview answers, and professional communication." },
-      { "code": "LEVEL 7", "title": "Apply for Jobs or Freelance Work", "desc": "Pursue roles, internships, or freelance work backed by a credible portfolio." }
+      {
+        "code": "LEVEL 0",
+        "title": "Discover Yourself",
+        "desc": "Complete your profile, baseline goals, and self-reflection."
+      },
+      {
+        "code": "LEVEL 1",
+        "title": "Understand Your Potential",
+        "desc": "Take non-diagnostic interest, talent, and digital literacy assessments."
+      },
+      {
+        "code": "LEVEL 2",
+        "title": "Build Basic Skills",
+        "desc": "Master foundational digital, design, web, or communication skills."
+      },
+      {
+        "code": "LEVEL 3",
+        "title": "Develop Professional Skills",
+        "desc": "Deepen your specialization and track lesson completion."
+      },
+      {
+        "code": "LEVEL 4",
+        "title": "Complete Practical Projects",
+        "desc": "Submit simulated real-world Practice Lab deliverables for feedback."
+      },
+      {
+        "code": "LEVEL 5",
+        "title": "Build Your Portfolio",
+        "desc": "Publish curated projects and certificates with granular privacy controls."
+      },
+      {
+        "code": "LEVEL 6",
+        "title": "Prepare for Career Opportunities",
+        "desc": "Sharpen your CV, interview answers, and professional communication."
+      },
+      {
+        "code": "LEVEL 7",
+        "title": "Apply for Jobs or Freelance Work",
+        "desc": "Pursue roles, internships, or freelance work backed by a credible portfolio."
+      }
     ],
     "tracksEyebrow": "Learning Center & Practice Lab",
     "tracksTitle": "Foundational Skill Tracks Ready to Explore",
     "tracksSubtitle": "Bilingual demonstration tracks crafted for complete beginners to build practical confidence.",
     "tracks": [
-      { "title": "Digital Literacy Fundamentals", "category": "Technology", "desc": "Cloud productivity, account security, and modern digital habits." },
-      { "title": "Introduction to Graphic Design", "category": "Design", "desc": "Composition, typography, color contrast, and visual assets." },
-      { "title": "HTML and CSS Fundamentals", "category": "Programming", "desc": "Semantic HTML5 markup through responsive modern web layouts." },
-      { "title": "Introduction to Digital Marketing", "category": "Marketing", "desc": "Audience research, clear copywriting, and core campaign metrics." },
-      { "title": "Personal Branding", "category": "Communication", "desc": "Credible professional narrative, portfolio voice, and outreach." },
-      { "title": "Freelancing Fundamentals", "category": "Business", "desc": "Offer packaging, written scope agreements, and reliable delivery." }
+      {
+        "title": "Digital Literacy Fundamentals",
+        "category": "Technology",
+        "desc": "Cloud productivity, account security, and modern digital habits."
+      },
+      {
+        "title": "Introduction to Graphic Design",
+        "category": "Design",
+        "desc": "Composition, typography, color contrast, and visual assets."
+      },
+      {
+        "title": "HTML and CSS Fundamentals",
+        "category": "Programming",
+        "desc": "Semantic HTML5 markup through responsive modern web layouts."
+      },
+      {
+        "title": "Introduction to Digital Marketing",
+        "category": "Marketing",
+        "desc": "Audience research, clear copywriting, and core campaign metrics."
+      },
+      {
+        "title": "Personal Branding",
+        "category": "Communication",
+        "desc": "Credible professional narrative, portfolio voice, and outreach."
+      },
+      {
+        "title": "Freelancing Fundamentals",
+        "category": "Business",
+        "desc": "Offer packaging, written scope agreements, and reliable delivery."
+      }
     ],
     "pillarsEyebrow": "Unified Ecosystem",
     "pillarsTitle": "Assessments, Portfolio & Career Readiness in One Place",
@@ -217,9 +289,18 @@
     ],
     "audienceTitle": "Who Is MyCareer Journey Built For?",
     "audiences": [
-      { "title": "Beginners Starting From Zero", "desc": "Students, recent graduates, or job seekers without a portfolio or clear career direction yet." },
-      { "title": "Career Switchers", "desc": "Working adults building modern digital skills in structured weekly sessions." },
-      { "title": "Aspiring Freelancers", "desc": "Individuals turning practical capabilities into scoped services and trustworthy portfolios." }
+      {
+        "title": "Beginners Starting From Zero",
+        "desc": "Students, recent graduates, or job seekers without a portfolio or clear career direction yet."
+      },
+      {
+        "title": "Career Switchers",
+        "desc": "Working adults building modern digital skills in structured weekly sessions."
+      },
+      {
+        "title": "Aspiring Freelancers",
+        "desc": "Individuals turning practical capabilities into scoped services and trustworthy portfolios."
+      }
     ]
   },
   "features": {
@@ -229,14 +310,62 @@
     "statusLive": "Active",
     "statusPlanned": "Next Phase",
     "list": [
-      { "key": "assessment", "title": "Personal Assessment Center", "badge": "7 Categories", "desc": "Personality, interest, talent, basic skills, digital literacy, career aptitude, and entrepreneurship readiness with transparent scoring.", "route": "/dashboard/assessment" },
-      { "key": "roadmap", "title": "8-Level Career Roadmap", "badge": "Level 0 – 7", "desc": "Personalized roadmap driven by your interests, assessments, experience, and goals with real milestone tracking.", "route": "/dashboard/roadmap" },
-      { "key": "learning", "title": "Bilingual Learning Center", "badge": "ID & EN", "desc": "Structured catalog with modules, lessons, unique per-course enrollment, and accurate lesson progress tracking.", "route": "/dashboard/learning" },
-      { "key": "projects", "title": "Practice Lab & Private Uploads", "badge": "Private Storage", "desc": "Simulated real-world briefs with validated private file uploads in Supabase Storage and authorized reviewer scoring.", "route": "/dashboard/projects" },
-      { "key": "portfolio", "title": "Portfolio Builder & Public URL", "badge": "Privacy First", "desc": "Professional portfolio editor with live preview, unique public slug (/portfolio/username), and privacy-safe SQL views.", "route": "/dashboard/portfolio" },
-      { "key": "career", "title": "Career Center (MVP)", "badge": "Job Readiness", "desc": "CV preparation guides, interview frameworks, recommended skill tracks, and scalable architecture for verified employers.", "route": "/dashboard/career" },
-      { "key": "community", "title": "Community & Mentorship (MVP)", "badge": "Peer Support", "desc": "Interest-based learning circles preview, community guidelines, and structured mentorship directory foundation.", "route": "/dashboard/community" },
-      { "key": "admin", "title": "Role-Protected Admin Panel (RBAC)", "badge": "DB Enforced", "desc": "User management, course/assessment/project CRUD, submission review, and audit logging enforced directly in PostgreSQL RLS.", "route": "/admin" }
+      {
+        "key": "assessment",
+        "title": "Personal Assessment Center",
+        "badge": "7 Categories",
+        "desc": "Personality, interest, talent, basic skills, digital literacy, career aptitude, and entrepreneurship readiness with transparent scoring.",
+        "route": "/dashboard/assessment"
+      },
+      {
+        "key": "roadmap",
+        "title": "8-Level Career Roadmap",
+        "badge": "Level 0 – 7",
+        "desc": "Personalized roadmap driven by your interests, assessments, experience, and goals with real milestone tracking.",
+        "route": "/dashboard/roadmap"
+      },
+      {
+        "key": "learning",
+        "title": "Bilingual Learning Center",
+        "badge": "ID & EN",
+        "desc": "Structured catalog with modules, lessons, unique per-course enrollment, and accurate lesson progress tracking.",
+        "route": "/dashboard/learning"
+      },
+      {
+        "key": "projects",
+        "title": "Practice Lab & Private Uploads",
+        "badge": "Private Storage",
+        "desc": "Simulated real-world briefs with validated private file uploads in Supabase Storage and authorized reviewer scoring.",
+        "route": "/dashboard/projects"
+      },
+      {
+        "key": "portfolio",
+        "title": "Portfolio Builder & Public URL",
+        "badge": "Privacy First",
+        "desc": "Professional portfolio editor with live preview, unique public slug (/portfolio/username), and privacy-safe SQL views.",
+        "route": "/dashboard/portfolio"
+      },
+      {
+        "key": "career",
+        "title": "Career Center (MVP)",
+        "badge": "Job Readiness",
+        "desc": "CV preparation guides, interview frameworks, recommended skill tracks, and scalable architecture for verified employers.",
+        "route": "/dashboard/career"
+      },
+      {
+        "key": "community",
+        "title": "Community & Mentorship (MVP)",
+        "badge": "Peer Support",
+        "desc": "Interest-based learning circles preview, community guidelines, and structured mentorship directory foundation.",
+        "route": "/dashboard/community"
+      },
+      {
+        "key": "admin",
+        "title": "Role-Protected Admin Panel (RBAC)",
+        "badge": "DB Enforced",
+        "desc": "User management, course/assessment/project CRUD, submission review, and audit logging enforced directly in PostgreSQL RLS.",
+        "route": "/admin"
+      }
     ]
   },
   "pricing": {
@@ -325,7 +454,35 @@
       "rateLimit": "Too many attempts. Please wait a moment before trying again.",
       "weakPassword": "Password is too weak. Please use at least 8 strong characters.",
       "supabaseMissing": "Supabase is not configured in .env yet.",
+      "captchaFailed": "Cloudflare Turnstile verification failed or expired. Please complete the check again.",
       "generic": "Authentication could not be completed. Please try again."
+    },
+    "accountTypeUser": "Career Learner",
+    "accountTypeCompany": "Company / Partner",
+    "botProtection": {
+      "title": "Human Security Verification",
+      "subtitle": "Complete a quick check to confirm you are human and not a bot.",
+      "startVerifyButton": "I'm Not a Robot",
+      "verifiedHuman": "Verified as Human",
+      "verifiedDesc": "Anti-bot security verification passed.",
+      "sliderPrompt": "1. Drag the slider to the right until 100%",
+      "sliderDone": "1. Human drag verified ✓",
+      "dragSlowlyHint": "Please drag smoothly from left to right (instant jump looks automated).",
+      "completeSliderFirst": "Please complete the slider step first.",
+      "mathPrompt": "2. Select the correct result: {{expr}} = ?",
+      "wrongAnswerRemaining": "Incorrect answer. Attempts left before temporary block: {{remaining}}.",
+      "verificationRequired": "Please complete the human verification check before continuing.",
+      "challengeFailed": "CAPTCHA verification failed. Please retry.",
+      "loadingTurnstile": "Loading Cloudflare Turnstile verification...",
+      "turnstileLoadFailed": "Cloudflare Turnstile failed to load. Check your network, ad-blocker, or Site Key domain settings.",
+      "retryTurnstile": "Reload Verification",
+      "blockedTitle": "Access Blocked — Bot Activity Detected",
+      "blockedBotDetected": "Automated bot activity was detected and this request has been blocked.",
+      "blockedAutomated": "Automated browser/bot detected. Authentication access is blocked.",
+      "blockedFastSubmit": "Form submitted impossibly fast (bot behavior). Request blocked.",
+      "blockedTooManyFails": "Failed human verification 3 times in a row. Temporarily blocked.",
+      "blockedRateLimit": "Too many suspicious attempts from this client. Temporarily blocked to stop bots.",
+      "retryInSeconds": "Retry available in {{seconds}} seconds."
     }
   },
   "onboarding": {
@@ -469,7 +626,40 @@
     "learningTitle": "Recommended Learning Categories",
     "nextStepRoadmap": "Continue to Career Roadmap",
     "nextStepLearning": "Explore Learning Center",
-    "notFoundError": "Assessment or result record could not be found."
+    "notFoundError": "Assessment or result record could not be found.",
+    "tabBasicTitle": "Basic Assessments",
+    "tabBasicBadge": "Profile Mapping • No Certificate",
+    "tabBasicDesc": "Discover your personality, interests, talents, and career baseline anytime without video prerequisites.",
+    "tabCourseTitle": "Course Assessments & Certificates",
+    "tabCourseBadge": "Video Required • Certified",
+    "tabCourseDesc": "Official exams unlocked after completing courses in the Learning Center. Pass the minimum grade to earn a Digital Certificate.",
+    "basicNoticeTitle": "Basic Assessments for Profile Mapping (No Certificate)",
+    "basicNoticeDesc": "Take these assessments anytime to map your strengths, interests, and recommended starting courses. Basic assessments do not issue certificates.",
+    "courseNoticeTitle": "Certification Path: Learning Center → Course Assessment → Digital Certificate",
+    "courseNoticeDesc": "Finish all video lessons of a course to unlock its assessment. Answer all questions and meet the minimum passing grade to issue your Digital Certificate automatically.",
+    "emptyCourseAssessmentsTitle": "No Course Assessments Yet",
+    "emptyCourseAssessmentsDesc": "Course-linked assessments will appear here once published by an administrator.",
+    "passedBadge": "Passed",
+    "failedBadge": "Not Passed",
+    "unlockedBadge": "Ready",
+    "lockedBadge": "Locked",
+    "passingGradeShort": "Pass ≥ {{score}}%",
+    "lastScoreLabel": "Latest score: {{score}}%",
+    "watchVideoRequiredHint": "Complete all course lessons/videos in the Learning Center to unlock this assessment.",
+    "watchMaterialFirstButton": "Watch Material First",
+    "courseGateLockedTitle": "Course Assessment Locked",
+    "courseGateLockedDesc": "You must complete 100% of \"{{course}}\" in the Learning Center before taking this assessment (your current progress: {{progress}}%).",
+    "courseFailedTitle": "Score Below Minimum Passing Grade",
+    "courseFailedDesc": "Your score is {{score}}%, while the required passing score for certification is {{passing}}%. No certificate was issued — review the course material and retake the assessment.",
+    "reviewMaterialButton": "Review Course Material",
+    "basicResultNoCertTitle": "Profile Mapping Result (Basic Assessment — No Certificate)",
+    "basicResultNoCertDesc": "Use these insights to choose courses in the Learning Center. Complete a course and pass its Course Assessment to earn a verified Digital Certificate.",
+    "typeBasicLabel": "Basic Assessment",
+    "typeCourseLabel": "Course Assessment",
+    "adminTypeLabel": "Assessment Type",
+    "adminLinkedCourseLabel": "Linked Course (Learning Center)",
+    "adminSelectCourse": "Select Linked Course",
+    "adminPassingScoreLabel": "Passing Score (%)"
   },
   "dashboard": {
     "welcome": "Welcome back, {{name}}",
@@ -569,7 +759,65 @@
     ],
     "recommendedTracksTitle": "Recommended Skill Paths",
     "jobsPlaceholderTitle": "Verified Employer Opportunities — Coming Soon",
-    "jobsPlaceholderDesc": "We never present fake job listings as real opportunities. This section is architected for verified employer partnerships in an upcoming release."
+    "jobsPlaceholderDesc": "We never present fake job listings as real opportunities. This section is architected for verified employer partnerships in an upcoming release.",
+    "tabJobs": "Verified Jobs",
+    "tabMyApplications": "My Applications",
+    "tabInvitations": "Company Invitations",
+    "tabGuides": "CV & Interview Guides",
+    "searchJobsPlaceholder": "Search role, company, location, or skill...",
+    "allEmploymentTypes": "All Job Types",
+    "allWorkModes": "All Work Modes",
+    "employmentType": {
+      "full_time": "Full-Time",
+      "part_time": "Part-Time",
+      "internship": "Internship",
+      "freelance": "Freelance",
+      "contract": "Contract"
+    },
+    "workMode": {
+      "onsite": "On-site",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "appStatus": {
+      "submitted": "Submitted",
+      "reviewed": "Reviewed",
+      "shortlisted": "Shortlisted",
+      "interview": "Interview",
+      "offered": "Offered",
+      "rejected": "Not Selected",
+      "withdrawn": "Withdrawn"
+    },
+    "invitationStatus": {
+      "pending": "Pending Response",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "emptyJobsTitle": "No Matching Verified Jobs Yet",
+    "emptyJobsDesc": "We only list opportunities from Admin-verified companies. Try adjusting your filters or check back soon.",
+    "reportJobButton": "Report",
+    "alreadyApplied": "Applied",
+    "applyButton": "Apply Now",
+    "noApplicationsYet": "You have not submitted any job applications yet. Browse Verified Jobs to start.",
+    "interviewScheduleLabel": "Interview Schedule",
+    "withdrawButton": "Withdraw",
+    "noInvitationsYet": "No company invitations yet.",
+    "openToWorkTip": "Enable Public Portfolio and 'Available for Hiring (Open to Work)' in Portfolio Editor so verified companies can invite you.",
+    "declineInvitation": "Decline",
+    "acceptInvitation": "Accept Invitation",
+    "portfolioAttachedNotice": "Your public portfolio ({{slug}}) and verified certificates will be attached automatically.",
+    "portfolioNotPublicNotice": "Your public portfolio is currently private. You can still apply, though publishing your portfolio improves recruiter visibility.",
+    "coverNoteLabel": "Short Cover Note / Motivation",
+    "coverNotePlaceholder": "Briefly explain your interest and highlight relevant skills or Practice Lab projects you completed...",
+    "resumeUrlLabel": "Additional CV / Resume Link (Optional)",
+    "submitApplicationButton": "Submit Application",
+    "applySuccess": "Application submitted! Track your status in the My Applications tab.",
+    "reportModalTitle": "Report Suspicious Job or Company",
+    "reportReasonLabel": "Reason",
+    "reportReasonPlaceholder": "e.g. Suspicious posting / asking for upfront fee",
+    "reportDetailsLabel": "Additional Details",
+    "submitReportButton": "Submit Report to Admin",
+    "reportSuccess": "Thank you. Your report has been submitted to our Admin team for review."
   },
   "community": {
     "eyebrow": "Community & Mentorship (MVP)",
@@ -588,10 +836,22 @@
     ],
     "groupsTitle": "Interest-Based Learning Groups Preview (Coming Soon)",
     "groups": [
-      { "name": "Starting From Zero Circle", "desc": "Daily study accountability and beginner encouragement." },
-      { "name": "Web & Tech Builders", "desc": "HTML, CSS, JavaScript discussions and Practice Lab feedback." },
-      { "name": "Graphic Design & Portfolios", "desc": "Visual hierarchy critiques, typography, and case studies." },
-      { "name": "Digital Marketing & Freelancing", "desc": "Content strategy, personal branding, and ethical client workflows." }
+      {
+        "name": "Starting From Zero Circle",
+        "desc": "Daily study accountability and beginner encouragement."
+      },
+      {
+        "name": "Web & Tech Builders",
+        "desc": "HTML, CSS, JavaScript discussions and Practice Lab feedback."
+      },
+      {
+        "name": "Graphic Design & Portfolios",
+        "desc": "Visual hierarchy critiques, typography, and case studies."
+      },
+      {
+        "name": "Digital Marketing & Freelancing",
+        "desc": "Content strategy, personal branding, and ethical client workflows."
+      }
     ]
   },
   "learning": {
@@ -659,7 +919,15 @@
     "emptyMyLearningTitle": "No Enrolled Courses Yet",
     "emptyMyLearningDesc": "Enroll in your first free demonstration course to start tracking learning progress.",
     "browseCoursesCta": "Browse Course Catalog",
-    "notFoundError": "Course or lesson could not be found."
+    "notFoundError": "Course or lesson could not be found.",
+    "statusNotStarted": "Not Started",
+    "statusReadyAssessment": "Lessons Done — Ready for Assessment",
+    "statusPassedCert": "Passed & Certificate Ready",
+    "proceedToAssessmentCta": "Proceed to Course Assessment",
+    "videoCompletedReadyTitle": "Course Lessons 100% Completed — Ready for Assessment!",
+    "videoCompletedReadyDesc": "Complete the linked Course Assessment with at least {{score}}% to earn your QR-verified Digital Certificate.",
+    "bestScoreSoFar": "Your best score so far: {{score}}%. Retake the assessment to reach the passing grade.",
+    "viewAssessmentResult": "View Assessment Result"
   },
   "projects": {
     "eyebrow": "Practice Lab",
@@ -811,7 +1079,10 @@
     "backToHome": "Back to Home",
     "viewExternal": "View Work",
     "privateBadge": "Private",
-    "publicBadge": "Public"
+    "publicBadge": "Public",
+    "openToWorkLabel": "Available for Hiring (Open to Work)",
+    "openToWorkHint": "Only verified companies can discover your public portfolio in Talent Search and send interview invitations. Private assessments and XP remain strictly private.",
+    "openToWorkBadge": "Open to Work"
   },
   "admin": {
     "eyebrow": "Administrator Panel",
@@ -825,7 +1096,14 @@
       "totalAssessments": "Published Assessments",
       "completedAttempts": "Completed Assessments",
       "pendingSubmissions": "Submissions Pending Review",
-      "publicPortfolios": "Public Portfolios"
+      "publicPortfolios": "Public Portfolios",
+      "companies": "Companies (Pending/Total)",
+      "pendingJobs": "Jobs Pending Moderation",
+      "verifiedCompanies": "Verified / Total Companies",
+      "activeJobs": "Active Jobs",
+      "totalApplications": "Total Applications",
+      "xpEconomy": "XP Earned / Redeemed",
+      "walletAndPayouts": "Total Payouts Paid"
     },
     "quickNavTitle": "Admin Management Modules",
     "auditLogTitle": "Recent Admin Audit Logs",
@@ -909,7 +1187,45 @@
     "noSubmissionsToReview": "No project submissions match the selected filter.",
     "studentLabel": "Learner",
     "deleteConfirmTitle": "Confirm Deletion",
-    "deleteConfirmDesc": "This action cannot be undone. Are you sure you want to delete this item?"
+    "deleteConfirmDesc": "This action cannot be undone. Are you sure you want to delete this item?",
+    "companiesTitle": "Company Verification & Safety Reports",
+    "companiesSubtitle": "Verify company legitimacy before allowing public job postings, and resolve user safety reports.",
+    "tabCompanies": "Companies",
+    "tabSafetyReports": "Safety Reports",
+    "noCompaniesFound": "No companies found for this filter.",
+    "verifyCompanyAction": "Verify / Manage",
+    "noReportsFound": "No user safety reports found.",
+    "reviewReportAction": "Review Report",
+    "verifyCompanyModalDesc": "Update this company's verification status. Actions are logged in admin_audit_logs and notify the company owner.",
+    "verificationDecisionLabel": "Verification Status",
+    "reportStatusLabel": "Report Status",
+    "companyStatusUpdated": "Company verification status updated.",
+    "reportUpdated": "Safety report status updated.",
+    "jobsTitle": "Job Postings & Company Project Moderation",
+    "jobsSubtitle": "Ensure every job posting and real-world project challenge is authentic and safe before going live.",
+    "tabJobModeration": "Job Moderation",
+    "tabCompanyProjects": "Company Projects",
+    "noJobsToModerate": "No job postings found for this filter.",
+    "moderateAction": "Moderate",
+    "noCompanyProjects": "No company real-world project proposals yet.",
+    "moderationDecisionLabel": "Moderation Decision",
+    "jobModerationUpdated": "Job moderation status updated.",
+    "projectModerationUpdated": "Company project approval status updated.",
+    "growthChartTitle": "User Growth & Platform Activity (Last 6 Months)",
+    "accountActive": "Active",
+    "accountSuspended": "Suspended",
+    "allRolesFilter": "All Roles",
+    "inspectUserButton": "Full Details",
+    "suspendAccount": "Suspend",
+    "activateAccount": "Activate",
+    "accountStatusUpdated": "User account status updated.",
+    "userProfileUpdated": "User profile updated.",
+    "editUserTitle": "Edit User Profile",
+    "companyActiveToggle": "Company is active on the platform",
+    "careerRoadmapTitle": "Career Recommendations & Roadmap Templates",
+    "careerRoadmapSubtitle": "Manage career paths, assessment-to-career recommendation rules, and 8-level roadmap templates displayed to Users.",
+    "communityContentTitle": "Mentors, Communities & Career Articles",
+    "communityContentSubtitle": "Verify mentors, manage learning communities, moderate posts/comments, and publish career articles."
   },
   "rewards": {
     "disclaimer": "XP and reward balances are awarded strictly for verified development milestones — this platform never guarantees fixed income.",
@@ -1450,5 +1766,358 @@
       "termsBody": "MyCareer Journey provides personal development tools, non-diagnostic assessments, learning courses, practice projects, portfolio publishing, and verified XP rewards. The platform never guarantees fixed employment or income. Users agree to provide honest data and follow community and anti-fraud rules.",
       "privacyPolicyBody": "Your personal profile, assessment results, and reward records are protected by PostgreSQL Row Level Security (RLS) on Supabase. Assessments are private by default, payout account numbers are masked, and you may export your data or request account deletion at any time in Privacy & Data settings."
     }
+  },
+  "company": {
+    "eyebrow": "Company Portal",
+    "forCompaniesCta": "Register as a Company",
+    "registerTitle": "Register Your Company as a Partner",
+    "registerSubtitle": "Discover motivated learners and job-ready talent backed by verified portfolios and certificates.",
+    "verificationPolicyNotice": "To protect job seekers from fake listings, every company undergoes Admin verification before publishing jobs publicly or accessing Talent Discovery.",
+    "formCardTitle": "Company Information",
+    "formCardDesc": "Provide official company details to speed up Admin verification.",
+    "registerSubmit": "Register Company",
+    "employeesUnit": "employees",
+    "noCompanyTitle": "Company Profile Not Set Up",
+    "noCompanyDesc": "Complete your company registration to access the Company Portal.",
+    "dashboardSubtitle": "Manage job postings, review verified applicants, and discover open talents.",
+    "adminNotesLabel": "Admin Notes",
+    "quickNavTitle": "Company Portal Quick Access",
+    "recentApplicantsTitle": "Recent Applicants",
+    "noApplicantsYet": "No applicants yet.",
+    "reviewApplicant": "Review Applicant",
+    "profileTitle": "Company Profile & Verification",
+    "profileSubtitle": "Update public company details, logo, and verification links.",
+    "identityCardTitle": "Company Identity",
+    "uploadLogo": "Upload Logo",
+    "logoHint": "JPG, PNG, or WEBP format (max 3 MB).",
+    "logoUploaded": "Logo uploaded. Click Save to apply changes.",
+    "profileSaved": "Company profile saved successfully.",
+    "verificationStatus": {
+      "pending": "Pending Verification",
+      "verified": "Verified",
+      "rejected": "Needs Updates",
+      "suspended": "Suspended",
+      "needs_revision": "Needs Document Revision"
+    },
+    "verificationBannerTitle": {
+      "pending": "Your Company Account Is Pending Admin Verification",
+      "verified": "Your Company Is Verified",
+      "rejected": "Verification Submission Needs Revision",
+      "suspended": "Company Account Suspended",
+      "needs_revision": "Company Verification Documents Need Revision"
+    },
+    "verificationBannerDesc": {
+      "pending": "You can draft job postings now, and they will appear to job seekers once your company is verified and jobs pass moderation.",
+      "verified": "You can publish verified jobs, discover Open-to-Work talents, verify certificates, and propose real-world Practice Lab challenges.",
+      "rejected": "Update your company profile or verification links on the Company Profile page for Admin re-review.",
+      "suspended": "Contact platform administrators for more details.",
+      "needs_revision": "Admin requested updates to your company profile or verification links. Update them on Company Profile for re-review."
+    },
+    "stats": {
+      "liveJobs": "Live / Total Jobs",
+      "totalApplicants": "Total Applicants",
+      "interviewStage": "Shortlist & Interview",
+      "invitationsSent": "Talent Invitations",
+      "pendingJobs": "Jobs Pending Moderation",
+      "newApplicants": "New Applicants",
+      "inReviewAndShortlisted": "Reviewed / Shortlisted",
+      "hiredStage": "Hired Candidates",
+      "rejectedStage": "Rejected Candidates"
+    },
+    "fields": {
+      "name": "Company Name",
+      "tagline": "Short Tagline",
+      "industry": "Industry",
+      "size": "Company Size",
+      "location": "Location",
+      "contactEmail": "Official Hiring Email",
+      "website": "Company Website",
+      "verificationDoc": "Official Verification Link (LinkedIn / Legal Profile)",
+      "description": "Company Description",
+      "phone": "Phone Number",
+      "address": "Full Address"
+    },
+    "placeholders": {
+      "name": "e.g. Acme Digital Nusantara",
+      "tagline": "e.g. Building accessible digital tools for growing teams",
+      "location": "e.g. Jakarta / Remote",
+      "verificationDoc": "https://linkedin.com/company/... or official registration link",
+      "description": "Share your mission, team culture, and how you support emerging talent..."
+    },
+    "hints": {
+      "verificationDoc": "Optional but speeds up Admin verification (e.g., official LinkedIn company page or website)."
+    },
+    "industries": {
+      "technology": "Technology & Software",
+      "design": "Design & Creative",
+      "marketing": "Marketing & Media",
+      "finance": "Finance & Fintech",
+      "education": "Education & EdTech",
+      "ecommerce": "E-Commerce & Retail",
+      "healthcare": "Healthcare",
+      "manufacturing": "Manufacturing & Logistics",
+      "consulting": "Consulting & Business Services",
+      "other": "Other"
+    },
+    "moderation": {
+      "pending": "Pending Review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "jobStatus": {
+      "draft": "Draft",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "jobsTitle": "Job & Internship Management",
+    "jobsSubtitle": "Create and manage roles linked directly to user career paths and roadmap levels.",
+    "newJob": "Post New Job",
+    "editJob": "Edit Job",
+    "unverifiedJobsHint": "Your company is not yet verified. Saved jobs will go live once both company verification and job moderation are approved.",
+    "noJobsYet": "No job postings created yet.",
+    "jobSaved": "Job posting saved and queued for Admin moderation.",
+    "jobDialogDesc": "Provide transparent, accurate details to attract the right candidates.",
+    "deleteJobTitle": "Delete Job Posting?",
+    "deleteJobDesc": "This will permanently remove the job posting and associated applications.",
+    "jobFields": {
+      "title": "Role Title",
+      "careerPath": "Related Career Path",
+      "anyCareerPath": "Any Career Path",
+      "employmentType": "Employment Type",
+      "workMode": "Work Mode",
+      "status": "Listing Status",
+      "salaryMin": "Minimum Salary (IDR)",
+      "salaryMax": "Maximum Salary (IDR)",
+      "skills": "Key Skills (comma-separated)",
+      "minLevel": "Recommended Minimum Roadmap Level",
+      "beginnerFriendly": "Beginner / fresh-graduate friendly (Practice Lab portfolio welcome)",
+      "description": "Role Description",
+      "responsibilities": "Responsibilities (one per line)",
+      "requirements": "Requirements (one per line)",
+      "minEducation": "Minimum Education",
+      "experienceRequired": "Work Experience",
+      "deadline": "Application Deadline"
+    },
+    "jobPlaceholders": {
+      "title": "e.g. Junior Frontend Intern / Social Media Specialist",
+      "onePerLine": "Enter one item per line..."
+    },
+    "applicantsTitle": "Applicants & Candidate Verification",
+    "applicantsSubtitle": "Review public portfolios, approved Practice Lab projects, and verify candidate certificates.",
+    "certVerifierTitle": "Verify Candidate Certificate Code",
+    "certVerifierPlaceholder": "Enter verification code or certificate number...",
+    "verifyCertButton": "Verify Authenticity",
+    "certValid": "Authentic Verified Certificate",
+    "certInvalid": "Certificate code was not found in MyCareer Journey records.",
+    "allJobsFilter": "All Jobs",
+    "allStatusesFilter": "All Statuses",
+    "approvedProjectsCount": "{{count}} Approved Lab Projects",
+    "verifiedCertsCount": "{{count}} Verified Certificates",
+    "openResumeLink": "Open Applicant CV / Resume Link",
+    "applicantWithdrawnNotice": "The candidate has withdrawn this application.",
+    "updateStatusLabel": "Update Selection Stage",
+    "interviewTimeLabel": "Interview Schedule (Optional)",
+    "interviewLinkLabel": "Meeting Link / Location",
+    "companyNotesLabel": "Notes for Candidate",
+    "saveDecisionButton": "Save & Notify Candidate",
+    "applicationUpdated": "Application status updated and candidate notified.",
+    "talentsTitle": "Talent Discovery (Open to Work)",
+    "talentsSubtitle": "Discover candidates who explicitly published their portfolio and opted in to recruiter invitations.",
+    "verifiedOnlyTalentsTitle": "Verified Companies Only",
+    "verifiedOnlyTalentsDesc": "To protect learner privacy, the Open-to-Work directory unlocks once your company is verified by Admin.",
+    "searchTalentPlaceholder": "Search name, headline, or summary...",
+    "filterSkillPlaceholder": "Filter skill (e.g. Figma, HTML)",
+    "filterLocationPlaceholder": "Filter location (e.g. Jakarta)",
+    "noTalentsFound": "No matching Open-to-Work candidates found.",
+    "noTalentsHint": "Try broadening your search keywords or skill/location filters.",
+    "alreadyInvited": "Invited",
+    "inviteTalentButton": "Send Invitation",
+    "inviteDialogTitle": "Invite {{name}}",
+    "inviteDialogDesc": "The candidate will receive a notification and can choose to accept or decline.",
+    "inviteSelectJob": "Link to Job Posting (Optional)",
+    "inviteGeneralOption": "General Opportunity / Intro Chat",
+    "inviteMessageLabel": "Invitation Message",
+    "inviteMessagePlaceholder": "Hi, we reviewed your portfolio and would love to invite you to discuss an opportunity...",
+    "sendInviteSubmit": "Send Invitation",
+    "invitationSentSuccess": "Invitation sent to the candidate!",
+    "projectsTitle": "Real-World Project Challenges",
+    "projectsSubtitle": "Propose real company case studies to the Practice Lab to mentor and spot high-potential talent.",
+    "proposeProjectButton": "Propose Real-World Project",
+    "proposeProjectDesc": "Submitted challenges are reviewed by Admin before publishing to all learners in the Practice Lab.",
+    "verifiedOnlyProjectsHint": "Only Verified companies can propose real-world project challenges to the Practice Lab.",
+    "noProjectsYet": "No real-world projects proposed yet.",
+    "noProjectsDesc": "Submit a practical brief from your team so learners can solve it and showcase approved work in their portfolios.",
+    "projectDifficultyLabel": "Difficulty Level",
+    "submitProjectProposal": "Submit Proposal to Admin",
+    "projectProposedSuccess": "Real-world project proposal submitted for Admin approval.",
+    "recruitmentChartTitle": "Recruitment Pipeline & Activity Chart",
+    "searchApplicantPlaceholder": "Search applicant name, job, or location...",
+    "interviewsTitle": "Interview Schedule Management",
+    "interviewsSubtitle": "Schedule, reschedule, or cancel online and offline interviews with automatic candidate notifications.",
+    "scheduleInterviewButton": "Schedule Interview",
+    "noInterviewsYet": "No interviews scheduled yet.",
+    "allExperienceFilter": "All Experience Levels",
+    "onlyCertifiedFilter": "Has Certificates",
+    "favoriteTalentsTab": "Favorite Candidates",
+    "favoriteButton": "Save Favorite",
+    "favoritedLabel": "Favorited"
+  },
+  "seasonal": {
+    "title": "Seasonal Effects — Christmas & New Year Theme",
+    "subtitle": "Control festive Christmas and New Year animations (snowfall, decorations, lights, fireworks, & confetti) globally across User, Company, and Admin roles.",
+    "sectionMain": "Main Controls",
+    "sectionEffects": "Individual Effect Toggles",
+    "sectionSchedule": "Activation Mode & Schedule",
+    "sectionDisplay": "Display & Performance Tuning",
+    "masterToggleLabel": "Enable Seasonal Effects Globally",
+    "masterToggleHint": "Turning this off immediately stops all seasonal animations across every page, even during an active scheduled period.",
+    "themeLabel": "Select Seasonal Theme",
+    "themes": {
+      "christmas": "Christmas Theme",
+      "new_year": "New Year Theme",
+      "christmas_new_year": "Christmas & New Year"
+    },
+    "intensityPresetLabel": "Animation Intensity Preset",
+    "intensity": {
+      "low": "Low (Subtle)",
+      "medium": "Medium (Balanced)",
+      "high": "High (Festive)"
+    },
+    "toggles": {
+      "snowfall": "Snowflake Crystal Animation (6-Branch Ice Crystals)",
+      "christmasDecorations": "Christmas Decorations (Pine Boughs, Ornaments & Star)",
+      "christmasLights": "Christmas Lights (Soft Twinkling Garland)",
+      "newYearFireworks": "New Year Fireworks (Periodic Background Bursts)",
+      "newYearConfetti": "New Year Confetti (Celebration Ribbons)",
+      "sparkleEffect": "Sparkle Effect (Ambient Starlight Glints)",
+      "christmasTree": "Christmas Tree Animation (Decorated Tree & Gifts)",
+      "santaClaus": "Santa Claus Animation (Flying Santa Sleigh)",
+      "newYearBanner": "Happy New Year Banner (Custom Greeting)"
+    },
+    "modes": {
+      "manual": "Manual Mode",
+      "auto": "Automatic Period Mode"
+    },
+    "manualModeDesc": "Effects stay active whenever the Master Toggle is on and disappear immediately when turned off.",
+    "autoModeDesc": "Effects automatically activate between Start Date and End Date, and turn off after End Date. Admins can still override manually.",
+    "startDateLabel": "Start Date & Time",
+    "endDateLabel": "End Date & Time",
+    "presetHolidayDates": "Holiday Default (Dec 15 – Jan 5)",
+    "sliders": {
+      "snowIntensity": "Snowfall Intensity",
+      "animationSpeed": "Snowfall Speed",
+      "particleCount": "Snowflake Count",
+      "fireworkIntensity": "Fireworks Count & Intensity",
+      "snowflakeSize": "Snowflake Crystal Size",
+      "rotationSpeed": "Crystal Rotation Speed",
+      "glowIntensity": "Light & Glow Intensity",
+      "confettiIntensity": "Confetti Intensity",
+      "santaFrequency": "Santa Claus Frequency"
+    },
+    "previewTitle": "Live Effect Preview Before Applying",
+    "previewSubtitle": "Preview animations in both Dark and Light mode. Overlays use pointer-events: none so buttons, menus, and forms remain fully interactive.",
+    "previewCardHint": "Festive decorations float gracefully above the background without obstructing navigation or content.",
+    "fullscreenPreview": "Full-Screen Preview",
+    "stopFullscreenPreview": "Stop Preview",
+    "saveApplyButton": "Save & Apply Globally",
+    "saveSuccess": "Seasonal Effects settings saved to Supabase and applied globally across the entire platform!",
+    "invalidDateRange": "End date must be on or after the start date.",
+    "status": {
+      "disabled": "Disabled",
+      "active_manual": "Active (Manual Mode)",
+      "active_auto": "Active (Auto Period)",
+      "scheduled": "Scheduled (Waiting)",
+      "expired": "Period Ended (Auto Off)"
+    },
+    "newYearTextLabel": "New Year Greeting Text",
+    "newYearYearLabel": "Year",
+    "timezoneLabel": "Timezone"
+  },
+  "certificates": {
+    "modalTitle": "Official Digital Certificate",
+    "modalSubtitle": "Includes a public QR verification code scannable by HR teams and recruiters.",
+    "statusVerified": "Verified Active",
+    "statusRevoked": "Revoked",
+    "scanToVerify": "Scan QR for public verification",
+    "downloadPdf": "Download PDF / Print",
+    "downloadPng": "Download PNG (HD)",
+    "copyVerifyLink": "Copy Verification Link",
+    "linkCopied": "Link Copied!",
+    "openPublicVerify": "Open Public Verify Page",
+    "viewDownloadButton": "View & Download e-Certificate",
+    "verifyBadgeButton": "Verify QR",
+    "claimButton": "Claim Digital Certificate",
+    "publicVerifyEyebrow": "Public Credential Verification",
+    "publicVerifyTitle": "Verify Digital Certificate Authenticity",
+    "publicVerifySubtitle": "Enter a MyCareer Journey verification code or certificate number to validate official status instantly.",
+    "lookupTitle": "Certificate Code or Number Lookup",
+    "lookupDesc": "Publicly accessible without signing in — built for HR teams, recruiters, and institutions.",
+    "codePlaceholder": "Example: VER-A1B2C3D4E5F6 or MCJ-2026-AB12CD",
+    "verifyButton": "Verify",
+    "notFoundTitle": "Certificate Not Found",
+    "notFoundDesc": "No official MyCareer Journey certificate matches this code or number. Please double-check the characters.",
+    "revokedTitle": "Certificate Revoked",
+    "revokedDesc": "Certificate {{number}} is no longer valid because it was revoked by an administrator.",
+    "revokedReason": "Revocation reason: {{reason}}",
+    "validBanner": "Authentic & Verified MyCareer Journey Certificate",
+    "holderLabel": "Awarded To",
+    "programLabel": "Completed Program / Course",
+    "numberLabel": "Certificate Number",
+    "codeLabel": "Verification Code",
+    "issuedDateLabel": "Issued Date",
+    "issuerLabel": "Official Issuer",
+    "viewPublicPortfolio": "View Holder Public Portfolio",
+    "adminRegistryTitle": "Issued Digital Certificates Registry",
+    "adminSearchPlaceholder": "Search holder, number, or code...",
+    "adminUpdated": "Certificate status updated.",
+    "adminEmpty": "No digital certificates issued yet.",
+    "revokeButton": "Revoke",
+    "restoreButton": "Restore",
+    "revokeConfirmLabel": "Revoke certificate {{number}}? Provide a brief reason:",
+    "revokeReasonPlaceholder": "Example: Duplicate entry or policy violation",
+    "confirmRevokeButton": "Confirm Revocation",
+    "scoreShort": "Score {{score}}%",
+    "assessmentLabel": "Competency Assessment",
+    "assessmentIssuedTitle": "Your Digital Assessment Certificate Is Issued",
+    "assessmentClaimTitle": "Claim Your Digital Assessment Certificate",
+    "assessmentClaimDesc": "You completed this assessment test. Claim your official e-Certificate featuring your test score and public QR verification code.",
+    "assessmentSectionTitle": "My Digital Assessment Certificates",
+    "assessmentSectionDesc": "Official certificates earned from completed assessments, complete with verified scores and public QR codes.",
+    "assessmentSectionEmpty": "No digital certificates yet. Complete any assessment test above and click 'Claim Digital Certificate' to earn yours.",
+    "learningTakeAssessmentHint": "Course lessons completed! To earn an official QR-verified Digital Certificate, complete a test in Assessments.",
+    "goToAssessmentForCert": "Go to Assessments",
+    "coursePassedCongratsTitle": "Congratulations! You Passed & Your Certificate Is Issued",
+    "coursePassedCongratsDesc": "You scored {{score}}% (passing grade: {{passing}}%). Your official Digital Certificate has been issued automatically and is ready to download."
+  },
+  "chat": {
+    "eyebrow": "Real-Time Communication",
+    "userTitle": "Recruitment & Mentoring Messages",
+    "userSubtitle": "Coordinate interviews directly with companies or chat with verified career mentors in real time.",
+    "companyTitle": "Candidate Messages",
+    "companySubtitle": "Message your job applicants in real time to coordinate screening and interview schedules.",
+    "adminTitle": "Mentoring & Consultation Inbox",
+    "adminSubtitle": "Monitor and reply to incoming mentoring conversations in real time.",
+    "realtimeBadge": "Supabase Realtime Live",
+    "emptyTitle": "No Conversations Yet",
+    "emptyDesc": "Start a chat from My Applications, Verified Mentors, or Applicant Management to connect instantly.",
+    "goToCareer": "Open Career Center",
+    "goToMentors": "Browse Mentors",
+    "goToApplicants": "Open Applicant Management",
+    "searchPlaceholder": "Search conversations...",
+    "filter": {
+      "all": "All",
+      "recruitment": "Recruitment",
+      "mentoring": "Mentoring"
+    },
+    "noMatchingThreads": "No conversations match your search.",
+    "noMessagesYet": "No messages yet — say hello",
+    "selectThreadHint": "Select a conversation on the left to start messaging.",
+    "startConversationTitle": "Conversation Ready",
+    "startConversationDesc": "Send your first message below. Replies appear instantaneously via real-time sync.",
+    "messagePlaceholder": "Type your message... (Enter to send)",
+    "sendButton": "Send",
+    "chatCompanyButton": "Chat Company",
+    "chatApplicantButton": "Chat Candidate",
+    "chatMentorButton": "Chat Mentor"
   }
 }

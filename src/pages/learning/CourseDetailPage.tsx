@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
+  ArrowRight,
   Award,
   BookOpen,
   CheckCircle2,
@@ -10,6 +11,7 @@ import {
   Clock,
   Loader2,
   PlayCircle,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useCourseDetail, useEnrollCourse } from "@/hooks/useCourses";
@@ -20,14 +22,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CourseProgressBar } from "@/components/learning/CourseProgressBar";
+import { CourseQuizRunner } from "@/components/learning/CourseQuizRunner";
+import { DigitalCertificateModal } from "@/components/certificates/DigitalCertificateModal";
 
 export default function CourseDetailPage() {
   const { courseId } = useParams<{ courseId: string }>();
   const { t, i18n } = useTranslation();
-  const { userId } = useAuth();
+  const { userId, profile } = useAuth();
   const { data, isLoading, error, refetch } = useCourseDetail(courseId, userId ?? undefined);
   const enrollMutation = useEnrollCourse(userId ?? undefined);
   const [enrollMessage, setEnrollMessage] = useState<string | null>(null);
+  const [certModalOpen, setCertModalOpen] = useState(false);
 
   if (isLoading) return <LoadingSpinner />;
   if (error) {
@@ -51,6 +56,9 @@ export default function CourseDetailPage() {
     progressPercentage,
     nextLessonId,
     certificate,
+    linkedAssessment,
+    courseAssessmentPassed,
+    bestAssessmentScore,
   } = data;
 
   const isId = i18n.language === "id";
@@ -152,20 +160,79 @@ export default function CourseDetailPage() {
                   <div>
                     <p className="text-sm font-semibold text-brand-navy">
                       {certificate
-                        ? t("learning.certificateIssuedLabel")
-                        : t("learning.courseCompletedTitle")}
+                        ? t("learning.statusPassedCert")
+                        : t("learning.videoCompletedReadyTitle")}
                     </p>
                     <p className="mt-0.5 text-xs text-brand-muted">
                       {certificate
                         ? t("learning.certificateNumber", { number: certificate.certificate_number })
-                        : t("learning.courseCompletedDesc")}
+                        : linkedAssessment
+                          ? t("learning.videoCompletedReadyDesc", {
+                              score: linkedAssessment.passing_score,
+                            })
+                          : t("certificates.learningTakeAssessmentHint")}
                     </p>
+                    {bestAssessmentScore !== null && !certificate && (
+                      <p className="mt-1 text-xs font-medium text-amber-700">
+                        {t("learning.bestScoreSoFar", { score: bestAssessmentScore })}
+                      </p>
+                    )}
                   </div>
+                </div>
+
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  {certificate ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="teal"
+                      onClick={() => setCertModalOpen(true)}
+                    >
+                      <Award className="h-4 w-4" />
+                      {t("certificates.viewDownloadButton")}
+                    </Button>
+                  ) : linkedAssessment ? (
+                    <Button type="button" size="sm" variant="navy" asChild>
+                      <Link to={`/dashboard/assessment/${linkedAssessment.id}`}>
+                        <Sparkles className="h-4 w-4" />
+                        {courseAssessmentPassed
+                          ? t("learning.viewAssessmentResult")
+                          : t("learning.proceedToAssessmentCta")}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button type="button" size="sm" variant="navy" asChild>
+                      <Link to="/dashboard/assessment?tab=course">
+                        <Award className="h-4 w-4" />
+                        {t("certificates.goToAssessmentForCert")}
+                      </Link>
+                    </Button>
+                  )}
                 </div>
               </div>
             )}
           </CardContent>
         </Card>
+      )}
+
+      {certificate && (
+        <DigitalCertificateModal
+          open={certModalOpen}
+          onOpenChange={setCertModalOpen}
+          certificate={{
+            certificate_number: certificate.certificate_number,
+            verification_code: certificate.verification_code,
+            issued_at: certificate.issued_at,
+            holder_name: profile?.full_name || "MyCareer Journey Member",
+            course_title_id: course.title_id,
+            course_title_en: course.title_en,
+            issued_by: certificate.issued_by,
+            status: certificate.status,
+            source_type: "course",
+            score_percentage: certificate.score_percentage,
+          }}
+        />
       )}
 
       {/* Curriculum & Modules */}
@@ -237,6 +304,8 @@ export default function CourseDetailPage() {
           )}
         </CardContent>
       </Card>
+
+      {enrollment && <CourseQuizRunner courseId={course.id} />}
     </div>
   );
 }

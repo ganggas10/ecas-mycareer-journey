@@ -7,6 +7,8 @@ export type AssessmentCategory =
   | "career_aptitude"
   | "entrepreneurship";
 
+export type AssessmentType = "basic" | "course";
+
 export type QuestionType = "single_choice" | "multiple_choice" | "likert";
 
 export interface AssessmentRecord {
@@ -16,9 +18,14 @@ export interface AssessmentRecord {
   description_id: string;
   description_en: string;
   category: AssessmentCategory;
+  assessment_type: AssessmentType;
+  course_id: string | null;
+  passing_score: number;
   is_published: boolean;
   created_at: string;
   question_count?: number;
+  course_title_id?: string | null;
+  course_title_en?: string | null;
 }
 
 export interface AssessmentOptionRecord {
@@ -50,6 +57,7 @@ export interface AssessmentAttemptRecord {
   started_at: string;
   completed_at: string | null;
   total_score: number;
+  is_passed: boolean;
 }
 
 export interface AssessmentResultRecord {

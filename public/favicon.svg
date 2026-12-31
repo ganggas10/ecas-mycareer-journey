@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Briefcase Handle -->
+  <path
+    d="M36 33V25C36 16.7157 42.7157 10 51 10H57C65.2843 10 72 16.7157 72 25V33H62V25C62 22.2386 59.7614 20 57 20H51C48.2386 20 46 22.2386 46 25V33H36Z"
+    fill="#152C4A"
+  />
+  <!-- Upper-Left Navy Briefcase Body (cut cleanly around teal arrow) -->
+  <path
+    d="M8 52C8 40.9543 16.9543 32 28 32H77L55 54L38 41L8 74V52Z"
+    fill="#152C4A"
+  />
+  <!-- Upper-Right Royal Blue Facet -->
+  <path
+    d="M95 36C98.2 39.2 100 43.7 100 48.5V52H79L95 36Z"
+    fill="#2B64E8"
+  />
+  <!-- Lower-Left Royal Blue Facet -->
+  <path
+    d="M8 94L25 76V116H24C15.1634 116 8 108.837 8 100V94Z"
+    fill="#2B64E8"
+  />
+  <!-- Bold Navy "E" Middle & Bottom Bars -->
+  <path
+    d="M31 70L38 63L55 76L67 64H95V83H47V97H100V100C100 108.837 92.8366 116 84 116H31V70Z"
+    fill="#152C4A"
+  />
+  <!-- Vibrant Teal Zigzag Upward Growth Arrow -->
+  <path
+    d="M8 81L37.5 48.5L54.5 61.5L92.5 23.5L83 15L118 8L111 43L102.5 33.5L56 79.5L38.5 66L8 98V81Z"
+    fill="#00AEB3"
+  />
+</svg>

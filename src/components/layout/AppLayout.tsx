@@ -7,16 +7,16 @@ export function AppLayout() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-[100dvh] w-full max-w-full flex-col bg-background">
       <Header variant="public" />
-      <main className="flex-1">
+      <main className="min-w-0 flex-1">
         <Outlet />
       </main>
       <footer className="border-t border-border bg-brand-navy text-slate-200">
         <div className="container py-12">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <div>
-              <Logo className="[&_span]:text-white" />
+              <Logo inverted />
               <p className="mt-3 text-xs leading-relaxed text-slate-300">{t("brand.vision")}</p>
             </div>
 

@@ -10,6 +10,7 @@ export function mapAuthErrorKey(err: unknown): string {
     return "auth.errors.alreadyRegistered";
   }
   if (raw.includes("rate limit") || raw.includes("too many")) return "auth.errors.rateLimit";
+  if (raw.includes("captcha") || raw.includes("turnstile")) return "auth.errors.captchaFailed";
   if (raw.includes("password")) return "auth.errors.weakPassword";
   return "auth.errors.generic";
 }
@@ -22,7 +23,13 @@ export const authService = {
     return data.session;
   },
 
-  async signUp(email: string, password: string, fullName: string, preferredLanguage: "id" | "en") {
+  async signUp(
+    email: string,
+    password: string,
+    fullName: string,
+    preferredLanguage: "id" | "en",
+    captchaToken?: string,
+  ) {
     const client = getSupabaseClient();
     const redirectTo = `${import.meta.env.VITE_APP_URL || window.location.origin}/auth/callback`;
     const { data, error } = await client.auth.signUp({
@@ -30,6 +37,7 @@ export const authService = {
       password,
       options: {
         emailRedirectTo: redirectTo,
+        ...(captchaToken ? { captchaToken } : {}),
         data: {
           full_name: fullName,
           preferred_language: preferredLanguage,
@@ -51,9 +59,13 @@ export const authService = {
     if (error) throw error;
   },
 
-  async signIn(email: string, password: string) {
+  async signIn(email: string, password: string, captchaToken?: string) {
     const client = getSupabaseClient();
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password,
+      ...(captchaToken ? { options: { captchaToken } } : {}),
+    });
     if (error) throw error;
     return data;
   },
@@ -64,10 +76,13 @@ export const authService = {
     if (error) throw error;
   },
 
-  async resetPasswordForEmail(email: string) {
+  async resetPasswordForEmail(email: string, captchaToken?: string) {
     const client = getSupabaseClient();
     const redirectTo = `${import.meta.env.VITE_APP_URL || window.location.origin}/reset-password`;
-    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo,
+      ...(captchaToken ? { captchaToken } : {}),
+    });
     if (error) throw error;
   },
 

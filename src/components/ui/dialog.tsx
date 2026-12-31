@@ -12,19 +12,19 @@ export const DialogContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-brand-navy/40 backdrop-blur-xs" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-brand-navy/50 backdrop-blur-[2px]" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-white p-6 shadow-card",
-        className
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100vw-1.5rem)] max-w-md max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-card sm:p-6",
+        className,
       )}
       {...props}
     >
       {children}
       <DialogPrimitive.Close
         aria-label="Close"
-        className="absolute right-4 top-4 rounded-md p-1 text-brand-muted hover:bg-muted hover:text-brand-ink"
+        className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-lg text-brand-muted transition hover:bg-muted hover:text-brand-ink"
       >
         <X className="h-4 w-4" />
       </DialogPrimitive.Close>

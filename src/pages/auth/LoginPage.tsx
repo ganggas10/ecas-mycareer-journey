@@ -10,6 +10,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authService, mapAuthErrorKey } from "@/services/auth.service";
+import { botGuardService } from "@/services/bot-guard.service";
+import {
+  HumanVerification,
+  type HumanVerificationState,
+} from "@/components/auth/HumanVerification";
 import { useAuth } from "@/hooks/useAuth";
 
 interface LoginValues {
@@ -21,22 +26,36 @@ export default function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const { userId, profile, isAdmin, isLoading, refreshAuth } = useAuth();
+  const { userId, profile, isAdmin, isCompany, isLoading, refreshAuth } = useAuth();
   const [serverError, setServerError] = useState("");
+  const [verifyResetSignal, setVerifyResetSignal] = useState(0);
+  const [humanState, setHumanState] = useState<HumanVerificationState>({
+    verified: false,
+    blocked: false,
+    blockReason: null,
+    honeypotValue: "",
+    mountedAt: Date.now(),
+  });
 
   const fromPath = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname;
 
   useEffect(() => {
     if (!isLoading && userId) {
-      if (isAdmin && fromPath?.startsWith("/admin")) {
-        navigate(fromPath, { replace: true });
+      if (isAdmin) {
+        navigate(fromPath?.startsWith("/admin") ? fromPath : "/admin", { replace: true });
+      } else if (isCompany) {
+        navigate(fromPath?.startsWith("/company") ? fromPath : "/company", { replace: true });
       } else if (!profile || !profile.onboarding_completed) {
         navigate("/onboarding", { replace: true });
       } else {
-        navigate(fromPath || "/dashboard", { replace: true });
+        const safeUserTarget =
+          fromPath && !fromPath.startsWith("/admin") && !fromPath.startsWith("/company")
+            ? fromPath
+            : "/dashboard";
+        navigate(safeUserTarget, { replace: true });
       }
     }
-  }, [userId, profile, isAdmin, isLoading, navigate, fromPath]);
+  }, [userId, profile, isAdmin, isCompany, isLoading, navigate, fromPath]);
 
   const schema = useMemo(
     () =>
@@ -55,10 +74,35 @@ export default function LoginPage() {
 
   async function onSubmit(values: LoginValues) {
     setServerError("");
+
+    if (humanState.blocked || humanState.honeypotValue.trim().length > 0) {
+      await botGuardService.reportBotBlock("login", "honeypot_or_blocked_submit", values.email);
+      setServerError(humanState.blockReason || t("auth.botProtection.blockedBotDetected"));
+      return;
+    }
+
+    if (Date.now() - humanState.mountedAt < 1200) {
+      await botGuardService.reportBotBlock("login", "inhuman_fast_submit", values.email);
+      setServerError(t("auth.botProtection.blockedFastSubmit"));
+      return;
+    }
+
+    if (!humanState.verified) {
+      setServerError(t("auth.botProtection.verificationRequired"));
+      return;
+    }
+
+    const guard = await botGuardService.checkAllowed("login", values.email);
+    if (!guard.allowed) {
+      setServerError(t("auth.botProtection.blockedRateLimit"));
+      return;
+    }
+
     try {
-      await authService.signIn(values.email, values.password);
+      await authService.signIn(values.email, values.password, humanState.captchaToken);
       await refreshAuth();
     } catch (err) {
+      setVerifyResetSignal((n) => n + 1);
       setServerError(t(mapAuthErrorKey(err)));
     }
   }
@@ -113,7 +157,18 @@ export default function LoginPage() {
             {errors.password && <p className="text-xs text-red-600">{errors.password.message}</p>}
           </div>
 
-          <Button type="submit" variant="navy" className="w-full" disabled={isSubmitting}>
+          <HumanVerification
+            action="login"
+            resetSignal={verifyResetSignal}
+            onChange={setHumanState}
+          />
+
+          <Button
+            type="submit"
+            variant="navy"
+            className="w-full"
+            disabled={isSubmitting || humanState.blocked}
+          >
             {isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (

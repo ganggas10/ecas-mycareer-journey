@@ -89,6 +89,7 @@ export default function PortfolioEditorPage() {
       skillsInput: z.string(),
       template: z.enum(["modern", "developer", "designer", "business"]),
       isPublic: z.boolean(),
+      openToWork: z.boolean(),
       publicSlug: z
         .string()
         .trim()
@@ -128,6 +129,7 @@ export default function PortfolioEditorPage() {
       skillsInput: "",
       template: "modern",
       isPublic: false,
+      openToWork: false,
       publicSlug: "",
       contactEmail: "",
       website: "",
@@ -145,6 +147,7 @@ export default function PortfolioEditorPage() {
       skillsInput: data.social.skills.join(", "),
       template: data.social.template,
       isPublic: data.portfolio?.is_public ?? false,
+      openToWork: data.portfolio?.open_to_work ?? false,
       publicSlug: data.portfolio?.public_slug ?? data.owner.username ?? "",
       contactEmail: data.portfolio?.contact_email ?? "",
       website: data.social.website,
@@ -200,6 +203,7 @@ export default function PortfolioEditorPage() {
         professional_summary: values.professionalSummary,
         public_slug: values.publicSlug || null,
         is_public: values.isPublic,
+        open_to_work: values.isPublic && values.openToWork,
         contact_email: values.contactEmail || null,
         social_links: {
           website: values.website,
@@ -454,6 +458,29 @@ export default function PortfolioEditorPage() {
                   </div>
                 </label>
 
+                <label
+                  className={`flex items-start gap-3 rounded-xl border p-3.5 text-sm ${
+                    liveValues.isPublic
+                      ? "border-brand-teal/30 bg-brand-teal/5"
+                      : "border-border bg-slate-50 opacity-60"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    disabled={!liveValues.isPublic}
+                    className="mt-1 h-4 w-4 rounded border-border text-brand-teal focus:ring-brand-teal"
+                    {...register("openToWork")}
+                  />
+                  <div>
+                    <p className="font-semibold text-brand-ink">
+                      {t("portfolio.openToWorkLabel")}
+                    </p>
+                    <p className="mt-0.5 text-xs text-brand-muted">
+                      {t("portfolio.openToWorkHint")}
+                    </p>
+                  </div>
+                </label>
+
                 <div className="space-y-1.5">
                   <Label htmlFor="publicSlug">{t("portfolio.slugLabel")}</Label>
                   <div className="flex items-center rounded-lg border border-border bg-slate-50 px-3">
@@ -609,7 +636,11 @@ export default function PortfolioEditorPage() {
               ) : (
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {data.certificates.map((cert) => (
-                    <CertificateCard key={cert.id} certificate={cert} />
+                    <CertificateCard
+                      key={cert.id}
+                      certificate={cert}
+                      holderName={data.owner.full_name}
+                    />
                   ))}
                 </div>
               )}

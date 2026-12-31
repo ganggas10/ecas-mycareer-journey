@@ -61,8 +61,20 @@ Jalankan berkas SQL berikut secara berurutan di **Supabase Dashboard → SQL Edi
 4. `supabase/migrations/202612180004_timestamps_indexes_constraints.sql` — indeks performa (76 indeks), trigger `updated_at`, keunikan case-insensitive `username` & `public_slug`.
 5. `supabase/migrations/202612180005_rls_hardening_and_protections.sql` — immutability `assessment_results`, proteksi kolom reviewer pada `project_submissions`, pembatasan akses `anon` ke tabel privat.
 6. `supabase/migrations/202612180006_supabase_best_practices_hardening.sql` — mengganti `auth.role()` deprecated menjadi `TO authenticated` + `(select auth.uid())`, mencabut `EXECUTE` dari `PUBLIC`/`anon` pada fungsi `SECURITY DEFINER`, serta mengunci penuh tabel privat dari `anon`.
-7. `supabase/seed.sql` — data demo bilingual (3 paket langganan, 4 jalur karier, 6 kursus demo, 7 asesmen, 3 proyek simulasi).
-8. *(Opsional direkomendasikan)* `supabase/seed_assessment_questions.sql` — pertanyaan & opsi skor tambahan untuk seluruh 7 kategori asesmen.
+7. `supabase/migrations/202612280001_xp_rewards_and_withdrawals.sql` — sistem XP, kurs penukaran IDR, & pencairan dana.
+8. `supabase/migrations/202612280002_profile_photo_management.sql` — manajemen foto profil.
+9. `supabase/migrations/202612280003_advanced_account_settings.sql` — pengaturan akun lanjutan, aktivitas login, & tiket bantuan.
+10. `supabase/migrations/202612290001_company_role_and_career_ecosystem.sql` — role `company`, verifikasi perusahaan, lowongan terverifikasi, ATS pelamar, Talent Discovery (`open_to_work`), proyek nyata perusahaan, laporan keamanan, & RPC aman.
+11. `supabase/migrations/202612290002_single_role_per_account.sql` — aturan ketat 1 akun hanya memiliki 1 role (`UNIQUE (user_id)`), deduplikasi role lama, & RPC `admin_set_user_role`.
+12. `supabase/migrations/202612290003_complete_platform_ecosystem.sql` — melengkapi seluruh ekosistem Admin, Perusahaan, dan User (analitik pertumbuhan, status `needs_revision`, wawancara, favorit kandidat, saved jobs, aturan rekomendasi karier, template roadmap, kuis kursus, komunitas & mentor aktif, serta artikel karier).
+13. `supabase/migrations/202612290004_seasonal_effects_settings.sql` — pengaturan global efek musiman (Natal & Tahun Baru) yang dikontrol oleh Admin.
+14. `supabase/migrations/202612290005_seasonal_special_effects_upgrade.sql` — tambahan kristal salju 6 cabang, pohon Natal, Sinterklas, banner Tahun Baru kustom, serta kontrol intensitas lanjutan.
+15. `supabase/migrations/202612290006_auth_bot_protection.sql` — proteksi anti-bot sisi server (`auth_security_events`, `check_auth_bot_guard`, `report_auth_bot_block`) untuk Login, Register, dan Lupa Kata Sandi.
+16. `supabase/migrations/202612300001_digital_certificates_and_realtime_chat.sql` — sertifikat digital terverifikasi QR publik (`claim_course_certificate`, `public_verify_certificate`, `admin_manage_certificate`) dan chat real-time Rekrutmen & Mentoring (`chat_threads`, `chat_messages`, Supabase Realtime).
+17. `supabase/migrations/202612300002_assessment_digital_certificates.sql` — dukungan kolom asesmen & skor pada tabel sertifikat digital.
+18. `supabase/migrations/202612300003_course_assessment_certification_flow.sql` — pemisahan **Asesmen Dasar (`basic`)** vs **Asesmen Materi (`course`)**, trigger penguncian prasyarat tonton video/materi Pusat Belajar, passing grade, serta penerbitan sertifikat otomatis saat lulus (`issue_course_assessment_certificate`).
+19. `supabase/seed.sql` — data demo bilingual (3 paket langganan, 4 jalur karier, 6 kursus demo, 7 asesmen, 3 proyek simulasi).
+13. *(Opsional direkomendasikan)* `supabase/seed_assessment_questions.sql` — pertanyaan & opsi skor tambahan untuk seluruh 7 kategori asesmen.
 
 ### Menetapkan Akun Admin Pertama (Aman dari SQL Editor)
 Pengguna tidak pernah dapat mempromosikan dirinya sendiri menjadi admin dari aplikasi. Untuk menetapkan akun admin pertama setelah mendaftar dan memverifikasi email, jalankan SQL berikut di **Supabase SQL Editor**:
@@ -71,8 +83,8 @@ Pengguna tidak pernah dapat mempromosikan dirinya sendiri menjadi admin dari apl
 INSERT INTO public.user_roles (user_id, role)
 SELECT id, 'admin'
 FROM auth.users
-WHERE email = 'email-admin-anda@domain.com'
-ON CONFLICT (user_id, role) DO NOTHING;
+WHERE email = 'ganggasyr@gmail.com'
+ON CONFLICT (user_id) DO UPDATE SET role = 'admin';
 ```
 
 ---

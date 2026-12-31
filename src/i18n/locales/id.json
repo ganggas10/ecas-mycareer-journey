@@ -40,7 +40,23 @@
     "adminAnalytics": "Analitik",
     "getStarted": "Mulai Perjalananmu",
     "notifications": "Notifikasi",
-    "accountMenu": "Menu Akun"
+    "accountMenu": "Menu Akun",
+    "companyPortal": "Portal Perusahaan",
+    "companyOverview": "Dasbor Perusahaan",
+    "companyProfile": "Profil Perusahaan",
+    "companyJobs": "Lowongan Kerja",
+    "companyApplicants": "Pelamar & ATS",
+    "companyTalents": "Cari Talenta",
+    "companyProjects": "Proyek Nyata",
+    "adminCompanies": "Verifikasi Perusahaan",
+    "adminJobs": "Moderasi Lowongan",
+    "companyInterviews": "Jadwal Wawancara",
+    "adminCareerRoadmap": "Karier & Roadmap",
+    "adminCommunityContent": "Komunitas & Artikel",
+    "adminSeasonalEffects": "Tema Musiman",
+    "messages": "Pesan & Chat",
+    "companyMessages": "Pesan Kandidat",
+    "adminMessages": "Inbox Mentoring"
   },
   "actions": {
     "startJourney": "Mulai Perjalanan Anda",
@@ -127,25 +143,81 @@
     "journeyTitle": "8 Tahap Perjalanan Dari Nol Menjadi Profesional",
     "journeySubtitle": "Setiap pengguna bergerak sesuai ritme dan tujuannya sendiri melalui delapan level terstruktur.",
     "levels": [
-      { "code": "LEVEL 0", "title": "Kenali Diri Sendiri", "desc": "Lengkapi profil, tujuan karier, dan refleksi titik awal Anda." },
-      { "code": "LEVEL 1", "title": "Pahami Potensi Anda", "desc": "Ikuti asesmen minat, bakat, dan literasi digital non-diagnostik." },
-      { "code": "LEVEL 2", "title": "Bangun Keterampilan Dasar", "desc": "Pelajari fondasi digital, desain, web, atau komunikasi di Pusat Belajar." },
-      { "code": "LEVEL 3", "title": "Kembangkan Keahlian Profesional", "desc": "Perdalam keahlian spesialisasi dan catat progres setiap pelajaran." },
-      { "code": "LEVEL 4", "title": "Selesaikan Proyek Praktik", "desc": "Kerjakan tantangan simulasi dunia nyata di Lab Praktik dan terima umpan balik." },
-      { "code": "LEVEL 5", "title": "Bangun Portofolio Anda", "desc": "Publikasikan karya terpilih, sertifikat, dan profil profesional dengan kontrol privasi." },
-      { "code": "LEVEL 6", "title": "Siapkan Diri untuk Karier", "desc": "Matangkan CV, latihan wawancara, dan kesiapan kolaborasi profesional." },
-      { "code": "LEVEL 7", "title": "Lamar Kerja atau Mulai Freelance", "desc": "Masuki peluang kerja, magang, atau layanan freelance dengan portofolio kredibel." }
+      {
+        "code": "LEVEL 0",
+        "title": "Kenali Diri Sendiri",
+        "desc": "Lengkapi profil, tujuan karier, dan refleksi titik awal Anda."
+      },
+      {
+        "code": "LEVEL 1",
+        "title": "Pahami Potensi Anda",
+        "desc": "Ikuti asesmen minat, bakat, dan literasi digital non-diagnostik."
+      },
+      {
+        "code": "LEVEL 2",
+        "title": "Bangun Keterampilan Dasar",
+        "desc": "Pelajari fondasi digital, desain, web, atau komunikasi di Pusat Belajar."
+      },
+      {
+        "code": "LEVEL 3",
+        "title": "Kembangkan Keahlian Profesional",
+        "desc": "Perdalam keahlian spesialisasi dan catat progres setiap pelajaran."
+      },
+      {
+        "code": "LEVEL 4",
+        "title": "Selesaikan Proyek Praktik",
+        "desc": "Kerjakan tantangan simulasi dunia nyata di Lab Praktik dan terima umpan balik."
+      },
+      {
+        "code": "LEVEL 5",
+        "title": "Bangun Portofolio Anda",
+        "desc": "Publikasikan karya terpilih, sertifikat, dan profil profesional dengan kontrol privasi."
+      },
+      {
+        "code": "LEVEL 6",
+        "title": "Siapkan Diri untuk Karier",
+        "desc": "Matangkan CV, latihan wawancara, dan kesiapan kolaborasi profesional."
+      },
+      {
+        "code": "LEVEL 7",
+        "title": "Lamar Kerja atau Mulai Freelance",
+        "desc": "Masuki peluang kerja, magang, atau layanan freelance dengan portofolio kredibel."
+      }
     ],
     "tracksEyebrow": "Pusat Belajar & Lab Praktik",
     "tracksTitle": "Kategori Keterampilan Awal Siap Dipelajari",
     "tracksSubtitle": "Materi demo awal dwibahasa dirancang khusus bagi pemula untuk membangun fondasi praktis.",
     "tracks": [
-      { "title": "Dasar Literasi Digital", "category": "Teknologi", "desc": "Produktivitas cloud, keamanan akun, dan etika kerja digital." },
-      { "title": "Pengantar Desain Grafis", "category": "Desain", "desc": "Komposisi, tipografi, kontras warna, dan aset visual." },
-      { "title": "Dasar HTML dan CSS", "category": "Pemrograman", "desc": "Struktur semantik HTML5 hingga halaman web responsif." },
-      { "title": "Pengantar Pemasaran Digital", "category": "Pemasaran", "desc": "Riset audiens, copywriting jelas, dan metrik dasar kampanye." },
-      { "title": "Personal Branding", "category": "Komunikasi", "desc": "Narasi profesional, profil portofolio, dan komunikasi kredibel." },
-      { "title": "Dasar-Dasar Freelancing", "category": "Bisnis", "desc": "Paket layanan, kesepakatan ruang lingkup, dan pengiriman tepat waktu." }
+      {
+        "title": "Dasar Literasi Digital",
+        "category": "Teknologi",
+        "desc": "Produktivitas cloud, keamanan akun, dan etika kerja digital."
+      },
+      {
+        "title": "Pengantar Desain Grafis",
+        "category": "Desain",
+        "desc": "Komposisi, tipografi, kontras warna, dan aset visual."
+      },
+      {
+        "title": "Dasar HTML dan CSS",
+        "category": "Pemrograman",
+        "desc": "Struktur semantik HTML5 hingga halaman web responsif."
+      },
+      {
+        "title": "Pengantar Pemasaran Digital",
+        "category": "Pemasaran",
+        "desc": "Riset audiens, copywriting jelas, dan metrik dasar kampanye."
+      },
+      {
+        "title": "Personal Branding",
+        "category": "Komunikasi",
+        "desc": "Narasi profesional, profil portofolio, dan komunikasi kredibel."
+      },
+      {
+        "title": "Dasar-Dasar Freelancing",
+        "category": "Bisnis",
+        "desc": "Paket layanan, kesepakatan ruang lingkup, dan pengiriman tepat waktu."
+      }
     ],
     "pillarsEyebrow": "Ekosistem Terpadu",
     "pillarsTitle": "Asesmen, Portofolio & Persiapan Karier dalam Satu Tempat",
@@ -217,9 +289,18 @@
     ],
     "audienceTitle": "Untuk Siapa Platform Ini Dibangun?",
     "audiences": [
-      { "title": "Pemula Tanpa Pengalaman", "desc": "Pelajar, lulusan baru, atau pencari kerja yang belum memiliki portofolio maupun arah karier." },
-      { "title": "Peralih Karier (Career Switcher)", "desc": "Pekerja yang ingin mempelajari keterampilan digital modern sambil tetap menjaga ritme harian." },
-      { "title": "Calon Freelancer Mandiri", "desc": "Individu yang ingin mengubah keahlian praktis menjadi portofolio dan layanan profesional." }
+      {
+        "title": "Pemula Tanpa Pengalaman",
+        "desc": "Pelajar, lulusan baru, atau pencari kerja yang belum memiliki portofolio maupun arah karier."
+      },
+      {
+        "title": "Peralih Karier (Career Switcher)",
+        "desc": "Pekerja yang ingin mempelajari keterampilan digital modern sambil tetap menjaga ritme harian."
+      },
+      {
+        "title": "Calon Freelancer Mandiri",
+        "desc": "Individu yang ingin mengubah keahlian praktis menjadi portofolio dan layanan profesional."
+      }
     ]
   },
   "features": {
@@ -229,14 +310,62 @@
     "statusLive": "Aktif",
     "statusPlanned": "Tahap Berikutnya",
     "list": [
-      { "key": "assessment", "title": "Pusat Asesmen Pribadi", "badge": "7 Kategori", "desc": "Asesmen kepribadian, minat, bakat, keterampilan dasar, literasi digital, kecocokan karier, dan kesiapan kewirausahaan dengan skor transparan.", "route": "/dashboard/assessment" },
-      { "key": "roadmap", "title": "Roadmap Karier 8 Level", "badge": "Level 0 – 7", "desc": "Peta jalan terpersonalisasi berdasarkan minat, hasil asesmen, pengalaman, dan tujuan belajar dengan pelacakan milestone nyata.", "route": "/dashboard/roadmap" },
-      { "key": "learning", "title": "Pusat Belajar Dwibahasa", "badge": "ID & EN", "desc": "Katalog kursus terstruktur dengan modul, pelajaran, pendaftaran unik per kursus, dan pelacakan penyelesaian pelajaran secara akurat.", "route": "/dashboard/learning" },
-      { "key": "projects", "title": "Lab Praktik & Pengumpulan Berkas", "badge": "Storage Privat", "desc": "Tantangan proyek simulasi dengan unggahan berkas privat tervalidasi di Supabase Storage serta ulasan dan skor resmi dari peninjau.", "route": "/dashboard/projects" },
-      { "key": "portfolio", "title": "Pembuat Portofolio & URL Publik", "badge": "Privasi Terkendali", "desc": "Editor portofolio profesional dengan pratinjau langsung, tautan publik unik (/portfolio/username), dan view SQL khusus yang menjaga privasi.", "route": "/dashboard/portfolio" },
-      { "key": "career", "title": "Pusat Karier (MVP)", "badge": "Persiapan Kerja", "desc": "Panduan penyusunan CV, persiapan wawancara, rekomendasi jalur keterampilan, dan fondasi terukur untuk peluang terverifikasi.", "route": "/dashboard/career" },
-      { "key": "community", "title": "Komunitas & Mentorship (MVP)", "badge": "Dukungan Belajar", "desc": "Pengenalan komunitas berbasis minat, pedoman komunitas aman, dan direktori mentorship terstruktur untuk pengembangan lanjutan.", "route": "/dashboard/community" },
-      { "key": "admin", "title": "Panel Admin Berbasis Peran (RBAC)", "badge": "Aman di DB", "desc": "Pengelolaan pengguna, kursus, asesmen, peninjauan proyek, dan audit log yang diverifikasi langsung di kebijakan RLS PostgreSQL.", "route": "/admin" }
+      {
+        "key": "assessment",
+        "title": "Pusat Asesmen Pribadi",
+        "badge": "7 Kategori",
+        "desc": "Asesmen kepribadian, minat, bakat, keterampilan dasar, literasi digital, kecocokan karier, dan kesiapan kewirausahaan dengan skor transparan.",
+        "route": "/dashboard/assessment"
+      },
+      {
+        "key": "roadmap",
+        "title": "Roadmap Karier 8 Level",
+        "badge": "Level 0 – 7",
+        "desc": "Peta jalan terpersonalisasi berdasarkan minat, hasil asesmen, pengalaman, dan tujuan belajar dengan pelacakan milestone nyata.",
+        "route": "/dashboard/roadmap"
+      },
+      {
+        "key": "learning",
+        "title": "Pusat Belajar Dwibahasa",
+        "badge": "ID & EN",
+        "desc": "Katalog kursus terstruktur dengan modul, pelajaran, pendaftaran unik per kursus, dan pelacakan penyelesaian pelajaran secara akurat.",
+        "route": "/dashboard/learning"
+      },
+      {
+        "key": "projects",
+        "title": "Lab Praktik & Pengumpulan Berkas",
+        "badge": "Storage Privat",
+        "desc": "Tantangan proyek simulasi dengan unggahan berkas privat tervalidasi di Supabase Storage serta ulasan dan skor resmi dari peninjau.",
+        "route": "/dashboard/projects"
+      },
+      {
+        "key": "portfolio",
+        "title": "Pembuat Portofolio & URL Publik",
+        "badge": "Privasi Terkendali",
+        "desc": "Editor portofolio profesional dengan pratinjau langsung, tautan publik unik (/portfolio/username), dan view SQL khusus yang menjaga privasi.",
+        "route": "/dashboard/portfolio"
+      },
+      {
+        "key": "career",
+        "title": "Pusat Karier (MVP)",
+        "badge": "Persiapan Kerja",
+        "desc": "Panduan penyusunan CV, persiapan wawancara, rekomendasi jalur keterampilan, dan fondasi terukur untuk peluang terverifikasi.",
+        "route": "/dashboard/career"
+      },
+      {
+        "key": "community",
+        "title": "Komunitas & Mentorship (MVP)",
+        "badge": "Dukungan Belajar",
+        "desc": "Pengenalan komunitas berbasis minat, pedoman komunitas aman, dan direktori mentorship terstruktur untuk pengembangan lanjutan.",
+        "route": "/dashboard/community"
+      },
+      {
+        "key": "admin",
+        "title": "Panel Admin Berbasis Peran (RBAC)",
+        "badge": "Aman di DB",
+        "desc": "Pengelolaan pengguna, kursus, asesmen, peninjauan proyek, dan audit log yang diverifikasi langsung di kebijakan RLS PostgreSQL.",
+        "route": "/admin"
+      }
     ]
   },
   "pricing": {
@@ -325,7 +454,35 @@
       "rateLimit": "Terlalu banyak percobaan. Tunggu beberapa saat sebelum mencoba lagi.",
       "weakPassword": "Kata sandi terlalu lemah. Gunakan minimal 8 karakter yang kuat.",
       "supabaseMissing": "Koneksi Supabase belum dikonfigurasi pada file .env.",
+      "captchaFailed": "Verifikasi Cloudflare Turnstile gagal atau kedaluwarsa. Muat ulang verifikasi dan coba lagi.",
       "generic": "Autentikasi gagal diproses. Silakan coba beberapa saat lagi."
+    },
+    "accountTypeUser": "Pencari Karier",
+    "accountTypeCompany": "Perusahaan / Partner",
+    "botProtection": {
+      "title": "Verifikasi Keamanan (Manusia vs Bot)",
+      "subtitle": "Selesaikan verifikasi singkat untuk memastikan Anda bukan robot.",
+      "startVerifyButton": "Saya Bukan Robot",
+      "verifiedHuman": "Terverifikasi sebagai Manusia",
+      "verifiedDesc": "Pemeriksaan keamanan anti-bot berhasil.",
+      "sliderPrompt": "1. Geser penggeser ke kanan hingga 100%",
+      "sliderDone": "1. Penggeser manusia terverifikasi ✓",
+      "dragSlowlyHint": "Geser perlahan secara manual dari kiri ke kanan (gerakan instan terdeteksi seperti bot).",
+      "completeSliderFirst": "Selesaikan langkah penggeser terlebih dahulu.",
+      "mathPrompt": "2. Pilih hasil yang benar: {{expr}} = ?",
+      "wrongAnswerRemaining": "Jawaban belum tepat. Sisa percobaan sebelum diblokir sementara: {{remaining}}.",
+      "verificationRequired": "Harap selesaikan verifikasi keamanan (Saya Bukan Robot) terlebih dahulu.",
+      "challengeFailed": "Verifikasi CAPTCHA gagal. Silakan coba lagi.",
+      "loadingTurnstile": "Memuat verifikasi Cloudflare Turnstile...",
+      "turnstileLoadFailed": "Widget Cloudflare Turnstile gagal dimuat. Periksa koneksi internet, ad-blocker, atau domain Site Key Anda.",
+      "retryTurnstile": "Muat Ulang Verifikasi",
+      "blockedTitle": "Akses Diblokir — Aktivitas Bot Terdeteksi",
+      "blockedBotDetected": "Sistem mendeteksi aktivitas otomatis (bot) dan memblokir permintaan ini.",
+      "blockedAutomated": "Browser otomatis / bot terdeteksi. Akses formulir autentikasi diblokir.",
+      "blockedFastSubmit": "Pengiriman formulir terlalu cepat (terindikasi bot). Permintaan diblokir.",
+      "blockedTooManyFails": "Gagal verifikasi manusia 3 kali berturut-turut. Akses diblokir sementara.",
+      "blockedRateLimit": "Terlalu banyak aktivitas mencurigakan dari perangkat/akun ini. Akses diblokir sementara untuk mencegah bot.",
+      "retryInSeconds": "Coba lagi dalam {{seconds}} detik."
     }
   },
   "onboarding": {
@@ -469,7 +626,40 @@
     "learningTitle": "Kategori Belajar yang Disarankan",
     "nextStepRoadmap": "Lanjut ke Roadmap Karier",
     "nextStepLearning": "Jelajahi Pusat Belajar",
-    "notFoundError": "Data asesmen atau hasil tidak ditemukan."
+    "notFoundError": "Data asesmen atau hasil tidak ditemukan.",
+    "tabBasicTitle": "Asesmen Dasar",
+    "tabBasicBadge": "Pemetaan Profil • Tanpa Sertifikat",
+    "tabBasicDesc": "Kenali kepribadian, minat, bakat, dan potensi karier awal Anda kapan saja tanpa syarat menonton video.",
+    "tabCourseTitle": "Asesmen Materi & Sertifikat",
+    "tabCourseBadge": "Wajib Tonton Materi • Bersertifikat",
+    "tabCourseDesc": "Ujian evaluasi resmi setelah menyelesaikan video/materi di Pusat Belajar. Lulus nilai minimum untuk menerbitkan Sertifikat Digital.",
+    "basicNoticeTitle": "Asesmen Dasar untuk Pemetaan Profil (Tanpa Sertifikat)",
+    "basicNoticeDesc": "Asesmen di tab ini dapat langsung dikerjakan untuk memetakan kekuatan, minat, dan rekomendasi kursus awal Anda. Asesmen Dasar tidak menerbitkan sertifikat.",
+    "courseNoticeTitle": "Alur Sertifikasi: Pusat Belajar → Asesmen Materi → Sertifikat Digital",
+    "courseNoticeDesc": "Selesaikan seluruh video/materi kursus di Pusat Belajar untuk membuka kunci asesmen. Jawab semua soal dan capai nilai minimum kelulusan agar Sertifikat Digital terbit otomatis.",
+    "emptyCourseAssessmentsTitle": "Belum Ada Asesmen Materi",
+    "emptyCourseAssessmentsDesc": "Asesmen berbasis kursus akan tampil di sini setelah dipublikasikan oleh Admin.",
+    "passedBadge": "Lulus",
+    "failedBadge": "Belum Lulus",
+    "unlockedBadge": "Siap Asesmen",
+    "lockedBadge": "Terkunci",
+    "passingGradeShort": "Min. Lulus {{score}}%",
+    "lastScoreLabel": "Skor terakhir: {{score}}%",
+    "watchVideoRequiredHint": "Selesaikan seluruh materi/video kursus di Pusat Belajar untuk membuka asesmen ini.",
+    "watchMaterialFirstButton": "Tonton Materi Dulu",
+    "courseGateLockedTitle": "Asesmen Materi Masih Terkunci",
+    "courseGateLockedDesc": "Anda harus menyelesaikan 100% materi/video pada kursus \"{{course}}\" terlebih dahulu sebelum mengerjakan asesmen ini (progres Anda saat ini: {{progress}}%).",
+    "courseFailedTitle": "Skor Belum Memenuhi Nilai Minimum Kelulusan",
+    "courseFailedDesc": "Skor akhir Anda {{score}}%, sedangkan batas minimum kelulusan sertifikat adalah {{passing}}%. Sertifikat belum diterbitkan — pelajari ulang materi lalu coba lagi.",
+    "reviewMaterialButton": "Pelajari Ulang Materi",
+    "basicResultNoCertTitle": "Hasil Pemetaan Profil (Asesmen Dasar — Tanpa Sertifikat)",
+    "basicResultNoCertDesc": "Gunakan hasil pemetaan ini untuk memilih kursus di Pusat Belajar. Selesaikan materi kursus dan lulus Asesmen Materi untuk meraih Sertifikat Digital resmi.",
+    "typeBasicLabel": "Asesmen Dasar",
+    "typeCourseLabel": "Asesmen Materi",
+    "adminTypeLabel": "Tipe Asesmen",
+    "adminLinkedCourseLabel": "Hubungkan ke Kursus (Pusat Belajar)",
+    "adminSelectCourse": "Pilih Kursus Terkait",
+    "adminPassingScoreLabel": "Nilai Min. Lulus (%)"
   },
   "dashboard": {
     "welcome": "Selamat datang, {{name}}",
@@ -569,7 +759,65 @@
     ],
     "recommendedTracksTitle": "Jalur Keterampilan yang Direkomendasikan",
     "jobsPlaceholderTitle": "Lowongan Kerja & Magang Terverifikasi — Segera Hadir",
-    "jobsPlaceholderDesc": "Kami tidak menampilkan lowongan kerja palsu. Modul bursa kerja sedang disiapkan untuk bermitra dengan perusahaan dan pemberi kerja terverifikasi pada tahap lanjutan."
+    "jobsPlaceholderDesc": "Kami tidak menampilkan lowongan kerja palsu. Modul bursa kerja sedang disiapkan untuk bermitra dengan perusahaan dan pemberi kerja terverifikasi pada tahap lanjutan.",
+    "tabJobs": "Lowongan Terverifikasi",
+    "tabMyApplications": "Lamaran Saya",
+    "tabInvitations": "Undangan Perusahaan",
+    "tabGuides": "Panduan CV & Wawancara",
+    "searchJobsPlaceholder": "Cari posisi, perusahaan, lokasi, atau skill...",
+    "allEmploymentTypes": "Semua Tipe Kerja",
+    "allWorkModes": "Semua Mode Kerja",
+    "employmentType": {
+      "full_time": "Full-Time",
+      "part_time": "Part-Time",
+      "internship": "Magang",
+      "freelance": "Freelance",
+      "contract": "Kontrak"
+    },
+    "workMode": {
+      "onsite": "On-site",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "appStatus": {
+      "submitted": "Terkirim",
+      "reviewed": "Ditinjau",
+      "shortlisted": "Shortlisted",
+      "interview": "Wawancara",
+      "offered": "Ditawari Kerja",
+      "rejected": "Belum Lolos",
+      "withdrawn": "Dibatalkan"
+    },
+    "invitationStatus": {
+      "pending": "Menunggu Respons",
+      "accepted": "Diterima",
+      "declined": "Ditolak"
+    },
+    "emptyJobsTitle": "Belum Ada Lowongan Terverifikasi yang Cocok",
+    "emptyJobsDesc": "Kami hanya menampilkan lowongan dari perusahaan yang telah diverifikasi Admin. Coba ubah filter atau cek kembali nanti.",
+    "reportJobButton": "Laporkan",
+    "alreadyApplied": "Sudah Melamar",
+    "applyButton": "Lamar Sekarang",
+    "noApplicationsYet": "Anda belum mengirimkan lamaran pekerjaan. Jelajahi tab Lowongan Terverifikasi.",
+    "interviewScheduleLabel": "Jadwal Wawancara",
+    "withdrawButton": "Tarik Lamaran",
+    "noInvitationsYet": "Belum ada undangan dari perusahaan.",
+    "openToWorkTip": "Aktifkan Portofolio Publik dan opsi 'Tersedia untuk Direkrut (Open to Work)' di editor Portofolio agar perusahaan terverifikasi dapat mengundang Anda.",
+    "declineInvitation": "Tolak",
+    "acceptInvitation": "Terima Undangan",
+    "portfolioAttachedNotice": "Portofolio publik Anda ({{slug}}) dan sertifikat terverifikasi akan otomatis dilampirkan ke perusahaan.",
+    "portfolioNotPublicNotice": "Portofolio publik Anda belum aktif. Anda tetap bisa melamar, namun mengaktifkan portofolio publik akan meningkatkan peluang diterima.",
+    "coverNoteLabel": "Catatan Singkat / Motivasi Melamar",
+    "coverNotePlaceholder": "Ceritakan secara singkat mengapa Anda tertarik dan proyek/keterampilan relevan yang sudah Anda bangun...",
+    "resumeUrlLabel": "Tautan CV / Resume Tambahan (Opsional)",
+    "submitApplicationButton": "Kirim Lamaran",
+    "applySuccess": "Lamaran berhasil dikirim! Pantau progresnya di tab Lamaran Saya.",
+    "reportModalTitle": "Laporkan Lowongan atau Perusahaan",
+    "reportReasonLabel": "Alasan Laporan",
+    "reportReasonPlaceholder": "contoh: Lowongan mencurigakan / meminta biaya pendaftaran",
+    "reportDetailsLabel": "Detail Tambahan",
+    "submitReportButton": "Kirim Laporan ke Admin",
+    "reportSuccess": "Terima kasih. Laporan Anda telah diterima oleh tim Admin untuk ditinjau."
   },
   "community": {
     "eyebrow": "Komunitas & Mentorship (MVP)",
@@ -588,10 +836,22 @@
     ],
     "groupsTitle": "Pratinjau Grup Minat Belajar (Segera Hadir)",
     "groups": [
-      { "name": "Lingkaran Mulai Dari Nol", "desc": "Dukungan motivasi harian dan akuntabilitas jadwal belajar bagi pemula." },
-      { "name": "Pembangun Web & Teknologi", "desc": "Diskusi HTML, CSS, JavaScript, serta berbagi proyek Lab Praktik." },
-      { "name": "Desain Grafis & Portofolio", "desc": "Berbagi umpan balik visual, tipografi, dan studi kasus desain." },
-      { "name": "Pemasaran Digital & Freelance", "desc": "Strategi konten, personal branding, dan etika kerja sama klien." }
+      {
+        "name": "Lingkaran Mulai Dari Nol",
+        "desc": "Dukungan motivasi harian dan akuntabilitas jadwal belajar bagi pemula."
+      },
+      {
+        "name": "Pembangun Web & Teknologi",
+        "desc": "Diskusi HTML, CSS, JavaScript, serta berbagi proyek Lab Praktik."
+      },
+      {
+        "name": "Desain Grafis & Portofolio",
+        "desc": "Berbagi umpan balik visual, tipografi, dan studi kasus desain."
+      },
+      {
+        "name": "Pemasaran Digital & Freelance",
+        "desc": "Strategi konten, personal branding, dan etika kerja sama klien."
+      }
     ]
   },
   "learning": {
@@ -659,7 +919,15 @@
     "emptyMyLearningTitle": "Belum Ada Kursus yang Diikuti",
     "emptyMyLearningDesc": "Daftar kursus demo gratis pertama Anda untuk mulai melacak progres belajar.",
     "browseCoursesCta": "Jelajahi Katalog Kursus",
-    "notFoundError": "Kursus atau pelajaran tidak ditemukan."
+    "notFoundError": "Kursus atau pelajaran tidak ditemukan.",
+    "statusNotStarted": "Belum Dimulai",
+    "statusReadyAssessment": "Video Selesai — Siap Asesmen",
+    "statusPassedCert": "Lulus & Sertifikat Tersedia",
+    "proceedToAssessmentCta": "Lanjut ke Asesmen Materi",
+    "videoCompletedReadyTitle": "Video & Materi Selesai 100% — Siap Asesmen Materi!",
+    "videoCompletedReadyDesc": "Kerjakan Asesmen Materi dan capai nilai minimum {{score}}% untuk mendapatkan Sertifikat Digital resmi ber-QR Code.",
+    "bestScoreSoFar": "Skor asesmen terbaik Anda sejauh ini: {{score}}%. Ulangi asesmen untuk mencapai kelulusan.",
+    "viewAssessmentResult": "Lihat Hasil Asesmen"
   },
   "projects": {
     "eyebrow": "Lab Praktik",
@@ -811,7 +1079,10 @@
     "backToHome": "Kembali ke Beranda",
     "viewExternal": "Lihat Karya",
     "privateBadge": "Privat",
-    "publicBadge": "Publik"
+    "publicBadge": "Publik",
+    "openToWorkLabel": "Tersedia untuk Direkrut (Open to Work)",
+    "openToWorkHint": "Hanya perusahaan terverifikasi yang dapat menemukan portofolio publik Anda di pencarian talenta dan mengirim undangan wawancara. Data asesmen & XP tetap privat.",
+    "openToWorkBadge": "Siap Direkrut"
   },
   "admin": {
     "eyebrow": "Panel Administrator",
@@ -825,7 +1096,14 @@
       "totalAssessments": "Asesmen Aktif",
       "completedAttempts": "Asesmen Selesai",
       "pendingSubmissions": "Tugas Menunggu Review",
-      "publicPortfolios": "Portofolio Publik"
+      "publicPortfolios": "Portofolio Publik",
+      "companies": "Perusahaan (Pending/Total)",
+      "pendingJobs": "Lowongan Menunggu Moderasi",
+      "verifiedCompanies": "Perusahaan Terverifikasi / Total",
+      "activeJobs": "Lowongan Aktif",
+      "totalApplications": "Total Lamaran",
+      "xpEconomy": "XP Diperoleh / Ditukar",
+      "walletAndPayouts": "Total Pencairan Dibayar"
     },
     "quickNavTitle": "Modul Manajemen Admin",
     "auditLogTitle": "Catatan Audit Admin Terbaru",
@@ -909,7 +1187,45 @@
     "noSubmissionsToReview": "Belum ada pengumpulan proyek yang sesuai filter.",
     "studentLabel": "Pengguna",
     "deleteConfirmTitle": "Konfirmasi Penghapusan",
-    "deleteConfirmDesc": "Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin menghapus data ini?"
+    "deleteConfirmDesc": "Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin menghapus data ini?",
+    "companiesTitle": "Verifikasi Perusahaan & Laporan Keamanan",
+    "companiesSubtitle": "Verifikasi legalitas perusahaan sebelum mereka dapat menayangkan lowongan, serta tangani laporan pengguna.",
+    "tabCompanies": "Daftar Perusahaan",
+    "tabSafetyReports": "Laporan Keamanan",
+    "noCompaniesFound": "Belum ada perusahaan yang terdaftar pada filter ini.",
+    "verifyCompanyAction": "Verifikasi / Kelola",
+    "noReportsFound": "Tidak ada laporan keamanan dari pengguna.",
+    "reviewReportAction": "Tinjau Laporan",
+    "verifyCompanyModalDesc": "Ubah status verifikasi perusahaan. Keputusan ini dicatat di audit log dan mengirim notifikasi ke pemilik perusahaan.",
+    "verificationDecisionLabel": "Status Verifikasi",
+    "reportStatusLabel": "Status Laporan",
+    "companyStatusUpdated": "Status verifikasi perusahaan berhasil diperbarui.",
+    "reportUpdated": "Status laporan keamanan berhasil diperbarui.",
+    "jobsTitle": "Moderasi Lowongan & Proyek Nyata Perusahaan",
+    "jobsSubtitle": "Pastikan setiap lowongan dan tantangan proyek nyata aman, jujur, dan ramah pemula sebelum tayang ke pengguna.",
+    "tabJobModeration": "Moderasi Lowongan",
+    "tabCompanyProjects": "Proyek Nyata Perusahaan",
+    "noJobsToModerate": "Belum ada lowongan pada filter ini.",
+    "moderateAction": "Moderasi",
+    "noCompanyProjects": "Belum ada pengajuan proyek nyata dari perusahaan.",
+    "moderationDecisionLabel": "Keputusan Moderasi",
+    "jobModerationUpdated": "Status moderasi lowongan berhasil diperbarui.",
+    "projectModerationUpdated": "Status persetujuan proyek perusahaan berhasil diperbarui.",
+    "growthChartTitle": "Pertumbuhan Pengguna & Aktivitas Platform (6 Bulan Terakhir)",
+    "accountActive": "Aktif",
+    "accountSuspended": "Dinonaktifkan",
+    "allRolesFilter": "Semua Role",
+    "inspectUserButton": "Detail Lengkap",
+    "suspendAccount": "Nonaktifkan",
+    "activateAccount": "Aktifkan",
+    "accountStatusUpdated": "Status akun pengguna berhasil diperbarui.",
+    "userProfileUpdated": "Data profil pengguna berhasil diperbarui.",
+    "editUserTitle": "Edit Profil Pengguna",
+    "companyActiveToggle": "Perusahaan aktif beroperasi di platform",
+    "careerRoadmapTitle": "Rekomendasi Karier & Template Roadmap",
+    "careerRoadmapSubtitle": "Kelola bidang karier, pemetaan aturan hasil asesmen → rekomendasi karier, serta tahapan roadmap 8 level yang muncul di akun User.",
+    "communityContentTitle": "Manajemen Mentor, Komunitas & Artikel Karier",
+    "communityContentSubtitle": "Verifikasi mentor, kelola grup komunitas, moderasi diskusi/komentar, dan publikasikan artikel informasi karier."
   },
   "rewards": {
     "disclaimer": "XP dan saldo reward hanya diberikan atas aktivitas pengembangan diri yang memenuhi kriteria dan terverifikasi — bukan jaminan pendapatan tetap.",
@@ -1450,5 +1766,358 @@
       "termsBody": "MyCareer Journey menyediakan layanan pengembangan diri, pembelajaran, asesmen non-diagnostik, proyek praktik, portofolio, serta program reward XP terverifikasi. Platform tidak menjamin pekerjaan atau penghasilan tetap. Pengguna wajib memberikan informasi jujur dan mematuhi pedoman komunitas serta anti-kecurangan.",
       "privacyPolicyBody": "Data pribadi, hasil asesmen, dan informasi finansial Anda dilindungi oleh Row Level Security (RLS) di PostgreSQL Supabase. Data asesmen bersifat privat secara default, nomor rekening pencairan disamarkan, dan Anda memiliki hak untuk mengunduh salinan data maupun mengajukan penghapusan akun kapan saja melalui menu Privasi & Data."
     }
+  },
+  "company": {
+    "eyebrow": "Portal Perusahaan",
+    "forCompaniesCta": "Daftar sebagai Perusahaan",
+    "registerTitle": "Daftarkan Perusahaan Anda sebagai Partner",
+    "registerSubtitle": "Temukan talenta pemula hingga siap kerja dengan portofolio proyek dan sertifikat terverifikasi.",
+    "verificationPolicyNotice": "Demi melindungi pencari kerja dari lowongan palsu, setiap perusahaan akan diverifikasi oleh Admin terlebih dahulu sebelum lowongan dapat tayang publik atau mengakses Pencarian Talenta.",
+    "formCardTitle": "Informasi Perusahaan",
+    "formCardDesc": "Lengkapi identitas resmi perusahaan Anda untuk mempercepat proses verifikasi Admin.",
+    "registerSubmit": "Daftarkan Perusahaan",
+    "employeesUnit": "karyawan",
+    "noCompanyTitle": "Profil Perusahaan Belum Terdaftar",
+    "noCompanyDesc": "Lengkapi pendaftaran perusahaan Anda terlebih dahulu untuk membuka Portal Perusahaan.",
+    "dashboardSubtitle": "Kelola lowongan, tinjau pelamar terverifikasi, dan temukan talenta siap berkembang.",
+    "adminNotesLabel": "Catatan Admin",
+    "quickNavTitle": "Akses Cepat Portal Perusahaan",
+    "recentApplicantsTitle": "Pelamar Terbaru",
+    "noApplicantsYet": "Belum ada pelamar masuk.",
+    "reviewApplicant": "Tinjau Pelamar",
+    "profileTitle": "Profil & Verifikasi Perusahaan",
+    "profileSubtitle": "Perbarui informasi publik perusahaan, logo, dan tautan dokumen verifikasi.",
+    "identityCardTitle": "Identitas Perusahaan",
+    "uploadLogo": "Unggah Logo",
+    "logoHint": "Format JPG, PNG, atau WEBP (maks. 3 MB).",
+    "logoUploaded": "Logo berhasil diunggah. Klik Simpan untuk menerapkan.",
+    "profileSaved": "Profil perusahaan berhasil diperbarui.",
+    "verificationStatus": {
+      "pending": "Menunggu Verifikasi",
+      "verified": "Terverifikasi",
+      "rejected": "Perlu Perbaikan",
+      "suspended": "Dinonaktifkan",
+      "needs_revision": "Perlu Perbaikan Dokumen"
+    },
+    "verificationBannerTitle": {
+      "pending": "Akun Perusahaan Sedang Menunggu Verifikasi Admin",
+      "verified": "Perusahaan Anda Terverifikasi",
+      "rejected": "Pengajuan Verifikasi Perlu Diperbaiki",
+      "suspended": "Akun Perusahaan Sedang Ditangguhkan",
+      "needs_revision": "Dokumen Verifikasi Perusahaan Perlu Perbaikan"
+    },
+    "verificationBannerDesc": {
+      "pending": "Anda sudah dapat menyusun draf lowongan, namun lowongan baru akan tayang ke pencari kerja setelah perusahaan diverifikasi dan lowongan disetujui Admin.",
+      "verified": "Anda dapat menayangkan lowongan terverifikasi, mencari talenta Open-to-Work, memverifikasi kode sertifikat, dan mengajukan proyek nyata di Lab Praktik.",
+      "rejected": "Perbarui data profil atau tautan dokumen verifikasi Anda di halaman Profil Perusahaan agar Admin dapat meninjau ulang.",
+      "suspended": "Hubungi administrator platform untuk informasi lebih lanjut.",
+      "needs_revision": "Admin meminta perbaikan data atau tautan dokumen legalitas. Perbarui di Profil Perusahaan agar bisa ditinjau ulang."
+    },
+    "stats": {
+      "liveJobs": "Lowongan Aktif / Total",
+      "totalApplicants": "Total Pelamar",
+      "interviewStage": "Shortlist & Wawancara",
+      "invitationsSent": "Undangan Talenta",
+      "pendingJobs": "Lowongan Menunggu Moderasi",
+      "newApplicants": "Pelamar Baru",
+      "inReviewAndShortlisted": "Ditinjau / Shortlisted",
+      "hiredStage": "Kandidat Diterima",
+      "rejectedStage": "Kandidat Ditolak"
+    },
+    "fields": {
+      "name": "Nama Perusahaan",
+      "tagline": "Tagline Singkat",
+      "industry": "Industri",
+      "size": "Ukuran Perusahaan",
+      "location": "Lokasi Kantor",
+      "contactEmail": "Email Rekrutmen Resmi",
+      "website": "Situs Web Perusahaan",
+      "verificationDoc": "Tautan Dokumen Legalitas / LinkedIn / Profil Resmi",
+      "description": "Deskripsi Perusahaan",
+      "phone": "Nomor Telepon",
+      "address": "Alamat Lengkap"
+    },
+    "placeholders": {
+      "name": "contoh: PT Karya Digital Nusantara",
+      "tagline": "contoh: Membangun solusi digital untuk UMKM Indonesia",
+      "location": "contoh: Jakarta Selatan / Remote",
+      "verificationDoc": "https://linkedin.com/company/... atau tautan NIB/profil resmi",
+      "description": "Jelaskan bidang usaha, budaya kerja, dan dukungan bagi talenta muda/pemula..."
+    },
+    "hints": {
+      "verificationDoc": "Opsional namun sangat mempercepat verifikasi Admin (misal halaman LinkedIn perusahaan, situs resmi, atau tautan profil legalitas)."
+    },
+    "industries": {
+      "technology": "Teknologi & Perangkat Lunak",
+      "design": "Desain & Kreatif",
+      "marketing": "Pemasaran & Media",
+      "finance": "Keuangan & Fintech",
+      "education": "Pendidikan & EdTech",
+      "ecommerce": "E-Commerce & Ritel",
+      "healthcare": "Kesehatan",
+      "manufacturing": "Manufaktur & Logistik",
+      "consulting": "Konsultan & Layanan Bisnis",
+      "other": "Lainnya"
+    },
+    "moderation": {
+      "pending": "Menunggu Moderasi",
+      "approved": "Disetujui",
+      "rejected": "Ditolak"
+    },
+    "jobStatus": {
+      "draft": "Draf",
+      "open": "Dibuka",
+      "closed": "Ditutup"
+    },
+    "jobsTitle": "Manajemen Lowongan Kerja & Magang",
+    "jobsSubtitle": "Buat dan kelola lowongan yang terhubung langsung dengan jalur karier dan level roadmap pengguna.",
+    "newJob": "Buat Lowongan Baru",
+    "editJob": "Edit Lowongan",
+    "unverifiedJobsHint": "Perusahaan Anda belum terverifikasi Admin. Lowongan yang dibuat akan disimpan dan tayang setelah verifikasi perusahaan serta moderasi lowongan disetujui.",
+    "noJobsYet": "Belum ada lowongan yang dibuat.",
+    "jobSaved": "Lowongan berhasil disimpan dan dikirim untuk moderasi Admin.",
+    "jobDialogDesc": "Lengkapi detail posisi secara jujur dan jelas agar menarik kandidat yang tepat.",
+    "deleteJobTitle": "Hapus Lowongan?",
+    "deleteJobDesc": "Tindakan ini akan menghapus lowongan beserta daftar lamaran terkait.",
+    "jobFields": {
+      "title": "Judul Posisi",
+      "careerPath": "Jalur Karier Terkait",
+      "anyCareerPath": "Semua Jalur Karier",
+      "employmentType": "Tipe Pekerjaan",
+      "workMode": "Mode Kerja",
+      "status": "Status Lowongan",
+      "salaryMin": "Gaji Minimal (IDR)",
+      "salaryMax": "Gaji Maksimal (IDR)",
+      "skills": "Skill Utama (pisahkan koma)",
+      "minLevel": "Rekomendasi Minimal Level Roadmap",
+      "beginnerFriendly": "Ramah untuk pemula / fresh graduate dengan portofolio Lab Praktik",
+      "description": "Deskripsi Peran",
+      "responsibilities": "Tanggung Jawab (1 per baris)",
+      "requirements": "Persyaratan (1 per baris)",
+      "minEducation": "Pendidikan Minimal",
+      "experienceRequired": "Pengalaman Kerja",
+      "deadline": "Batas Akhir Pendaftaran"
+    },
+    "jobPlaceholders": {
+      "title": "contoh: Junior Frontend Intern / Social Media Specialist",
+      "onePerLine": "Tulis satu poin per baris..."
+    },
+    "applicantsTitle": "Kelola Pelamar & Verifikasi Kandidat",
+    "applicantsSubtitle": "Tinjau portofolio publik, proyek Lab Praktik yang disetujui, serta verifikasi keaslian sertifikat pelamar.",
+    "certVerifierTitle": "Verifikasi Kode Sertifikat Kandidat",
+    "certVerifierPlaceholder": "Masukkan kode verifikasi atau nomor sertifikat...",
+    "verifyCertButton": "Cek Keaslian",
+    "certValid": "Sertifikat Terverifikasi Asli",
+    "certInvalid": "Kode sertifikat tidak ditemukan di database MyCareer Journey.",
+    "allJobsFilter": "Semua Lowongan",
+    "allStatusesFilter": "Semua Status",
+    "approvedProjectsCount": "{{count}} Proyek Lab Disetujui",
+    "verifiedCertsCount": "{{count}} Sertifikat Terverifikasi",
+    "openResumeLink": "Buka Tautan CV / Resume Pelamar",
+    "applicantWithdrawnNotice": "Kandidat telah menarik kembali lamaran ini.",
+    "updateStatusLabel": "Perbarui Tahap Seleksi",
+    "interviewTimeLabel": "Jadwal Wawancara (Opsional)",
+    "interviewLinkLabel": "Tautan Meeting / Lokasi Wawancara",
+    "companyNotesLabel": "Catatan untuk Kandidat",
+    "saveDecisionButton": "Simpan & Kirim Notifikasi",
+    "applicationUpdated": "Status lamaran diperbarui dan notifikasi telah dikirim ke kandidat.",
+    "talentsTitle": "Pencarian Talenta (Open to Work)",
+    "talentsSubtitle": "Temukan kandidat yang secara sadar membuka portofolio publik dan bersedia menerima undangan peluang.",
+    "verifiedOnlyTalentsTitle": "Khusus Perusahaan Terverifikasi",
+    "verifiedOnlyTalentsDesc": "Untuk menjaga privasi pengguna, direktori talenta Open-to-Work hanya terbuka setelah akun perusahaan Anda diverifikasi oleh Admin.",
+    "searchTalentPlaceholder": "Cari nama, headline, atau ringkasan...",
+    "filterSkillPlaceholder": "Filter skill (contoh: Figma, HTML)",
+    "filterLocationPlaceholder": "Filter lokasi (contoh: Bandung)",
+    "noTalentsFound": "Belum ada kandidat Open-to-Work yang cocok.",
+    "noTalentsHint": "Coba longgarkan kata kunci pencarian atau filter lokasi/skill.",
+    "alreadyInvited": "Sudah Diundang",
+    "inviteTalentButton": "Undang Peluang",
+    "inviteDialogTitle": "Kirim Undangan ke {{name}}",
+    "inviteDialogDesc": "Kandidat akan menerima notifikasi dan dapat memilih untuk menerima atau menolak undangan Anda.",
+    "inviteSelectJob": "Tautkan ke Lowongan (Opsional)",
+    "inviteGeneralOption": "Undangan Umum / Diskusi Awal",
+    "inviteMessageLabel": "Pesan Undangan",
+    "inviteMessagePlaceholder": "Halo, kami melihat portofolio Anda dan tertarik mengundang Anda untuk berdiskusi mengenai peran...",
+    "sendInviteSubmit": "Kirim Undangan",
+    "invitationSentSuccess": "Undangan berhasil dikirim ke kandidat!",
+    "projectsTitle": "Tantangan Proyek Nyata (Real-World Lab)",
+    "projectsSubtitle": "Ajukan studi kasus nyata perusahaan Anda ke Lab Praktik untuk melatih sekaligus menyaring talenta potensial.",
+    "proposeProjectButton": "Ajukan Proyek Nyata",
+    "proposeProjectDesc": "Proyek yang diajukan akan ditinjau oleh Admin sebelum dipublikasikan di Lab Praktik bagi seluruh pengguna.",
+    "verifiedOnlyProjectsHint": "Hanya perusahaan berstatus Terverifikasi yang dapat mengajukan proyek nyata ke Lab Praktik.",
+    "noProjectsYet": "Belum ada proyek nyata yang diajukan.",
+    "noProjectsDesc": "Ajukan tantangan studi kasus dari tim Anda agar pengguna dapat mengerjakannya dan menampilkan hasilnya di portofolio.",
+    "projectDifficultyLabel": "Tingkat Kesulitan",
+    "submitProjectProposal": "Kirim Pengajuan ke Admin",
+    "projectProposedSuccess": "Pengajuan proyek nyata terkirim dan menunggu persetujuan Admin.",
+    "recruitmentChartTitle": "Grafik Funnel & Aktivitas Rekrutmen",
+    "searchApplicantPlaceholder": "Cari nama pelamar, lowongan, atau lokasi...",
+    "interviewsTitle": "Manajemen Jadwal Wawancara",
+    "interviewsSubtitle": "Buat, ubah, atau batalkan jadwal wawancara online maupun offline dan kirim undangan otomatis ke kandidat.",
+    "scheduleInterviewButton": "Buat Jadwal Wawancara",
+    "noInterviewsYet": "Belum ada jadwal wawancara yang dibuat.",
+    "allExperienceFilter": "Semua Tingkat Pengalaman",
+    "onlyCertifiedFilter": "Memiliki Sertifikat",
+    "favoriteTalentsTab": "Kandidat Favorit",
+    "favoriteButton": "Simpan Favorit",
+    "favoritedLabel": "Favorit"
+  },
+  "seasonal": {
+    "title": "Seasonal Effects — Pengaturan Tema Musiman",
+    "subtitle": "Kelola suasana Natal dan Tahun Baru (salju, dekorasi, lampu, kembang api, & confetti) secara global untuk seluruh role User, Perusahaan, dan Admin.",
+    "sectionMain": "Pengaturan Utama",
+    "sectionEffects": "Pengaturan Efek Individual",
+    "sectionSchedule": "Mode & Periode Aktif",
+    "sectionDisplay": "Pengaturan Tampilan & Performa",
+    "masterToggleLabel": "Aktifkan Seasonal Effects Secara Global",
+    "masterToggleHint": "Jika dimatikan, seluruh animasi & dekorasi langsung berhenti di semua halaman meskipun periode otomatis masih berlangsung.",
+    "themeLabel": "Pilih Tema Musiman",
+    "themes": {
+      "christmas": "Tema Natal",
+      "new_year": "Tema Tahun Baru",
+      "christmas_new_year": "Natal & Tahun Baru"
+    },
+    "intensityPresetLabel": "Preset Intensitas Animasi",
+    "intensity": {
+      "low": "Rendah (Halus)",
+      "medium": "Sedang (Seimbang)",
+      "high": "Tinggi (Meriah)"
+    },
+    "toggles": {
+      "snowfall": "Snowflake Crystal Animation (Kristal Salju 6 Cabang)",
+      "christmasDecorations": "Christmas Decorations (Ranting Pinus, Bola Natal & Bintang)",
+      "christmasLights": "Christmas Lights (Lampu Natal Berkedip Lembut)",
+      "newYearFireworks": "New Year Fireworks (Kembang Api Berkala)",
+      "newYearConfetti": "New Year Confetti (Confetti Perayaan)",
+      "sparkleEffect": "Sparkle Effect (Kilauan Bintang Lembut)",
+      "christmasTree": "Christmas Tree Animation (Pohon Natal & Hadiah)",
+      "santaClaus": "Santa Claus Animation (Sinterklas & Kereta Salju)",
+      "newYearBanner": "Happy New Year Banner (Ucapan Tahun Baru)"
+    },
+    "modes": {
+      "manual": "Mode Manual",
+      "auto": "Mode Otomatis (Periode)"
+    },
+    "manualModeDesc": "Efek aktif terus-menerus selama sakelar utama menyala dan langsung hilang saat dimatikan Admin.",
+    "autoModeDesc": "Efek hanya tampil otomatis di antara Tanggal Mulai dan Tanggal Berakhir. Admin tetap dapat mematikan paksa lewat sakelar utama.",
+    "startDateLabel": "Tanggal & Jam Mulai",
+    "endDateLabel": "Tanggal & Jam Berakhir",
+    "presetHolidayDates": "Default Natal & Tahun Baru (15 Des – 5 Jan)",
+    "sliders": {
+      "snowIntensity": "Intensitas Salju",
+      "animationSpeed": "Kecepatan Jatuh Salju",
+      "particleCount": "Jumlah Kepingan Salju",
+      "fireworkIntensity": "Jumlah & Intensitas Kembang Api",
+      "snowflakeSize": "Ukuran Kepingan Salju",
+      "rotationSpeed": "Kecepatan Rotasi Kristal",
+      "glowIntensity": "Intensitas Cahaya & Kilau",
+      "confettiIntensity": "Intensitas Confetti",
+      "santaFrequency": "Frekuensi Kemunculan Sinterklas"
+    },
+    "previewTitle": "Pratinjau Efek Sebelum Diterapkan",
+    "previewSubtitle": "Uji tampilan animasi di mode Dark & Light. Lapisan dekorasi menggunakan pointer-events: none agar tidak mengganggu klik maupun formulir.",
+    "previewCardHint": "Dekorasi melayang elegan di atas latar belakang tanpa menutupi navigasi atau konten utama.",
+    "fullscreenPreview": "Pratinjau Layar Penuh",
+    "stopFullscreenPreview": "Hentikan Pratinjau",
+    "saveApplyButton": "Simpan & Terapkan Global",
+    "saveSuccess": "Pengaturan Tema Musiman berhasil disimpan ke Supabase dan langsung diterapkan ke seluruh website!",
+    "invalidDateRange": "Tanggal berakhir harus lebih besar atau sama dengan tanggal mulai.",
+    "status": {
+      "disabled": "Nonaktif",
+      "active_manual": "Aktif (Mode Manual)",
+      "active_auto": "Aktif (Periode Otomatis)",
+      "scheduled": "Terjadwal (Menunggu Mulai)",
+      "expired": "Periode Berakhir (Otomatis Nonaktif)"
+    },
+    "newYearTextLabel": "Teks Ucapan Tahun Baru",
+    "newYearYearLabel": "Tahun",
+    "timezoneLabel": "Zona Waktu"
+  },
+  "certificates": {
+    "modalTitle": "Sertifikat Digital Resmi",
+    "modalSubtitle": "Dilengkapi QR Code verifikasi publik yang dapat dipindai oleh HR atau perusahaan.",
+    "statusVerified": "Terverifikasi Aktif",
+    "statusRevoked": "Dicabut",
+    "scanToVerify": "Pindai QR untuk verifikasi publik",
+    "downloadPdf": "Unduh PDF / Cetak",
+    "downloadPng": "Unduh PNG (HD)",
+    "copyVerifyLink": "Salin Link Verifikasi",
+    "linkCopied": "Link Tersalin!",
+    "openPublicVerify": "Buka Halaman Verifikasi",
+    "viewDownloadButton": "Lihat & Unduh e-Certificate",
+    "verifyBadgeButton": "Verifikasi QR",
+    "claimButton": "Klaim Sertifikat Digital",
+    "publicVerifyEyebrow": "Verifikasi Keaslian Sertifikat",
+    "publicVerifyTitle": "Cek Keaslian Sertifikat Digital",
+    "publicVerifySubtitle": "Masukkan kode verifikasi atau nomor sertifikat MyCareer Journey untuk memverifikasi status resmi secara langsung.",
+    "lookupTitle": "Verifikasi Kode atau Nomor Sertifikat",
+    "lookupDesc": "Dapat diakses publik tanpa login — cocok untuk HR, rekruter, dan institusi.",
+    "codePlaceholder": "Contoh: VER-A1B2C3D4E5F6 atau MCJ-2026-AB12CD",
+    "verifyButton": "Verifikasi",
+    "notFoundTitle": "Sertifikat Tidak Ditemukan",
+    "notFoundDesc": "Kode verifikasi atau nomor sertifikat tidak cocok dengan data resmi MyCareer Journey. Periksa kembali penulisan kode.",
+    "revokedTitle": "Sertifikat Telah Dicabut",
+    "revokedDesc": "Sertifikat dengan nomor {{number}} sudah tidak berlaku karena telah dicabut oleh administrator.",
+    "revokedReason": "Alasan pencabutan: {{reason}}",
+    "validBanner": "Sertifikat Resmi & Terverifikasi di MyCareer Journey",
+    "holderLabel": "Diberikan Kepada",
+    "programLabel": "Program / Kursus Diselesaikan",
+    "numberLabel": "Nomor Sertifikat",
+    "codeLabel": "Kode Verifikasi",
+    "issuedDateLabel": "Tanggal Terbit",
+    "issuerLabel": "Penerbit Resmi",
+    "viewPublicPortfolio": "Lihat Portofolio Publik Pemilik",
+    "adminRegistryTitle": "Registri Sertifikat Digital Terbit",
+    "adminSearchPlaceholder": "Cari nama, nomor, atau kode...",
+    "adminUpdated": "Status sertifikat berhasil diperbarui.",
+    "adminEmpty": "Belum ada sertifikat digital yang diterbitkan.",
+    "revokeButton": "Cabut",
+    "restoreButton": "Aktifkan Kembali",
+    "revokeConfirmLabel": "Cabut sertifikat {{number}}? Masukkan alasan singkat:",
+    "revokeReasonPlaceholder": "Contoh: Duplikat atau pelanggaran ketentuan",
+    "confirmRevokeButton": "Konfirmasi Pencabutan",
+    "scoreShort": "Skor {{score}}%",
+    "assessmentLabel": "Tes Asesmen Kompetensi",
+    "assessmentIssuedTitle": "Sertifikat Digital Asesmen Anda Sudah Terbit",
+    "assessmentClaimTitle": "Klaim Sertifikat Digital Hasil Asesmen",
+    "assessmentClaimDesc": "Anda telah menyelesaikan tes asesmen ini. Klaim e-Certificate resmi dengan skor hasil tes dan QR Code verifikasi publik.",
+    "assessmentSectionTitle": "Sertifikat Digital Asesmen Saya",
+    "assessmentSectionDesc": "Sertifikat resmi diterbitkan berdasarkan tes asesmen yang telah Anda selesaikan, lengkap dengan skor & QR verifikasi publik.",
+    "assessmentSectionEmpty": "Belum ada sertifikat digital. Selesaikan salah satu tes asesmen di atas lalu klik 'Klaim Sertifikat Digital' untuk mendapatkannya.",
+    "learningTakeAssessmentHint": "Materi kursus selesai! Untuk memperoleh Sertifikat Digital resmi ber-QR Code, selesaikan ujian di menu Asesmen.",
+    "goToAssessmentForCert": "Ambil Tes di Asesmen",
+    "coursePassedCongratsTitle": "Selamat! Anda Lulus & Sertifikat Digital Telah Terbit",
+    "coursePassedCongratsDesc": "Anda mencapai skor {{score}}% (batas kelulusan {{passing}}%). Sertifikat kelulusan resmi Anda telah diterbitkan otomatis dan siap diunduh."
+  },
+  "chat": {
+    "eyebrow": "Komunikasi Real-Time",
+    "userTitle": "Pesan Rekrutmen & Mentoring",
+    "userSubtitle": "Diskusikan jadwal wawancara dengan perusahaan atau konsultasi karier bersama mentor terverifikasi secara langsung.",
+    "companyTitle": "Pesan Kandidat",
+    "companySubtitle": "Hubungi pelamar lowongan Anda secara real-time untuk koordinasi seleksi dan jadwal wawancara.",
+    "adminTitle": "Inbox Mentoring & Konsultasi",
+    "adminSubtitle": "Pantau dan balas pesan mentoring masuk dari pengguna secara real-time.",
+    "realtimeBadge": "Supabase Realtime Aktif",
+    "emptyTitle": "Belum Ada Percakapan",
+    "emptyDesc": "Mulai percakapan dari halaman Lamaran Saya, Direktori Mentor, atau Manajemen Pelamar untuk terhubung secara langsung.",
+    "goToCareer": "Buka Pusat Karier",
+    "goToMentors": "Lihat Direktori Mentor",
+    "goToApplicants": "Buka Manajemen Pelamar",
+    "searchPlaceholder": "Cari percakapan...",
+    "filter": {
+      "all": "Semua",
+      "recruitment": "Rekrutmen",
+      "mentoring": "Mentoring"
+    },
+    "noMatchingThreads": "Tidak ada percakapan yang cocok dengan pencarian Anda.",
+    "noMessagesYet": "Belum ada pesan — mulai sapa sekarang",
+    "selectThreadHint": "Pilih percakapan di sebelah kiri untuk mulai berkirim pesan.",
+    "startConversationTitle": "Percakapan Siap Dimulai",
+    "startConversationDesc": "Kirim pesan pertama Anda di bawah ini. Pesan baru akan tampil seketika secara real-time.",
+    "messagePlaceholder": "Tulis pesan Anda... (Enter untuk kirim)",
+    "sendButton": "Kirim",
+    "chatCompanyButton": "Chat Perusahaan",
+    "chatApplicantButton": "Chat Kandidat",
+    "chatMentorButton": "Chat Mentor"
   }
 }

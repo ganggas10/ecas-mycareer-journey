@@ -4,11 +4,13 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   BookOpen,
   CheckCircle2,
   Circle,
   Clock,
   Loader2,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLessonContext, useToggleLessonCompletion } from "@/hooks/useCourses";
@@ -109,6 +111,52 @@ export default function LessonPage() {
           <div className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{statusNotice}</span>
+          </div>
+        )}
+
+        {/* Course 100% Completed CTA -> Proceed directly to Course Assessment */}
+        {courseDetail.progressPercentage === 100 && (
+          <div className="flex flex-col gap-3 rounded-2xl border-2 border-brand-teal/40 bg-gradient-to-r from-brand-navy to-slate-900 p-5 text-white shadow-card sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-teal/20 text-teal-300">
+                <Award className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-sm font-bold">
+                  {courseDetail.certificate
+                    ? t("learning.statusPassedCert")
+                    : t("learning.videoCompletedReadyTitle")}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-300">
+                  {courseDetail.certificate
+                    ? t("learning.certificateNumber", {
+                        number: courseDetail.certificate.certificate_number,
+                      })
+                    : courseDetail.linkedAssessment
+                      ? t("learning.videoCompletedReadyDesc", {
+                          score: courseDetail.linkedAssessment.passing_score,
+                        })
+                      : t("certificates.learningTakeAssessmentHint")}
+                </p>
+              </div>
+            </div>
+
+            {courseDetail.certificate ? (
+              <Button asChild size="sm" variant="teal">
+                <Link to={`/dashboard/courses/${courseDetail.course.id}`}>
+                  <Award className="h-4 w-4" />
+                  {t("certificates.viewDownloadButton")}
+                </Link>
+              </Button>
+            ) : courseDetail.linkedAssessment ? (
+              <Button asChild size="sm" variant="teal">
+                <Link to={`/dashboard/assessment/${courseDetail.linkedAssessment.id}`}>
+                  <Sparkles className="h-4 w-4" />
+                  {t("learning.proceedToAssessmentCta")}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            ) : null}
           </div>
         )}
 

@@ -2,6 +2,8 @@ import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "@/hooks/AuthContext";
 import { ThemeProvider } from "@/hooks/ThemeContext";
+import { SeasonalProvider } from "@/hooks/SeasonalContext";
+import { SeasonalEffectsOverlay } from "@/components/seasonal/SeasonalEffectsOverlay";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 import { AppRoutes } from "@/routes/AppRoutes";
 
@@ -21,9 +23,12 @@ export default function App() {
       <ThemeProvider>
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
-            <BrowserRouter>
-              <AppRoutes />
-            </BrowserRouter>
+            <SeasonalProvider>
+              <BrowserRouter>
+                <SeasonalEffectsOverlay />
+                <AppRoutes />
+              </BrowserRouter>
+            </SeasonalProvider>
           </AuthProvider>
         </QueryClientProvider>
       </ThemeProvider>

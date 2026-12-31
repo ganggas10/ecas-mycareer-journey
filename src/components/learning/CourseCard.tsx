@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { BookOpen, CheckCircle2, Clock, PlayCircle } from "lucide-react";
+import { ArrowRight, Award, BookOpen, CheckCircle2, Clock, PlayCircle, Sparkles } from "lucide-react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -64,14 +64,21 @@ export function CourseCard({ course, onEnroll, isEnrolling }: CourseCardProps) {
             {course.is_free ? t("learning.freeBadge") : t("learning.premiumBadge")}
           </Badge>
           <Badge variant="outline">{difficultyLabel}</Badge>
-          {isCompleted ? (
+          {course.hasCertificate || course.courseAssessmentPassed ? (
             <Badge variant="teal">
+              <Award className="h-3 w-3" />
+              {t("learning.statusPassedCert")}
+            </Badge>
+          ) : isCompleted ? (
+            <Badge variant="purple">
               <CheckCircle2 className="h-3 w-3" />
-              {t("learning.completedBadge")}
+              {t("learning.statusReadyAssessment")}
             </Badge>
           ) : isEnrolled ? (
             <Badge variant="navy">{t("learning.enrolledBadge")}</Badge>
-          ) : null}
+          ) : (
+            <Badge variant="outline">{t("learning.statusNotStarted")}</Badge>
+          )}
         </div>
         <CardTitle className="line-clamp-2 text-base leading-snug">
           <Link to={`/dashboard/courses/${course.id}`} className="hover:text-primary">
@@ -103,7 +110,36 @@ export function CourseCard({ course, onEnroll, isEnrolling }: CourseCardProps) {
       </CardContent>
 
       <CardFooter className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
-        {isEnrolled && course.nextLessonId ? (
+        {isCompleted && course.hasCertificate ? (
+          <>
+            <Button asChild size="sm" variant="teal" className="flex-1">
+              <Link to={`/dashboard/courses/${course.id}`}>
+                <Award className="h-4 w-4" />
+                {t("certificates.viewDownloadButton")}
+              </Link>
+            </Button>
+            {course.nextLessonId && (
+              <Button asChild size="sm" variant="outline">
+                <Link to={`/dashboard/lessons/${course.nextLessonId}`}>
+                  {t("learning.reviewCourse")}
+                </Link>
+              </Button>
+            )}
+          </>
+        ) : isCompleted && course.linkedAssessment ? (
+          <>
+            <Button asChild size="sm" variant="navy" className="flex-1">
+              <Link to={`/dashboard/assessment/${course.linkedAssessment.id}`}>
+                <Sparkles className="h-4 w-4" />
+                {t("learning.proceedToAssessmentCta")}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <Link to={`/dashboard/courses/${course.id}`}>{t("learning.viewCourse")}</Link>
+            </Button>
+          </>
+        ) : isEnrolled && course.nextLessonId ? (
           <>
             <Button asChild size="sm" className="flex-1">
               <Link to={`/dashboard/lessons/${course.nextLessonId}`}>

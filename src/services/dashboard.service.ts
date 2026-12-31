@@ -65,14 +65,16 @@ export const dashboardService = {
         notificationService.listUserNotifications(userId),
       ]);
 
-    const [enrollRes, coursesRes, subRes, projRes, portfolioRes, certsRes] = await Promise.all([
-      client.from("enrollments").select("*").eq("user_id", userId).order("enrolled_at", { ascending: false }),
-      client.from("courses").select("id, title_id, title_en"),
-      client.from("project_submissions").select("*").eq("user_id", userId).order("submitted_at", { ascending: false }),
-      client.from("projects").select("id, title_id, title_en"),
-      client.from("portfolio_profiles").select("*").eq("user_id", userId).maybeSingle(),
-      client.from("certificates").select("*").eq("user_id", userId).order("issued_at", { ascending: false }),
-    ]);
+    const [enrollRes, coursesRes, assessmentsRes, subRes, projRes, portfolioRes, certsRes] =
+      await Promise.all([
+        client.from("enrollments").select("*").eq("user_id", userId).order("enrolled_at", { ascending: false }),
+        client.from("courses").select("id, title_id, title_en"),
+        client.from("assessments").select("id, title_id, title_en"),
+        client.from("project_submissions").select("*").eq("user_id", userId).order("submitted_at", { ascending: false }),
+        client.from("projects").select("id, title_id, title_en"),
+        client.from("portfolio_profiles").select("*").eq("user_id", userId).maybeSingle(),
+        client.from("certificates").select("*").eq("user_id", userId).order("issued_at", { ascending: false }),
+      ]);
 
     const p = profileRes.data;
     const profileChecks = [
@@ -116,6 +118,7 @@ export const dashboardService = {
       : 0;
 
     const courseMap = new Map((coursesRes.data ?? []).map((c) => [c.id, c]));
+    const assessmentMap = new Map((assessmentsRes.data ?? []).map((a) => [a.id, a]));
     const projectMap = new Map((projRes.data ?? []).map((pr) => [pr.id, pr]));
 
     return {
@@ -154,13 +157,17 @@ export const dashboardService = {
         project_title_id: projectMap.get(s.project_id)?.title_id ?? "",
         project_title_en: projectMap.get(s.project_id)?.title_en ?? "",
       })),
-      certificates: (certsRes.data ?? []).map((c) => ({
-        id: c.id,
-        certificate_number: c.certificate_number,
-        issued_at: c.issued_at,
-        course_title_id: courseMap.get(c.course_id)?.title_id ?? "",
-        course_title_en: courseMap.get(c.course_id)?.title_en ?? "",
-      })),
+      certificates: (certsRes.data ?? []).map((c) => {
+        const fromAsm = c.assessment_id ? assessmentMap.get(c.assessment_id) : undefined;
+        const fromCrs = c.course_id ? courseMap.get(c.course_id) : undefined;
+        return {
+          id: c.id,
+          certificate_number: c.certificate_number,
+          issued_at: c.issued_at,
+          course_title_id: fromAsm?.title_id ?? fromCrs?.title_id ?? "",
+          course_title_en: fromAsm?.title_en ?? fromCrs?.title_en ?? "",
+        };
+      }),
       notifications,
       portfolioSlug: pf?.public_slug ?? null,
       portfolioIsPublic: Boolean(pf?.is_public),

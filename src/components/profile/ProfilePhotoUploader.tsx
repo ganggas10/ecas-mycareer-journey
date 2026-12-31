@@ -202,9 +202,9 @@ export function ProfilePhotoUploader({ compact = false, onUpdated }: ProfilePhot
                 )}
               </div>
 
-              <p className="inline-flex items-center gap-1.5 text-[11px] text-brand-muted">
-                <Info className="h-3.5 w-3.5 shrink-0 text-brand-teal" />
-                {t("profilePhoto.formatInfo")}
+              <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-brand-muted break-words">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-teal" />
+                <span>{t("profilePhoto.formatInfo")}</span>
               </p>
             </div>
 

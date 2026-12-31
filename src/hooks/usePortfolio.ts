@@ -25,6 +25,7 @@ export function useSavePortfolioProfile(userId?: string) {
       professional_summary: string;
       public_slug: string | null;
       is_public: boolean;
+      open_to_work?: boolean;
       contact_email: string | null;
       social_links: PortfolioSocialLinks;
     }) => portfolioService.upsertPortfolioProfile(userId!, payload),

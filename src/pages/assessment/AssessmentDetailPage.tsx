@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  Check,
+  Loader2,
+  Lock,
+} from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ErrorState } from "@/components/common/ErrorState";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AssessmentProgress } from "@/components/assessment/AssessmentProgress";
@@ -32,6 +42,7 @@ export default function AssessmentDetailPage() {
   const [savedNotice, setSavedNotice] = useState(false);
   const [inlineError, setInlineError] = useState("");
   const [initializingAttempt, setInitializingAttempt] = useState(true);
+  const [lockedCourseProgress, setLockedCourseProgress] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -41,16 +52,39 @@ export default function AssessmentDetailPage() {
         return;
       }
       setInitializingAttempt(true);
+      setLockedCourseProgress(null);
+      setInlineError("");
+
       try {
+        // Gate: course assessments REQUIRE completing the linked course in Pusat Belajar first
+        if (data.assessment.assessment_type === "course" && data.assessment.course_id) {
+          const prereq = await assessmentService.checkCoursePrerequisite(
+            userId,
+            data.assessment.course_id,
+          );
+          if (!active) return;
+          if (!prereq.completed) {
+            setLockedCourseProgress(prereq.progressPercentage);
+            setInitializingAttempt(false);
+            return;
+          }
+        }
+
         const { attempt, savedAnswers } = await assessmentService.startOrResumeAttempt(
           userId,
-          assessmentId
+          assessmentId,
         );
         if (!active) return;
         setAttemptId(attempt.id);
         setAnswers(savedAnswers);
-      } catch {
-        if (active) setInlineError(t("status.errorGeneric"));
+      } catch (err) {
+        if (!active) return;
+        const msg = err instanceof Error ? err.message : "";
+        if (msg.includes("COURSE_NOT_COMPLETED")) {
+          setLockedCourseProgress(0);
+        } else {
+          setInlineError(msg || t("status.errorGeneric"));
+        }
       } finally {
         if (active) setInitializingAttempt(false);
       }
@@ -73,8 +107,71 @@ export default function AssessmentDetailPage() {
   }
 
   const { assessment, questions } = data;
+  const isCourseAssessment = assessment.assessment_type === "course";
   const title = language === "id" ? assessment.title_id : assessment.title_en;
   const description = language === "id" ? assessment.description_id : assessment.description_en;
+  const linkedCourseTitle =
+    language === "id" ? assessment.course_title_id : assessment.course_title_en;
+
+  // Hard Gate View when Course Assessment prerequisite is not yet satisfied
+  if (isCourseAssessment && lockedCourseProgress !== null) {
+    return (
+      <div>
+        <PageHeader
+          eyebrow={t("assessment.tabCourseBadge")}
+          title={title}
+          description={description}
+          actions={
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/dashboard/assessment?tab=course">
+                <ArrowLeft className="h-4 w-4" />
+                {t("assessment.backToList")}
+              </Link>
+            </Button>
+          }
+        />
+
+        <div className="container max-w-2xl py-10">
+          <Card className="border-2 border-amber-300 shadow-card">
+            <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                <Lock className="h-7 w-7" />
+              </div>
+              <div className="space-y-1.5">
+                <h2 className="text-xl font-bold text-brand-navy">
+                  {t("assessment.courseGateLockedTitle")}
+                </h2>
+                <p className="text-sm text-brand-muted">
+                  {t("assessment.courseGateLockedDesc", {
+                    course: linkedCourseTitle || t("nav.learning"),
+                    progress: lockedCourseProgress,
+                  })}
+                </p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-2 pt-2">
+                <Button variant="navy" asChild>
+                  <Link
+                    to={
+                      assessment.course_id
+                        ? `/dashboard/courses/${assessment.course_id}`
+                        : "/dashboard/learning"
+                    }
+                  >
+                    <BookOpen className="h-4 w-4" />
+                    {t("assessment.watchMaterialFirstButton")}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button variant="outline" asChild>
+                  <Link to="/dashboard/assessment?tab=course">{t("assessment.backToList")}</Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   if (questions.length === 0) {
     return (
@@ -126,7 +223,11 @@ export default function AssessmentDetailPage() {
 
   async function handleSubmit() {
     if (!userId || !attemptId) return;
-    if (currentQuestion.is_required && !answers[currentQuestion.id]) {
+    // Validate ALL required questions are answered before submitting
+    const unansweredRequired = questions.find((q) => q.is_required && !answers[q.id]);
+    if (unansweredRequired) {
+      const idx = questions.findIndex((q) => q.id === unansweredRequired.id);
+      if (idx >= 0) setCurrentIndex(idx);
       setInlineError(t("assessment.requiredAnswerError"));
       return;
     }
@@ -140,20 +241,26 @@ export default function AssessmentDetailPage() {
         answers,
       });
       navigate(`/dashboard/assessment/result/${attemptId}`, { replace: true });
-    } catch {
-      setInlineError(t("status.errorGeneric"));
+    } catch (err) {
+      setInlineError(err instanceof Error ? err.message : t("status.errorGeneric"));
     }
   }
 
   return (
     <div>
       <PageHeader
-        eyebrow={t(`assessment.categories.${assessment.category}`)}
+        eyebrow={
+          isCourseAssessment
+            ? t("assessment.tabCourseBadge")
+            : t(`assessment.categories.${assessment.category}`, {
+                defaultValue: assessment.category,
+              })
+        }
         title={title}
         description={description}
         actions={
           <Button variant="outline" size="sm" asChild>
-            <Link to="/dashboard/assessment">
+            <Link to={`/dashboard/assessment?tab=${isCourseAssessment ? "course" : "basic"}`}>
               <ArrowLeft className="h-4 w-4" />
               {t("assessment.backToList")}
             </Link>
@@ -161,7 +268,27 @@ export default function AssessmentDetailPage() {
         }
       />
 
-      <div className="container max-w-3xl py-8">
+      <div className="container max-w-3xl space-y-4 py-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant={isCourseAssessment ? "teal" : "navy"}>
+            {isCourseAssessment ? (
+              <>
+                <Award className="h-3 w-3" />
+                {t("assessment.tabCourseBadge")} ·{" "}
+                {t("assessment.passingGradeShort", { score: assessment.passing_score })}
+              </>
+            ) : (
+              t("assessment.tabBasicBadge")
+            )}
+          </Badge>
+          {linkedCourseTitle && (
+            <Badge variant="outline">
+              <BookOpen className="h-3 w-3" />
+              {linkedCourseTitle}
+            </Badge>
+          )}
+        </div>
+
         <Card className="shadow-card">
           <CardContent className="space-y-6 p-6 sm:p-8">
             <AssessmentProgress

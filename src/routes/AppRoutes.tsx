@@ -5,6 +5,7 @@ import { AuthLayout } from "@/components/layout/AuthLayout";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { AdminRoute } from "@/routes/AdminRoute";
+import { CompanyRoute } from "@/routes/CompanyRoute";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 
 const HomePage = lazy(() => import("@/pages/public/HomePage"));
@@ -36,6 +37,10 @@ const ProjectDetailPage = lazy(() => import("@/pages/projects/ProjectDetailPage"
 const ProjectSubmissionPage = lazy(() => import("@/pages/projects/ProjectSubmissionPage"));
 const PortfolioEditorPage = lazy(() => import("@/pages/portfolio/PortfolioEditorPage"));
 const PublicPortfolioPage = lazy(() => import("@/pages/portfolio/PublicPortfolioPage"));
+const PublicVerifyCertificatePage = lazy(
+  () => import("@/pages/public/PublicVerifyCertificatePage"),
+);
+const MessagesPage = lazy(() => import("@/pages/messages/MessagesPage"));
 const AdminDashboardPage = lazy(() => import("@/pages/admin/AdminDashboardPage"));
 const AdminUsersPage = lazy(() => import("@/pages/admin/AdminUsersPage"));
 const AdminCoursesPage = lazy(() => import("@/pages/admin/AdminCoursesPage"));
@@ -45,6 +50,19 @@ const AdminRewardsPage = lazy(() => import("@/pages/admin/AdminRewardsPage"));
 const AdminWithdrawalsPage = lazy(() => import("@/pages/admin/AdminWithdrawalsPage"));
 const AdminRewardSettingsPage = lazy(() => import("@/pages/admin/AdminRewardSettingsPage"));
 const AdminRewardReportsPage = lazy(() => import("@/pages/admin/AdminRewardReportsPage"));
+const AdminCompaniesPage = lazy(() => import("@/pages/admin/AdminCompaniesPage"));
+const AdminJobsPage = lazy(() => import("@/pages/admin/AdminJobsPage"));
+const AdminCareerRoadmapPage = lazy(() => import("@/pages/admin/AdminCareerRoadmapPage"));
+const AdminCommunityContentPage = lazy(() => import("@/pages/admin/AdminCommunityContentPage"));
+const AdminSeasonalEffectsPage = lazy(() => import("@/pages/admin/AdminSeasonalEffectsPage"));
+const CompanyRegisterPage = lazy(() => import("@/pages/company/CompanyRegisterPage"));
+const CompanyDashboardPage = lazy(() => import("@/pages/company/CompanyDashboardPage"));
+const CompanyProfilePage = lazy(() => import("@/pages/company/CompanyProfilePage"));
+const CompanyJobsPage = lazy(() => import("@/pages/company/CompanyJobsPage"));
+const CompanyApplicantsPage = lazy(() => import("@/pages/company/CompanyApplicantsPage"));
+const CompanyInterviewsPage = lazy(() => import("@/pages/company/CompanyInterviewsPage"));
+const CompanyTalentsPage = lazy(() => import("@/pages/company/CompanyTalentsPage"));
+const CompanyProjectsPage = lazy(() => import("@/pages/company/CompanyProjectsPage"));
 const XpCenterPage = lazy(() => import("@/pages/rewards/XpCenterPage"));
 const RewardsDashboardPage = lazy(() => import("@/pages/rewards/RewardsDashboardPage"));
 const ExchangeXpPage = lazy(() => import("@/pages/rewards/ExchangeXpPage"));
@@ -63,6 +81,8 @@ export function AppRoutes() {
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/portfolio/:username" element={<PublicPortfolioPage />} />
+          <Route path="/verify" element={<PublicVerifyCertificatePage />} />
+          <Route path="/verify/:code" element={<PublicVerifyCertificatePage />} />
         </Route>
 
         {/* AUTH ROUTES */}
@@ -74,9 +94,12 @@ export function AppRoutes() {
           <Route path="/auth/callback" element={<AuthCallbackPage />} />
         </Route>
 
-        {/* ONBOARDING */}
+        {/* ONBOARDING & COMPANY REGISTRATION */}
         <Route element={<ProtectedRoute requireOnboarding={false} />}>
           <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route element={<DashboardLayout />}>
+            <Route path="/company/register" element={<CompanyRegisterPage />} />
+          </Route>
         </Route>
 
         {/* PROTECTED USER DASHBOARD ROUTES */}
@@ -107,6 +130,22 @@ export function AppRoutes() {
             <Route path="/dashboard/rewards/transactions" element={<RewardTransactionsPage />} />
             <Route path="/dashboard/career" element={<CareerCenterPage />} />
             <Route path="/dashboard/community" element={<CommunityPage />} />
+            <Route path="/dashboard/messages" element={<MessagesPage />} />
+          </Route>
+        </Route>
+
+        {/* PROTECTED COMPANY PORTAL ROUTES */}
+        <Route element={<CompanyRoute />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/company" element={<CompanyDashboardPage />} />
+            <Route path="/company/profile" element={<CompanyProfilePage />} />
+            <Route path="/company/jobs" element={<CompanyJobsPage />} />
+            <Route path="/company/applicants" element={<CompanyApplicantsPage />} />
+            <Route path="/company/interviews" element={<CompanyInterviewsPage />} />
+            <Route path="/company/talents" element={<CompanyTalentsPage />} />
+            <Route path="/company/projects" element={<CompanyProjectsPage />} />
+            <Route path="/company/messages" element={<MessagesPage />} />
+            <Route path="/company/settings" element={<SettingsPage />} />
           </Route>
         </Route>
 
@@ -118,10 +157,17 @@ export function AppRoutes() {
             <Route path="/admin/courses" element={<AdminCoursesPage />} />
             <Route path="/admin/assessments" element={<AdminAssessmentsPage />} />
             <Route path="/admin/projects" element={<AdminProjectsPage />} />
+            <Route path="/admin/companies" element={<AdminCompaniesPage />} />
+            <Route path="/admin/jobs" element={<AdminJobsPage />} />
+            <Route path="/admin/career-roadmap" element={<AdminCareerRoadmapPage />} />
+            <Route path="/admin/community-content" element={<AdminCommunityContentPage />} />
             <Route path="/admin/rewards" element={<AdminRewardsPage />} />
             <Route path="/admin/rewards/withdrawals" element={<AdminWithdrawalsPage />} />
             <Route path="/admin/rewards/settings" element={<AdminRewardSettingsPage />} />
             <Route path="/admin/rewards/reports" element={<AdminRewardReportsPage />} />
+            <Route path="/admin/seasonal-effects" element={<AdminSeasonalEffectsPage />} />
+            <Route path="/admin/messages" element={<MessagesPage />} />
+            <Route path="/admin/settings" element={<SettingsPage />} />
           </Route>
         </Route>
 

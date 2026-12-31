@@ -93,7 +93,45 @@ export function NotificationsSettingsSection({ settings }: NotificationsSettings
           <CardDescription>{t("settingsCenter.notifications.matrixDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="overflow-x-auto">
+          {/* Mobile-First Stacked Cards (< 640px) — Zero Horizontal Scroll */}
+          <div className="space-y-3 sm:hidden">
+            {NOTIFICATION_CATEGORIES.map((cat) => (
+              <div
+                key={cat}
+                className="space-y-2.5 rounded-xl border border-border bg-brand-surface p-3.5"
+              >
+                <p className="text-xs font-bold text-brand-ink">
+                  {t(`settingsCenter.notifications.categories.${cat}`)}
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      { key: "in_app", label: t("settingsCenter.notifications.colInApp") },
+                      { key: "email", label: t("settingsCenter.notifications.colEmail") },
+                      { key: "push", label: t("settingsCenter.notifications.colPush") },
+                    ] as const
+                  ).map((ch) => (
+                    <label
+                      key={ch.key}
+                      className="flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-[11px] font-medium text-brand-ink"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={prefs[cat][ch.key]}
+                        disabled={ch.key === "push" && !pushSupported}
+                        onChange={() => toggleChannel(cat, ch.key)}
+                        className="h-4 w-4 shrink-0"
+                      />
+                      <span className="truncate">{ch.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet & Desktop Table (>= 640px) */}
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-border text-brand-muted">

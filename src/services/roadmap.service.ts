@@ -160,7 +160,26 @@ export const roadmapService = {
       .single();
     if (rErr) throw rErr;
 
-    const templates = buildDefaultMilestones(careerPath.title_id, careerPath.title_en);
+    // Prefer Admin-managed roadmap_template_stages from Supabase if configured for this career path
+    const { data: adminStages } = await client
+      .from("roadmap_template_stages")
+      .select("*")
+      .eq("career_path_id", careerPath.id)
+      .order("level", { ascending: true })
+      .order("display_order", { ascending: true });
+
+    const templates =
+      adminStages && adminStages.length > 0
+        ? adminStages.map((s, idx) => ({
+            level: s.level,
+            display_order: s.display_order,
+            title_id: s.title_id,
+            title_en: s.title_en,
+            description_id: s.description_id,
+            description_en: s.description_en,
+            status: (idx === 0 ? "in_progress" : "not_started") as MilestoneStatus,
+          }))
+        : buildDefaultMilestones(careerPath.title_id, careerPath.title_en);
     const { data: milestones, error: mErr } = await client
       .from("roadmap_milestones")
       .insert(

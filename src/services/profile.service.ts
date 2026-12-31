@@ -1,6 +1,13 @@
 import { getSupabaseClient, supabase } from "@/integrations/supabase/client";
 import { rewardService } from "@/services/reward.service";
-import type { ExperienceLevel, SupportedLanguage, UserProfile } from "@/types/auth";
+import type {
+  ExperienceLevel,
+  ProfileEducationItem,
+  ProfileExperienceItem,
+  SupportedLanguage,
+  UserProfile,
+} from "@/types/auth";
+import type { Json } from "@/types/database";
 
 export interface OnboardingPayload {
   full_name: string;
@@ -115,18 +122,28 @@ export const profileService = {
       education_level: string;
       occupation: string;
       location: string;
+      phone: string;
       bio: string;
       career_goal: string;
       experience_level: ExperienceLevel;
+      educations: ProfileEducationItem[];
+      experiences: ProfileExperienceItem[];
+      skills: string[];
       preferred_language: SupportedLanguage;
       avatar_url: string | null;
       avatar_path: string | null;
     }>
   ): Promise<UserProfile> {
     const client = getSupabaseClient();
+    const { educations, experiences, skills, ...rest } = patch;
     const { data, error } = await client
       .from("profiles")
-      .update(patch)
+      .update({
+        ...rest,
+        ...(educations !== undefined ? { educations: educations as unknown as Json } : {}),
+        ...(experiences !== undefined ? { experiences: experiences as unknown as Json } : {}),
+        ...(skills !== undefined ? { skills: skills as unknown as Json } : {}),
+      })
       .eq("id", userId)
       .select("*")
       .single();

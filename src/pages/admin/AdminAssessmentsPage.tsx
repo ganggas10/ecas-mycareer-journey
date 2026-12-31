@@ -10,7 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { useAdminAssessments, useAdminMutations } from "@/hooks/useAdmin";
+import { useAdminAssessments, useAdminCourses, useAdminMutations } from "@/hooks/useAdmin";
 import type { AdminAssessmentWithQuestions } from "@/services/admin.service";
 import { PageHeader } from "@/components/common/PageHeader";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { AdminCertificatesManager } from "@/components/admin/AdminCertificatesManager";
 
 const ASSESSMENT_CATEGORIES = [
   "personality",
@@ -38,6 +39,8 @@ export default function AdminAssessmentsPage() {
   const { t, i18n } = useTranslation();
   const { userId } = useAuth();
   const { data: assessments = [], isLoading, error, refetch } = useAdminAssessments();
+  const { data: coursesData } = useAdminCourses();
+  const availableCourses = coursesData?.courses ?? [];
   const {
     saveAssessment,
     deleteAssessment,
@@ -58,6 +61,9 @@ export default function AdminAssessmentsPage() {
     description_id: "",
     description_en: "",
     category: "personality",
+    assessment_type: "basic" as "basic" | "course",
+    course_id: "" as string,
+    passing_score: 75,
     is_published: true,
   });
 
@@ -96,6 +102,9 @@ export default function AdminAssessmentsPage() {
       description_id: "",
       description_en: "",
       category: "personality",
+      assessment_type: "basic",
+      course_id: "",
+      passing_score: 75,
       is_published: true,
     });
     setDialogOpen(true);
@@ -109,6 +118,9 @@ export default function AdminAssessmentsPage() {
       description_id: a.description_id,
       description_en: a.description_en,
       category: a.category,
+      assessment_type: a.assessment_type === "course" ? "course" : "basic",
+      course_id: a.course_id ?? "",
+      passing_score: Number(a.passing_score ?? 75),
       is_published: a.is_published,
     });
     setDialogOpen(true);
@@ -117,8 +129,13 @@ export default function AdminAssessmentsPage() {
   const handleSaveAssessment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title_id.trim() || !form.title_en.trim()) return;
+    if (form.assessment_type === "course" && !form.course_id) return;
     setBanner(null);
-    await saveAssessment.mutateAsync({ id: editing?.id, ...form });
+    await saveAssessment.mutateAsync({
+      id: editing?.id,
+      ...form,
+      course_id: form.assessment_type === "course" ? form.course_id : null,
+    });
     setDialogOpen(false);
     setBanner({ type: "success", text: t("admin.assessmentSaved") });
   };
@@ -200,6 +217,11 @@ export default function AdminAssessmentsPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={assessment.is_published ? "teal" : "warning"}>
                       {assessment.is_published ? t("admin.publishedLabel") : t("admin.draftLabel")}
+                    </Badge>
+                    <Badge variant={assessment.assessment_type === "course" ? "purple" : "navy"}>
+                      {assessment.assessment_type === "course"
+                        ? `${t("assessment.typeCourseLabel")} · Min. ${assessment.passing_score ?? 75}%`
+                        : t("assessment.typeBasicLabel")}
                     </Badge>
                     <Badge variant="outline">{assessment.category}</Badge>
                   </div>
@@ -456,20 +478,75 @@ export default function AdminAssessmentsPage() {
                 onChange={(e) => setForm((p) => ({ ...p, description_en: e.target.value }))}
               />
             </div>
-            <div className="space-y-1">
-              <Label>{t("portfolio.projectCategoryLabel")}</Label>
-              <select
-                value={form.category}
-                onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
-                className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm"
-              >
-                {ASSESSMENT_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <Label>{t("assessment.adminTypeLabel")}</Label>
+                <select
+                  value={form.assessment_type}
+                  onChange={(e) =>
+                    setForm((p) => ({
+                      ...p,
+                      assessment_type: e.target.value === "course" ? "course" : "basic",
+                      course_id: e.target.value === "course" ? p.course_id : "",
+                    }))
+                  }
+                  className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm"
+                >
+                  <option value="basic">{t("assessment.typeBasicLabel")}</option>
+                  <option value="course">{t("assessment.typeCourseLabel")}</option>
+                </select>
+              </div>
+              <div className="space-y-1">
+                <Label>{t("portfolio.projectCategoryLabel")}</Label>
+                <select
+                  value={form.category}
+                  onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
+                  className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm"
+                >
+                  {ASSESSMENT_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
+
+            {form.assessment_type === "course" && (
+              <div className="grid gap-3 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-3 sm:grid-cols-3">
+                <div className="space-y-1 sm:col-span-2">
+                  <Label>{t("assessment.adminLinkedCourseLabel")}</Label>
+                  <select
+                    required
+                    value={form.course_id}
+                    onChange={(e) => setForm((p) => ({ ...p, course_id: e.target.value }))}
+                    className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm"
+                  >
+                    <option value="">-- {t("assessment.adminSelectCourse")} --</option>
+                    {availableCourses.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {isId ? c.title_id : c.title_en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <Label>{t("assessment.adminPassingScoreLabel")}</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={100}
+                    value={form.passing_score}
+                    onChange={(e) =>
+                      setForm((p) => ({
+                        ...p,
+                        passing_score: Math.min(100, Math.max(1, Number(e.target.value || 75))),
+                      }))
+                    }
+                  />
+                </div>
+              </div>
+            )}
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
@@ -506,6 +583,8 @@ export default function AdminAssessmentsPage() {
           setBanner({ type: "success", text: t("admin.itemDeleted") });
         }}
       />
+
+      <AdminCertificatesManager />
     </div>
   );
 }

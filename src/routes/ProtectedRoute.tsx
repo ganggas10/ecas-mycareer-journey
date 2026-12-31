@@ -7,7 +7,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ requireOnboarding = true }: ProtectedRouteProps) {
-  const { userId, profile, isLoading } = useAuth();
+  const { userId, profile, isAdmin, isCompany, isLoading } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -18,7 +18,16 @@ export function ProtectedRoute({ requireOnboarding = true }: ProtectedRouteProps
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // Safely redirect authenticated users with missing or incomplete onboarding profile
+  // Strict single-role isolation: Admin and Company accounts stay inside their own portals
+  if (isAdmin) {
+    return <Navigate to="/admin" replace />;
+  }
+
+  if (isCompany) {
+    return <Navigate to="/company" replace />;
+  }
+
+  // Safely redirect authenticated learners with missing or incomplete onboarding profile
   if (
     requireOnboarding &&
     (!profile || !profile.onboarding_completed) &&

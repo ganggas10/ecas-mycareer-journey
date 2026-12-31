@@ -240,11 +240,11 @@ export default function AdminRewardReportsPage() {
                     </span>
                   </div>
                   <p className="mt-2 text-brand-ink">{log.reason}</p>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                    <pre className="overflow-x-auto rounded-lg bg-white p-2 text-[11px] text-brand-muted">
+                  <div className="mt-2 grid min-w-0 gap-2 sm:grid-cols-2">
+                    <pre className="max-w-full overflow-x-auto break-all rounded-lg bg-white p-2 text-[11px] text-brand-muted">
                       old: {JSON.stringify(log.old_value)}
                     </pre>
-                    <pre className="overflow-x-auto rounded-lg bg-white p-2 text-[11px] text-brand-ink">
+                    <pre className="max-w-full overflow-x-auto break-all rounded-lg bg-white p-2 text-[11px] text-brand-ink">
                       new: {JSON.stringify(log.new_value)}
                     </pre>
                   </div>
