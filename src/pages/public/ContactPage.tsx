@@ -3,13 +3,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Clock, Mail, ShieldCheck } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, Loader2, Mail, Send, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { securitySupportService } from "@/services/security-support.service";
 
 interface ContactFormValues {
   name: string;
@@ -20,7 +21,8 @@ interface ContactFormValues {
 
 export default function ContactPage() {
   const { t } = useTranslation();
-  const [validatedDraft, setValidatedDraft] = useState<ContactFormValues | null>(null);
+  const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const schema = useMemo(
     () =>
@@ -30,28 +32,29 @@ export default function ContactPage() {
         subject: z.string().trim().min(4, t("validation.subjectMin")),
         message: z.string().trim().min(15, t("validation.messageMin")),
       }),
-    [t]
+    [t],
   );
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(schema),
   });
 
-  function onSubmit(values: ContactFormValues) {
-    setValidatedDraft(values);
+  async function onSubmit(values: ContactFormValues) {
+    setSubmitError(null);
+    setSubmittedId(null);
+    try {
+      const id = await securitySupportService.submitContactMessage(values);
+      setSubmittedId(id);
+      reset();
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : t("status.errorGeneric"));
+    }
   }
-
-  const mailtoHref = validatedDraft
-    ? `mailto:support@mycareerjourney.com?subject=${encodeURIComponent(
-        validatedDraft.subject
-      )}&body=${encodeURIComponent(
-        `${validatedDraft.name} (${validatedDraft.email})\n\n${validatedDraft.message}`
-      )}`
-    : "";
 
   return (
     <div>
@@ -105,19 +108,28 @@ export default function ContactPage() {
         <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle>{t("contact.formTitle")}</CardTitle>
-            <CardDescription>{t("contact.formNotice")}</CardDescription>
+            <CardDescription>{t("contact.dbSavedNotice")}</CardDescription>
           </CardHeader>
           <CardContent>
-            {validatedDraft && (
-              <div className="mb-5 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-4 text-sm">
+            {submittedId && (
+              <div className="mb-5 rounded-xl border border-brand-teal/30 bg-brand-teal/10 p-4 text-sm">
                 <p className="flex items-center gap-2 font-bold text-brand-navy">
                   <CheckCircle2 className="h-4 w-4 text-brand-teal" />
-                  {t("contact.draftReadyTitle")}
+                  {t("contact.sentSuccessTitle")}
                 </p>
-                <p className="mt-1 text-xs text-brand-muted">{t("contact.draftReadyDesc")}</p>
-                <Button variant="teal" size="sm" className="mt-3" asChild>
-                  <a href={mailtoHref}>{t("actions.openEmailClient")}</a>
-                </Button>
+                <p className="mt-1 text-xs text-brand-muted">
+                  {t("contact.sentSuccessDesc", { ticket: submittedId.slice(0, 8).toUpperCase() })}
+                </p>
+              </div>
+            )}
+
+            {submitError && (
+              <div
+                role="alert"
+                className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{submitError}</span>
               </div>
             )}
 
@@ -152,7 +164,9 @@ export default function ContactPage() {
                   placeholder={t("contact.subjectPlaceholder")}
                   {...register("subject")}
                 />
-                {errors.subject && <p className="text-xs text-red-600">{errors.subject.message}</p>}
+                {errors.subject && (
+                  <p className="text-xs text-red-600">{errors.subject.message}</p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -163,12 +177,18 @@ export default function ContactPage() {
                   placeholder={t("contact.messagePlaceholder")}
                   {...register("message")}
                 />
-                {errors.message && <p className="text-xs text-red-600">{errors.message.message}</p>}
+                {errors.message && (
+                  <p className="text-xs text-red-600">{errors.message.message}</p>
+                )}
               </div>
 
-              <Button type="submit" variant="navy">
-                <Mail className="h-4 w-4" />
-                {t("actions.openEmailClient")}
+              <Button type="submit" variant="navy" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
+                {t("contact.sendMessageButton")}
               </Button>
             </form>
           </CardContent>

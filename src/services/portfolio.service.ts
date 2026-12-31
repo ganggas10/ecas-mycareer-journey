@@ -38,10 +38,22 @@ export interface MyPortfolioData {
   certificates: CertificateWithCourse[];
 }
 
+export interface PublicPortfolioCertificate {
+  id: string;
+  certificate_number: string;
+  verification_code: string;
+  issued_at: string;
+  score_percentage: number | null;
+  source_type?: "assessment" | "course";
+  title_id: string;
+  title_en: string;
+}
+
 export interface PublicPortfolioData {
   profile: PublicPortfolioViewRow;
   social: PortfolioSocialLinks;
   items: PublicPortfolioItemViewRow[];
+  certificates: PublicPortfolioCertificate[];
 }
 
 export const SLUG_REGEX = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/;
@@ -370,18 +382,26 @@ export const portfolioService = {
 
     const profile = profileData as PublicPortfolioViewRow;
 
-    const { data: itemsData, error: itemsErr } = await supabase
-      .from("public_portfolio_items")
-      .select("*")
-      .eq("portfolio_id", profile.portfolio_id)
-      .order("display_order", { ascending: true });
+    const [itemsRes, certsRes] = await Promise.all([
+      supabase
+        .from("public_portfolio_items")
+        .select("*")
+        .eq("portfolio_id", profile.portfolio_id)
+        .order("display_order", { ascending: true }),
+      supabase.rpc("get_public_portfolio_certificates", { _slug: normalizedSlug }),
+    ]);
 
-    if (itemsErr) throw itemsErr;
+    if (itemsRes.error) throw itemsRes.error;
+
+    const certificates = Array.isArray(certsRes.data)
+      ? (certsRes.data as unknown as PublicPortfolioCertificate[])
+      : [];
 
     return {
       profile,
       social: parseSocialLinks(profile.social_links),
-      items: (itemsData ?? []) as PublicPortfolioItemViewRow[],
+      items: (itemsRes.data ?? []) as PublicPortfolioItemViewRow[],
+      certificates,
     };
   },
 };

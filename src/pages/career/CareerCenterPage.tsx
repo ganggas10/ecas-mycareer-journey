@@ -44,6 +44,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { parseJsonStringList } from "@/services/company.service";
 import { platformCmsService } from "@/services/platform-cms.service";
 import { chatService } from "@/services/chat.service";
+import { resumeService } from "@/services/resume.service";
 import type { VerifiedJobWithCompany } from "@/services/career.service";
 import { formatCurrency } from "@/lib/utils";
 
@@ -69,6 +70,11 @@ export default function CareerCenterPage() {
     queryFn: () => platformCmsService.listCareerArticles(true),
   });
   const { data: myPortfolio } = useMyPortfolio(userId ?? undefined);
+  const { data: myResumeData } = useQuery({
+    queryKey: ["my-resume-builder", userId],
+    queryFn: () => resumeService.getMyResumeBuilderData(userId!, null),
+    enabled: Boolean(userId),
+  });
   const { applyToJob, withdrawApplication, respondToInvitation, reportJobOrCompany, toggleSaveJob } =
     useCareerMutations(userId ?? undefined);
 
@@ -904,7 +910,33 @@ export default function CareerCenterPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>{t("careerCenter.resumeUrlLabel")}</Label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label>{t("careerCenter.resumeUrlLabel")}</Label>
+                {myResumeData?.saved?.share_token && myResumeData.saved.is_shareable ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="h-7 px-2.5 text-[11px]"
+                    onClick={() =>
+                      setApplyForm((p) => ({
+                        ...p,
+                        resumeUrl: resumeService.buildShareUrl(myResumeData.saved!.share_token),
+                      }))
+                    }
+                  >
+                    <FileText className="h-3 w-3 text-brand-teal" />
+                    {t("cvBuilder.attachMyAtsCvButton")}
+                  </Button>
+                ) : (
+                  <Link
+                    to="/dashboard/cv-builder"
+                    className="text-[11px] font-semibold text-brand-teal hover:underline"
+                  >
+                    {t("cvBuilder.createAtsCvLink")}
+                  </Link>
+                )}
+              </div>
               <Input
                 type="url"
                 value={applyForm.resumeUrl}

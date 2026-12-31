@@ -40,6 +40,10 @@ const PublicPortfolioPage = lazy(() => import("@/pages/portfolio/PublicPortfolio
 const PublicVerifyCertificatePage = lazy(
   () => import("@/pages/public/PublicVerifyCertificatePage"),
 );
+const PublicResumePage = lazy(() => import("@/pages/public/PublicResumePage"));
+const ResumeBuilderPage = lazy(() => import("@/pages/resume/ResumeBuilderPage"));
+const CareerCalendarPage = lazy(() => import("@/pages/calendar/CareerCalendarPage"));
+const AdminSecuritySupportPage = lazy(() => import("@/pages/admin/AdminSecuritySupportPage"));
 const MessagesPage = lazy(() => import("@/pages/messages/MessagesPage"));
 const AdminDashboardPage = lazy(() => import("@/pages/admin/AdminDashboardPage"));
 const AdminUsersPage = lazy(() => import("@/pages/admin/AdminUsersPage"));
@@ -83,6 +87,7 @@ export function AppRoutes() {
           <Route path="/portfolio/:username" element={<PublicPortfolioPage />} />
           <Route path="/verify" element={<PublicVerifyCertificatePage />} />
           <Route path="/verify/:code" element={<PublicVerifyCertificatePage />} />
+          <Route path="/cv/:token" element={<PublicResumePage />} />
         </Route>
 
         {/* AUTH ROUTES */}
@@ -123,6 +128,8 @@ export function AppRoutes() {
             <Route path="/dashboard/projects/:projectId" element={<ProjectDetailPage />} />
             <Route path="/dashboard/projects/:projectId/submit" element={<ProjectSubmissionPage />} />
             <Route path="/dashboard/portfolio" element={<PortfolioEditorPage />} />
+            <Route path="/dashboard/cv-builder" element={<ResumeBuilderPage />} />
+            <Route path="/dashboard/calendar" element={<CareerCalendarPage />} />
             <Route path="/dashboard/xp-center" element={<XpCenterPage />} />
             <Route path="/dashboard/rewards" element={<RewardsDashboardPage />} />
             <Route path="/dashboard/rewards/exchange" element={<ExchangeXpPage />} />
@@ -142,6 +149,7 @@ export function AppRoutes() {
             <Route path="/company/jobs" element={<CompanyJobsPage />} />
             <Route path="/company/applicants" element={<CompanyApplicantsPage />} />
             <Route path="/company/interviews" element={<CompanyInterviewsPage />} />
+            <Route path="/company/calendar" element={<CareerCalendarPage />} />
             <Route path="/company/talents" element={<CompanyTalentsPage />} />
             <Route path="/company/projects" element={<CompanyProjectsPage />} />
             <Route path="/company/messages" element={<MessagesPage />} />
@@ -166,6 +174,7 @@ export function AppRoutes() {
             <Route path="/admin/rewards/settings" element={<AdminRewardSettingsPage />} />
             <Route path="/admin/rewards/reports" element={<AdminRewardReportsPage />} />
             <Route path="/admin/seasonal-effects" element={<AdminSeasonalEffectsPage />} />
+            <Route path="/admin/security-support" element={<AdminSecuritySupportPage />} />
             <Route path="/admin/messages" element={<MessagesPage />} />
             <Route path="/admin/settings" element={<SettingsPage />} />
           </Route>

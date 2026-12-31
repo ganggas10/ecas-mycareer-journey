@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "MyCareer Journey",
+    "name": "ECAS MyCareer",
     "tagline": "Start From Zero. Grow Into Someone.",
     "vision": "Ubah potensi menjadi keterampilan, keterampilan menjadi pengalaman, pengalaman menjadi peluang, dan peluang menjadi penghasilan."
   },
@@ -56,7 +56,11 @@
     "adminSeasonalEffects": "Tema Musiman",
     "messages": "Pesan & Chat",
     "companyMessages": "Pesan Kandidat",
-    "adminMessages": "Inbox Mentoring"
+    "adminMessages": "Inbox Mentoring",
+    "cvBuilder": "CV Builder (ATS)",
+    "careerCalendar": "Kalender Karier",
+    "companyCalendar": "Kalender Rekrutmen",
+    "adminSecuritySupport": "Keamanan & Kontak"
   },
   "actions": {
     "startJourney": "Mulai Perjalanan Anda",
@@ -402,7 +406,11 @@
     "privacyTitle": "Privasi & Keamanan Akun",
     "privacyDesc": "Seluruh data akun dikelola dengan autentikasi Supabase dan Row Level Security.",
     "hoursTitle": "Jam Layanan",
-    "hoursDesc": "Senin – Jumat, 09.00 – 17.00 WIB."
+    "hoursDesc": "Senin – Jumat, 09.00 – 17.00 WIB.",
+    "dbSavedNotice": "Pesan Anda akan tersimpan langsung ke tim dukungan ECAS MyCareer dan dapat ditindaklanjuti oleh Admin.",
+    "sentSuccessTitle": "Pesan Berhasil Dikirim!",
+    "sentSuccessDesc": "Terima kasih telah menghubungi kami. Nomor tiket Anda: #{{ticket}}. Tim kami akan segera meninjaunya.",
+    "sendMessageButton": "Kirim Pesan"
   },
   "auth": {
     "loginTitle": "Masuk ke Akun Anda",
@@ -2119,5 +2127,130 @@
     "chatCompanyButton": "Chat Perusahaan",
     "chatApplicantButton": "Chat Kandidat",
     "chatMentorButton": "Chat Mentor"
+  },
+  "cvBuilder": {
+    "eyebrow": "Pembuat CV Profesional",
+    "title": "ATS CV / Resume Builder",
+    "subtitle": "Otomatis menyusun CV ramah ATS dari profil, portofolio, dan sertifikat terverifikasi Anda — siap ekspor PDF dan lampirkan saat melamar.",
+    "exportPdfButton": "Unduh / Cetak PDF (ATS)",
+    "saveButton": "Simpan CV",
+    "savedSuccess": "Pengaturan CV ATS berhasil disimpan dan siap dilampirkan saat melamar kerja.",
+    "templateTitle": "Pilih Template ATS",
+    "templateDesc": "Tata letak bersih satu kolom agar mudah dibaca mesin ATS dan tim HR.",
+    "templates": {
+      "ats_classic": "ATS Klasik",
+      "modern_executive": "Modern Eksekutif",
+      "tech_clean": "Tech Clean"
+    },
+    "personalSectionTitle": "Informasi Utama & Ringkasan",
+    "fullNameLabel": "Nama Lengkap di CV",
+    "headlineLabel": "Judul / Posisi Target",
+    "headlinePlaceholder": "Contoh: Junior Frontend Developer / Digital Marketer",
+    "summaryLabel": "Ringkasan Profesional",
+    "summaryPlaceholder": "Tuliskan 2–3 kalimat singkat mengenai kekuatan utama dan tujuan karier Anda...",
+    "emailLabel": "Email Kontak CV",
+    "phoneLabel": "Nomor Telepon / WhatsApp",
+    "locationLabel": "Domisili",
+    "sectionsToggleTitle": "Bagian yang Ditampilkan",
+    "sectionsSyncHint": "Data Pendidikan, Pengalaman, dan Skill diambil otomatis dari halaman Profil Anda.",
+    "sectionExperience": "Pengalaman Kerja",
+    "sectionEducation": "Pendidikan",
+    "sectionSkills": "Keterampilan Utama",
+    "sectionProjects": "Proyek & Portofolio",
+    "sectionCertificates": "Sertifikat Terverifikasi",
+    "shareableToggleLabel": "Aktifkan Link CV Publik (/cv/...) agar bisa langsung dilampirkan ke Perusahaan",
+    "copyShareLink": "Salin Link CV",
+    "openPublicCv": "Buka Halaman CV",
+    "attachMyAtsCvButton": "Lampirkan CV ATS Saya",
+    "createAtsCvLink": "Buat CV ATS dulu →",
+    "publicNotFoundTitle": "CV Tidak Tersedia",
+    "publicNotFoundDesc": "Tautan CV ini tidak ditemukan atau sedang diatur privat oleh pemiliknya."
+  },
+  "calendar": {
+    "eyebrow": "Jadwal & Pengingat Terpadu",
+    "title": "Kalender Karier",
+    "subtitle": "Pantau jadwal wawancara perusahaan, batas waktu proyek Lab Praktik, sesi mentoring, dan agenda belajar Anda dalam satu tempat.",
+    "exportAllIcs": "Ekspor Semua (.ics)",
+    "addEventButton": "Tambah Jadwal",
+    "addEventDesc": "Simpan agenda mentoring, belajar, atau pengingat pribadi dan ekspor ke Google Calendar / .ics.",
+    "todayButton": "Hari Ini",
+    "showAllDates": "Tampilkan Semua Tanggal",
+    "emptyTitle": "Belum Ada Jadwal pada Filter Ini",
+    "emptyDesc": "Jadwal wawancara perusahaan, deadline proyek, dan agenda pribadi Anda akan otomatis tampil di sini.",
+    "eventTitleLabel": "Judul Agenda *",
+    "eventTitlePlaceholder": "Contoh: Sesi Review Portofolio dengan Mentor",
+    "eventTypeLabel": "Kategori",
+    "eventDateTimeLabel": "Tanggal & Jam *",
+    "eventLocationLabel": "Tautan Meeting / Lokasi",
+    "eventDescLabel": "Catatan Tambahan",
+    "types": {
+      "all": "Semua",
+      "interview": "Wawancara",
+      "mentoring": "Mentoring",
+      "project_deadline": "Deadline Proyek",
+      "learning": "Belajar",
+      "custom": "Kustom"
+    }
+  },
+  "securityAdmin": {
+    "title": "Monitor Keamanan Anti-Bot & Inbox Kontak",
+    "subtitle": "Pantau percobaan bot pada halaman autentikasi, buka blokir pengguna asli bila diperlukan, dan tangani pesan masuk dari halaman Kontak.",
+    "tabSecurity": "Monitor Anti-Bot",
+    "tabContact": "Inbox Kontak",
+    "blocked24h": "Blokir Bot (24 Jam)",
+    "blocked7d": "Blokir Bot (7 Hari)",
+    "activeLockouts": "Lockout Aktif (15 Mnt)",
+    "activeLockoutsTitle": "Perangkat yang Sedang Terblokir (Lockout 15 Menit)",
+    "noActiveLockouts": "Tidak ada perangkat yang sedang terkunci saat ini.",
+    "unblockButton": "Buka Blokir (Unblock)",
+    "unblockedSuccess": "Blokir sementara untuk perangkat tersebut berhasil dibuka.",
+    "recentLogsTitle": "Log Aktivitas Anti-Bot Terbaru",
+    "noLogsYet": "Belum ada aktivitas bot yang tercatat.",
+    "colTime": "Waktu",
+    "colAction": "Halaman",
+    "colReason": "Alasan Blokir",
+    "colFingerprint": "Fingerprint Klien",
+    "contactUpdated": "Status pesan kontak berhasil diperbarui.",
+    "noContactMessages": "Belum ada pesan kontak pada filter ini.",
+    "adminNotePlaceholder": "Catatan tindak lanjut admin (opsional)...",
+    "markInProgress": "Diproses",
+    "markResolved": "Selesai",
+    "contactStatus": {
+      "all": "Semua",
+      "new": "Baru",
+      "in_progress": "Diproses",
+      "resolved": "Selesai"
+    }
+  },
+  "streak": {
+    "dailyBadge": "Daily Learning Streak",
+    "daysUnit": "Hari",
+    "longestLabel": "Rekor terpanjang: {{longest}} hari · Total aktif: {{total}} hari",
+    "checkedInToday": "Sudah Check-in Hari Ini (+10 XP)",
+    "checkinButton": "Check-in Belajar Hari Ini (+10 XP)",
+    "checkinAwarded": "Check-in berhasil! +{{xp}} XP ditambahkan · Streak Anda sekarang {{days}} hari berturut-turut!",
+    "weeklyQuestsTitle": "Misi Mingguan (Weekly Quests)",
+    "questClaimed": "Selamat! Hadiah misi mingguan +{{xp}} XP berhasil diklaim!",
+    "claimedLabel": "Hadiah Minggu Ini Sudah Diklaim",
+    "claimQuestButton": "Klaim +{{xp}} XP",
+    "goToActivityButton": "Kerjakan Sekarang",
+    "quests": {
+      "weekly_lessons_3": {
+        "title": "Selesaikan 3 Pelajaran",
+        "desc": "Tuntaskan minimal 3 materi/video di Pusat Belajar minggu ini."
+      },
+      "weekly_assessment_1": {
+        "title": "Selesaikan 1 Asesmen",
+        "desc": "Ikuti minimal 1 Asesmen Dasar atau Asesmen Materi minggu ini."
+      },
+      "weekly_project_1": {
+        "title": "Kumpulkan 1 Proyek Praktik",
+        "desc": "Kirimkan minimal 1 hasil proyek simulasi di Lab Praktik minggu ini."
+      },
+      "weekly_job_apply_1": {
+        "title": "Kirim 1 Lamaran Kerja",
+        "desc": "Lamar minimal 1 lowongan terverifikasi di Pusat Karier minggu ini."
+      }
+    }
   }
 }

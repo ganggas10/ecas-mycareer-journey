@@ -1871,6 +1871,146 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["chat_messages"]["Insert"]>;
         Relationships: [];
       };
+      user_resumes: {
+        Row: {
+          id: string;
+          user_id: string;
+          share_token: string;
+          is_shareable: boolean;
+          template: "ats_classic" | "modern_executive" | "tech_clean";
+          full_name_override: string;
+          headline: string;
+          summary: string;
+          email_display: string;
+          phone: string;
+          location: string;
+          linkedin_url: string;
+          github_url: string;
+          website_url: string;
+          show_education: boolean;
+          show_experience: boolean;
+          show_skills: boolean;
+          show_projects: boolean;
+          show_certificates: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          share_token?: string;
+          is_shareable?: boolean;
+          template?: "ats_classic" | "modern_executive" | "tech_clean";
+          full_name_override?: string;
+          headline?: string;
+          summary?: string;
+          email_display?: string;
+          phone?: string;
+          location?: string;
+          linkedin_url?: string;
+          github_url?: string;
+          website_url?: string;
+          show_education?: boolean;
+          show_experience?: boolean;
+          show_skills?: boolean;
+          show_projects?: boolean;
+          show_certificates?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_resumes"]["Insert"]>;
+        Relationships: [];
+      };
+      user_calendar_events: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          description: string;
+          event_type: "interview" | "mentoring" | "project_deadline" | "learning" | "custom";
+          start_at: string;
+          end_at: string | null;
+          location_or_link: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          title: string;
+          description?: string;
+          event_type?: "interview" | "mentoring" | "project_deadline" | "learning" | "custom";
+          start_at: string;
+          end_at?: string | null;
+          location_or_link?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_calendar_events"]["Insert"]>;
+        Relationships: [];
+      };
+      contact_messages: {
+        Row: {
+          id: string;
+          user_id: string | null;
+          name: string;
+          email: string;
+          subject: string;
+          message: string;
+          status: "new" | "in_progress" | "resolved";
+          admin_notes: string;
+          handled_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          name: string;
+          email: string;
+          subject: string;
+          message: string;
+          status?: "new" | "in_progress" | "resolved";
+          admin_notes?: string;
+          handled_by?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["contact_messages"]["Insert"]>;
+        Relationships: [];
+      };
+      user_learning_streaks: {
+        Row: {
+          user_id: string;
+          current_streak: number;
+          longest_streak: number;
+          total_active_days: number;
+          last_activity_date: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          current_streak?: number;
+          longest_streak?: number;
+          total_active_days?: number;
+          last_activity_date?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["user_learning_streaks"]["Insert"]>;
+        Relationships: [];
+      };
+      weekly_quest_claims: {
+        Row: {
+          id: string;
+          user_id: string;
+          week_key: string;
+          quest_code: string;
+          xp_awarded: number;
+          claimed_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          week_key: string;
+          quest_code: string;
+          xp_awarded?: number;
+        };
+        Update: Partial<Database["public"]["Tables"]["weekly_quest_claims"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: {
       public_portfolios: {
@@ -2253,6 +2393,38 @@ export interface Database {
           application_status: string | null;
           unread_count: number;
         }>;
+      };
+      get_shared_resume: {
+        Args: { _share_token: string };
+        Returns: Json;
+      };
+      get_public_portfolio_certificates: {
+        Args: { _slug: string };
+        Returns: Json;
+      };
+      submit_contact_message: {
+        Args: { _name: string; _email: string; _subject: string; _message: string };
+        Returns: string;
+      };
+      admin_get_security_monitor: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      admin_unblock_bot_fingerprint: {
+        Args: { _fingerprint: string };
+        Returns: number;
+      };
+      record_daily_learning_checkin: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      get_my_streak_and_quests: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      claim_weekly_quest: {
+        Args: { _quest_code: string };
+        Returns: Json;
       };
     };
   };

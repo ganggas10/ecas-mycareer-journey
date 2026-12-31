@@ -29,6 +29,7 @@ export function AppLayout() {
                 <li><Link to="/pricing" className="hover:text-teal-300">{t("nav.pricing")}</Link></li>
                 <li><Link to="/dashboard/assessment" className="hover:text-teal-300">{t("nav.assessment")}</Link></li>
                 <li><Link to="/dashboard/learning" className="hover:text-teal-300">{t("nav.learning")}</Link></li>
+                <li><Link to="/verify" className="hover:text-teal-300">{t("certificates.publicVerifyEyebrow")}</Link></li>
               </ul>
             </div>
 

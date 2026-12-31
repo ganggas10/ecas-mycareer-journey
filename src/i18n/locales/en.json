@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "MyCareer Journey",
+    "name": "ECAS MyCareer",
     "tagline": "Start From Zero. Grow Into Someone.",
     "vision": "Transform potential into skills, skills into experience, experience into opportunities, and opportunities into income."
   },
@@ -56,7 +56,11 @@
     "adminSeasonalEffects": "Seasonal Effects",
     "messages": "Messages",
     "companyMessages": "Candidate Chat",
-    "adminMessages": "Mentoring Inbox"
+    "adminMessages": "Mentoring Inbox",
+    "cvBuilder": "ATS CV Builder",
+    "careerCalendar": "Career Calendar",
+    "companyCalendar": "Recruitment Calendar",
+    "adminSecuritySupport": "Security & Support"
   },
   "actions": {
     "startJourney": "Start Your Journey",
@@ -402,7 +406,11 @@
     "privacyTitle": "Privacy & Account Security",
     "privacyDesc": "All account data is protected by Supabase Authentication and Row Level Security.",
     "hoursTitle": "Support Hours",
-    "hoursDesc": "Monday – Friday, 09:00 – 17:00 WIB."
+    "hoursDesc": "Monday – Friday, 09:00 – 17:00 WIB.",
+    "dbSavedNotice": "Your message is saved directly to the ECAS MyCareer support desk for administrator follow-up.",
+    "sentSuccessTitle": "Message Sent Successfully!",
+    "sentSuccessDesc": "Thank you for reaching out. Your ticket reference: #{{ticket}}. Our team will review it shortly.",
+    "sendMessageButton": "Send Message"
   },
   "auth": {
     "loginTitle": "Sign In to Your Account",
@@ -2119,5 +2127,130 @@
     "chatCompanyButton": "Chat Company",
     "chatApplicantButton": "Chat Candidate",
     "chatMentorButton": "Chat Mentor"
+  },
+  "cvBuilder": {
+    "eyebrow": "Professional Resume Generator",
+    "title": "ATS CV / Resume Builder",
+    "subtitle": "Automatically builds an ATS-friendly resume from your profile, portfolio, and verified certificates — export to PDF or attach on job applications.",
+    "exportPdfButton": "Export / Print ATS PDF",
+    "saveButton": "Save CV",
+    "savedSuccess": "Your ATS CV settings have been saved and are ready to attach when applying.",
+    "templateTitle": "Choose ATS Template",
+    "templateDesc": "Clean single-column layouts designed for ATS parsers and HR reviewers.",
+    "templates": {
+      "ats_classic": "ATS Classic",
+      "modern_executive": "Modern Executive",
+      "tech_clean": "Tech Clean"
+    },
+    "personalSectionTitle": "Header & Professional Summary",
+    "fullNameLabel": "Full Name on CV",
+    "headlineLabel": "Headline / Target Role",
+    "headlinePlaceholder": "Example: Junior Frontend Developer / Digital Marketer",
+    "summaryLabel": "Professional Summary",
+    "summaryPlaceholder": "Write 2–3 concise sentences summarizing your strengths and career goals...",
+    "emailLabel": "CV Contact Email",
+    "phoneLabel": "Phone / WhatsApp",
+    "locationLabel": "Location",
+    "sectionsToggleTitle": "Visible Sections",
+    "sectionsSyncHint": "Education, Experience, and Skills sync automatically from your Profile page.",
+    "sectionExperience": "Work Experience",
+    "sectionEducation": "Education",
+    "sectionSkills": "Core Skills",
+    "sectionProjects": "Projects & Portfolio",
+    "sectionCertificates": "Verified Certificates",
+    "shareableToggleLabel": "Enable Shareable CV Link (/cv/...) for 1-click job applications",
+    "copyShareLink": "Copy CV Link",
+    "openPublicCv": "Open Public CV",
+    "attachMyAtsCvButton": "Attach My ATS CV",
+    "createAtsCvLink": "Create ATS CV first →",
+    "publicNotFoundTitle": "Resume Unavailable",
+    "publicNotFoundDesc": "This resume link does not exist or is currently set to private by its owner."
+  },
+  "calendar": {
+    "eyebrow": "Unified Schedule & Reminders",
+    "title": "Career Calendar",
+    "subtitle": "Track company interviews, Practice Lab deadlines, mentoring sessions, and study schedules in one unified calendar.",
+    "exportAllIcs": "Export All (.ics)",
+    "addEventButton": "Add Event",
+    "addEventDesc": "Save mentoring sessions, study blocks, or reminders and export to Google Calendar / .ics.",
+    "todayButton": "Today",
+    "showAllDates": "Show All Dates",
+    "emptyTitle": "No Events Matching This Filter",
+    "emptyDesc": "Company interviews, project deadlines, and custom reminders will appear here automatically.",
+    "eventTitleLabel": "Event Title *",
+    "eventTitlePlaceholder": "Example: Portfolio Review Session with Mentor",
+    "eventTypeLabel": "Category",
+    "eventDateTimeLabel": "Date & Time *",
+    "eventLocationLabel": "Meeting Link / Location",
+    "eventDescLabel": "Notes",
+    "types": {
+      "all": "All",
+      "interview": "Interview",
+      "mentoring": "Mentoring",
+      "project_deadline": "Project Deadline",
+      "learning": "Learning",
+      "custom": "Custom"
+    }
+  },
+  "securityAdmin": {
+    "title": "Anti-Bot Security Monitor & Contact Inbox",
+    "subtitle": "Monitor blocked bot attempts on authentication endpoints, manually unblock legitimate users, and manage incoming contact tickets.",
+    "tabSecurity": "Anti-Bot Monitor",
+    "tabContact": "Contact Inbox",
+    "blocked24h": "Bot Blocks (24h)",
+    "blocked7d": "Bot Blocks (7d)",
+    "activeLockouts": "Active Lockouts (15m)",
+    "activeLockoutsTitle": "Currently Locked Clients (15-Minute Window)",
+    "noActiveLockouts": "No clients are currently locked out.",
+    "unblockButton": "Unblock Client",
+    "unblockedSuccess": "Temporary lockout cleared for the selected client fingerprint.",
+    "recentLogsTitle": "Recent Anti-Bot Security Logs",
+    "noLogsYet": "No blocked bot events logged yet.",
+    "colTime": "Time",
+    "colAction": "Endpoint",
+    "colReason": "Block Reason",
+    "colFingerprint": "Client Fingerprint",
+    "contactUpdated": "Contact ticket updated successfully.",
+    "noContactMessages": "No contact messages found for this filter.",
+    "adminNotePlaceholder": "Internal admin follow-up note (optional)...",
+    "markInProgress": "In Progress",
+    "markResolved": "Resolved",
+    "contactStatus": {
+      "all": "All",
+      "new": "New",
+      "in_progress": "In Progress",
+      "resolved": "Resolved"
+    }
+  },
+  "streak": {
+    "dailyBadge": "Daily Learning Streak",
+    "daysUnit": "Days",
+    "longestLabel": "Longest streak: {{longest}} days · Total active: {{total}} days",
+    "checkedInToday": "Checked In Today (+10 XP)",
+    "checkinButton": "Daily Learning Check-in (+10 XP)",
+    "checkinAwarded": "Check-in complete! +{{xp}} XP awarded · Current streak: {{days}} days in a row!",
+    "weeklyQuestsTitle": "Weekly Quests",
+    "questClaimed": "Awesome! Weekly quest reward of +{{xp}} XP claimed!",
+    "claimedLabel": "Claimed This Week",
+    "claimQuestButton": "Claim +{{xp}} XP",
+    "goToActivityButton": "Start Activity",
+    "quests": {
+      "weekly_lessons_3": {
+        "title": "Complete 3 Lessons",
+        "desc": "Finish at least 3 lessons in the Learning Center this week."
+      },
+      "weekly_assessment_1": {
+        "title": "Complete 1 Assessment",
+        "desc": "Finish at least 1 Basic or Course Assessment this week."
+      },
+      "weekly_project_1": {
+        "title": "Submit 1 Practice Project",
+        "desc": "Submit at least 1 project in the Practice Lab this week."
+      },
+      "weekly_job_apply_1": {
+        "title": "Send 1 Job Application",
+        "desc": "Apply to at least 1 verified job in the Career Center this week."
+      }
+    }
   }
 }

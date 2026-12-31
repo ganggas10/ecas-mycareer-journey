@@ -17,6 +17,7 @@ import {
   PanelLeftOpen,
   Search,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Snowflake,
   Sparkles,
@@ -90,6 +91,18 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate }: Sid
       match: pathname.startsWith("/dashboard/portfolio"),
     },
     {
+      to: "/dashboard/cv-builder",
+      label: t("nav.cvBuilder"),
+      icon: FileText,
+      match: pathname.startsWith("/dashboard/cv-builder"),
+    },
+    {
+      to: "/dashboard/calendar",
+      label: t("nav.careerCalendar"),
+      icon: Calendar,
+      match: pathname.startsWith("/dashboard/calendar"),
+    },
+    {
       to: "/dashboard/xp-center",
       label: t("nav.xpCenter"),
       icon: Trophy,
@@ -158,6 +171,12 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate }: Sid
       label: t("nav.companyInterviews"),
       icon: Calendar,
       match: pathname === "/company/interviews",
+    },
+    {
+      to: "/company/calendar",
+      label: t("nav.companyCalendar"),
+      icon: Calendar,
+      match: pathname.startsWith("/company/calendar"),
     },
     {
       to: "/company/talents",
@@ -276,6 +295,12 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate }: Sid
       label: t("nav.adminSeasonalEffects"),
       icon: Snowflake,
       match: pathname === "/admin/seasonal-effects",
+    },
+    {
+      to: "/admin/security-support",
+      label: t("nav.adminSecuritySupport"),
+      icon: ShieldAlert,
+      match: pathname.startsWith("/admin/security-support"),
     },
     {
       to: "/admin/messages",

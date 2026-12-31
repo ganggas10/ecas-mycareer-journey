@@ -1,12 +1,16 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Globe, Mail, MapPin, Share2 } from "lucide-react";
+import { Award, ExternalLink, Globe, Mail, MapPin, Share2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
 import {
   ProjectGallery,
   type GalleryProjectItem,
 } from "@/components/portfolio/ProjectGallery";
-import type { PortfolioSocialLinks } from "@/services/portfolio.service";
+import type {
+  PortfolioSocialLinks,
+  PublicPortfolioCertificate,
+} from "@/services/portfolio.service";
 import { cn } from "@/lib/utils";
 
 interface PortfolioPreviewProps {
@@ -18,6 +22,7 @@ interface PortfolioPreviewProps {
   contactEmail: string | null;
   social: PortfolioSocialLinks;
   items: GalleryProjectItem[];
+  certificates?: PublicPortfolioCertificate[];
 }
 
 const TEMPLATE_HERO_STYLES: Record<PortfolioSocialLinks["template"], string> = {
@@ -36,8 +41,10 @@ export function PortfolioPreview({
   contactEmail,
   social,
   items,
+  certificates = [],
 }: PortfolioPreviewProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isId = i18n.language === "id";
 
   const links = [
     { label: t("portfolio.websiteLabel"), href: social.website },
@@ -114,6 +121,55 @@ export function PortfolioPreview({
           </h2>
           <ProjectGallery items={items} />
         </section>
+
+        {/* Verified QR Certificates */}
+        {certificates.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-brand-navy">
+              <Award className="h-4 w-4 text-brand-teal" />
+              {t("portfolio.certificatesSectionTitle")}
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {certificates.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="flex flex-col justify-between gap-2 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-4"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <Badge variant="teal" className="text-[10px]">
+                        <ShieldCheck className="h-3 w-3" />
+                        {t("certificates.statusVerified")}
+                      </Badge>
+                      {cert.score_percentage !== null && cert.score_percentage !== undefined && (
+                        <Badge variant="navy" className="text-[10px]">
+                          {t("certificates.scoreShort", {
+                            score: Math.round(Number(cert.score_percentage)),
+                          })}
+                        </Badge>
+                      )}
+                    </div>
+                    <p className="text-sm font-bold text-brand-ink">
+                      {isId ? cert.title_id : cert.title_en}
+                    </p>
+                    <p className="font-mono text-[11px] text-brand-muted">
+                      {cert.certificate_number}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={`/verify/${encodeURIComponent(cert.verification_code)}`}
+                    target="_blank"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal hover:underline"
+                  >
+                    {t("certificates.verifyBadgeButton")} ({cert.verification_code})
+                    <ExternalLink className="h-3 w-3" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Public Contact & External Links */}
         {(contactEmail || links.length > 0) && (

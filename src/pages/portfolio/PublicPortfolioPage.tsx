@@ -105,6 +105,7 @@ export default function PublicPortfolioPage() {
         contactEmail={data.profile.contact_email}
         social={data.social}
         items={data.items}
+        certificates={data.certificates}
       />
     </div>
   );

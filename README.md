@@ -73,7 +73,8 @@ Jalankan berkas SQL berikut secara berurutan di **Supabase Dashboard → SQL Edi
 16. `supabase/migrations/202612300001_digital_certificates_and_realtime_chat.sql` — sertifikat digital terverifikasi QR publik (`claim_course_certificate`, `public_verify_certificate`, `admin_manage_certificate`) dan chat real-time Rekrutmen & Mentoring (`chat_threads`, `chat_messages`, Supabase Realtime).
 17. `supabase/migrations/202612300002_assessment_digital_certificates.sql` — dukungan kolom asesmen & skor pada tabel sertifikat digital.
 18. `supabase/migrations/202612300003_course_assessment_certification_flow.sql` — pemisahan **Asesmen Dasar (`basic`)** vs **Asesmen Materi (`course`)**, trigger penguncian prasyarat tonton video/materi Pusat Belajar, passing grade, serta penerbitan sertifikat otomatis saat lulus (`issue_course_assessment_certificate`).
-19. `supabase/seed.sql` — data demo bilingual (3 paket langganan, 4 jalur karier, 6 kursus demo, 7 asesmen, 3 proyek simulasi).
+19. `supabase/migrations/202612310001_career_suite_cv_calendar_security_streak.sql` — **ATS CV Builder** (`user_resumes` + `/cv/:token`), sertifikat QR di Portofolio Publik, **Kalender Karier** (`user_calendar_events`), **Monitor Anti-Bot & Inbox Kontak Admin** (`contact_messages`), serta **Daily Learning Streak & Misi Mingguan** (`user_learning_streaks`, `weekly_quest_claims`).
+20. `supabase/seed.sql` — data demo bilingual (3 paket langganan, 4 jalur karier, 6 kursus demo, 7 asesmen, 3 proyek simulasi).
 13. *(Opsional direkomendasikan)* `supabase/seed_assessment_questions.sql` — pertanyaan & opsi skor tambahan untuk seluruh 7 kategori asesmen.
 
 ### Menetapkan Akun Admin Pertama (Aman dari SQL Editor)

@@ -162,7 +162,7 @@ export function DigitalCertificateModal({
     ctx.fillStyle = "#0f2942";
     ctx.font = "700 44px system-ui, -apple-system, Segoe UI, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("MYCAREER JOURNEY", W / 2, 230);
+    ctx.fillText("ECAS MYCAREER", W / 2, 230);
 
     ctx.fillStyle = "#0d9488";
     ctx.font = "600 24px system-ui, -apple-system, Segoe UI, sans-serif";
@@ -367,7 +367,7 @@ export function DigitalCertificateModal({
     <div class="frame-outer">
       <div class="frame-inner">
         <div>
-          <div class="brand">MYCAREER JOURNEY</div>
+          <div class="brand">ECAS MYCAREER</div>
           <div class="tagline">START FROM ZERO. GROW INTO SOMEONE.</div>
           <div class="title">${escapeHtml(certHeading)}</div>
           <div class="divider"></div>
@@ -427,7 +427,7 @@ export function DigitalCertificateModal({
             <div className="rounded-xl border-2 border-brand-teal/60 bg-white p-5 text-slate-900 sm:p-8">
               <div className="text-center">
                 <p className="text-xs font-extrabold tracking-[0.25em] text-[#0f2942]">
-                  MYCAREER JOURNEY
+                  ECAS MYCAREER
                 </p>
                 <p className="mt-1 text-[10px] font-bold tracking-[0.18em] text-[#0d9488]">
                   START FROM ZERO. GROW INTO SOMEONE.
